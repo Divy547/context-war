@@ -9,15 +9,15 @@ Saved 19 Dec 2026, 11:10 PM IST. All times are IST. "The user" is the person run
 ## Changes approved on 20 Dec
 Set by the user at about 12:35 AM. Priority order: always return a valid answer, then accuracy, then speed.
 
-**Spending:** at most **$1 of the free credit on testing in total**. No top-ups, no billing. Used so far: $0.676.
+**Spending:** at most **$1 of the free credit on testing in total**. No top-ups, no billing. Used so far: about $0.705.
 
 - [x] **Groq check and 10-request load test first,** then report to the user before the full tuning run. Results are below.
-- [ ] **Main model: GPT-OSS 120B.** Provider order Groq, Nebius, Baseten, using `order` and not `only`. Keep Groq only if its score is at least as good as the current setup. **Progress:** deployed at 12:50 AM as `69cd6ad`, with Groq first. The final choice of model is under "Choosing the model" below.
+- [ ] **Main model: GPT-OSS 120B.** Provider order Groq, Nebius, Baseten, using `order` and not `only`. Keep Groq only if its score is at least as good as the current setup. **Progress:** deployed at 12:50 AM as `69cd6ad`, with Groq first. **Replaced:** the user made 3.1 Flash Lite the main model at about 2:28 AM.
 - [ ] **Accuracy:** run the 40 development cases and tune on the mistakes. **On hold: ask the user before the full 40-case run.**
   - [x] Before returning `insufficient_info` for a missing record, do a second check: list the student's records and ask only about that requirement. Built in `lib/recheck.ts`; results are under "Second check and more fixes".
   - [ ] Try low reasoning effort (already in use) and a shorter output format. Keep them only if the score holds.
   - [x] Compare with asking GPT-OSS directly for the answer and citations. On 10 cases, two rounds: 88.1 for our design, 67.8 for direct answers. Keep our design.
-  - [ ] When tuning is finished, run the 40 held-out cases **once** and show totals only.
+  - [x] When tuning is finished, run the 40 held-out cases **once** and show totals only. Done on the live site; see "Live results".
 - [ ] **Speed:** under 8 seconds for most requests, never over 25, including the main call, retry, second check and backup. Show the user the time budget.
 - [x] **Load:** 10 at once and 20 at once are done. At 20 the free credit's rate limit is hit; see "Second check and more fixes".
 - [ ] **Gemini is backup only.** At most 4 calls, 60-second limit, lowest thinking setting. 2 are used; the other 2 come after 8 AM (`eval/gemini-check.ts` makes exactly 2). Make it the main model again only if it answers reliably in under 10 seconds, scores higher than GPT-OSS, and its daily limit covers judging.
@@ -142,9 +142,25 @@ GPT-OSS's "other 30" include DEV-24, which had already been used for a fix. With
 
 At this speed the per-minute limits are hit a few times per 40 cases, and another model takes over. The fresh cases use the same wording and case types as the development ones, so the held-out score may be lower.
 
-**Recommended, waiting for the user:** 3.1 Flash Lite as main, then 3.5 Flash Lite, GPT-OSS, Gemini 3.8 Flash and the rule-based reader. Use `crossCheck` and start the backup after 7 s. The demo page should use saved results, and GPT-OSS only for visitors' own cases.
+**Chosen by the user:** 3.1 Flash Lite as main, then 3.5 Flash Lite, GPT-OSS, Gemini 3.8 Flash and the rule-based reader. Use `crossCheck` and start the backup after 7 s. The demo page should use saved results, and GPT-OSS only for visitors' own cases.
 
 **Also changed:** the app's own time limit is now 23 s, because one request took 25.8 s. Once a backup has started, the first complete answer wins.
+
+### Live results, 20 Dec, 2:30 to 2:35 AM
+Sent to the live URL, running `264e62a`, with `eval/live.ts`.
+
+| Test | Score | Decisions | Evidence | Average | Slowest | Answered by |
+|---|---|---|---|---|---|---|
+| 40 held-out cases, one at a time, run once | 100 | 100% | 60/60 | 4.7 s | 10.5 s | 3.1 Flash Lite 40 |
+| 20 development cases at once | 97.0 | 95% | 59/60 | 4.1 s | 7.9 s | 3.1 Flash Lite 15, 3.5 Flash Lite 4, GPT-OSS 1 |
+
+All 60 answers were valid. The one miss at 20 at once was DEV-13. Sent again three times, it was right each time, so the cause isn't known; `eval/live.ts` now prints the full reply when a development case goes wrong. The held-out cases were written by our own generator, so the judges' cases may still be harder. `eval/live.ts` refuses to run them a second time.
+
+### Product page, 20 Dec, 2:35 AM onwards
+- [x] Proof view (`app/desk.tsx`, `app/proof-view.tsx`, `lib/proof.ts`): the verdict, each requirement, the cited records with the key words marked, and a reason for every record set aside.
+- [x] Six saved development cases in `app/samples.json`, written by `eval/save-samples.ts`. Opening them calls no model.
+- [x] Visitors' own cases go to `app/api/demo/route.ts`, which uses GPT-OSS only. Limits: 30 records, 600 characters each, 4 checks a minute per visitor and 60 per server instance. Instances don't share memory, so these limits are approximate.
+- [x] Commit and deploy the page. Approved by the user.
 
 ## What we're building
 A live endpoint, `POST /api/context-war`. It gets a question and 30 short records, decides whether a student is `eligible`, `ineligible` or `insufficient_info` for a placement drive, and cites the one to five records that prove it. A product page explains the answers.
@@ -228,7 +244,7 @@ One Next.js (TypeScript) app on Vercel. The model only reads the records. Code m
 
 Groq is now used as a provider through the Gateway, not with its own key.
 
-**Which model is main:** GPT-OSS, changed by the user on 20 Dec.
+**Which model is main:** Gemini 3.1 Flash Lite, chosen by the user on 20 Dec. Backups in order: 3.5 Flash Lite (which also does the second check), GPT-OSS, Gemini 3.8 Flash, the rule-based reader. The table above and the switching notes below are older; the code is in `lib/pipeline.ts`.
 
 **Switching, within one request** (written with Gemini as main; GPT-OSS is main now, so swap the two)
 - On any Gemini limit error, switch to GPT-OSS immediately.
@@ -290,7 +306,7 @@ Times are targets. Three are fixed: Gemini testing ends at 1:30 PM, features sto
 
 ### Afternoon and evening, 20 Dec
 - [ ] From 1:30 PM, don't change the prompt or decision code unless it's to fix a bug or apply an organizer's answer. If you do, rerun the unit tests, then check the development cases with Haiku.
-- [ ] 1:30 to 4:00 PM: build the product page with the proof view, which shows why each record was used or ignored. Use saved results for sample cases and GPT-OSS for visitors' own cases, so they can't use up Gemini's quota.
+- [x] *(Built early, at about 2:45 AM; not deployed.)* 1:30 to 4:00 PM: build the product page with the proof view, which shows why each record was used or ignored. Use saved results for sample cases and GPT-OSS for visitors' own cases, so they can't use up Gemini's quota.
 - [ ] 4:00 to 5:00 PM: add "flip the verdict", the smallest change that reverses the answer.
 - [ ] 5:00 to 5:45 PM: add attack mode, where a visitor adds a fake message or edits a record.
 - [ ] **6:00 PM: stop adding features.** Rerun the unit tests and make one or two final Gemini checks on the live URL.

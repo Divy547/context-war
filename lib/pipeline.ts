@@ -59,7 +59,8 @@ function toReading(facts: Facts, request: CaseRequest): Reading {
 export function createAnswerer(readers: Reader[], totalMs = TOTAL_MS, backupAfterMs = BACKUP_AFTER_MS, crossCheck = false) {
   const blockedUntil = new Map<string, number>();
 
-  return async function answerCase(request: CaseRequest): Promise<PipelineResult> {
+  /** `onProof` gets the facts and verdict behind the answer, for the proof view. */
+  return async function answerCase(request: CaseRequest, onProof?: (facts: Facts, verdict: Verdict) => void): Promise<PipelineResult> {
     const start = Date.now();
     const deadline = start + totalMs;
     const abort = new AbortController();
@@ -193,8 +194,13 @@ export function createAnswerer(readers: Reader[], totalMs = TOTAL_MS, backupAfte
       const order = (a: Attempt) =>
         (a.done ? 0 : a.reading!.flagged.length > 0 ? 2 : 0) * readers.length + readers.indexOf(a.reader);
       const best = attempts.filter((a) => a.reading).sort((a, b) => order(a) - order(b))[0];
-      if (best) return result(best);
-      const verdict = decide(readWithRules(request));
+      if (best) {
+        onProof?.(best.reading!.cleaned, best.reading!.verdict);
+        return result(best);
+      }
+      const facts = readWithRules(request);
+      const verdict = decide(facts);
+      if (verdict) onProof?.(facts, verdict);
       return {
         ...guardAnswer(request, verdict),
         reader: "rules",
@@ -223,6 +229,9 @@ export function readersFromEnv(env: Record<string, string | undefined> = process
     ...(key ? [geminiReader(key)] : []),
   ];
 }
+
+/** Visitors' own cases use GPT-OSS only, so they can't use up Gemini's quota for judging. */
+export const demoAnswerer = () => createAnswerer(readersFromEnv({ ...process.env, GEMINI_API_KEY: undefined }));
 
 /** The judged setup: the next model does the second check, which spreads calls over two limits. */
 export const judgedAnswerer = () => createAnswerer(readersFromEnv(), TOTAL_MS, LITE_BACKUP_AFTER_MS, true);

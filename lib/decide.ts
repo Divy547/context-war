@@ -21,6 +21,18 @@ interface Requirement {
   notice: string | null;
 }
 
+/** One requirement in force and how it came out, for the proof view. */
+export interface Check {
+  /** The requirement in the record's own words. */
+  clause: string;
+  /** The separate quotes the clause was put together from. */
+  quotes: string[];
+  status: Outcome["status"];
+  gap?: Gap;
+  /** Alternative record sets that show the status, policy included. */
+  proofs: string[][];
+}
+
 export interface Verdict {
   decision: Decision;
   evidence: string[];
@@ -29,9 +41,11 @@ export interface Verdict {
   open: Condition[];
   /** Every condition of the requirements in force. */
   conditions: Condition[];
+  checks: Check[];
 }
 
 const key = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+const distinct = (list: string[]) => [...new Set(list)];
 const fieldsOf = (rule: Rule) => rule.any_of.flat().map((c) => key(c.field));
 
 function compare(op: Condition["op"], value: number, limit: number): boolean {
@@ -80,7 +94,7 @@ export function decide(facts: Facts, config: RulesConfig = RULES): Verdict | nul
     if (drafts.length === 0) return null;
     if (config.draftOnly === "insufficient_info") {
       trace.push("Only a draft policy exists, and a draft never counts as final.");
-      return { decision: "insufficient_info", evidence: [drafts[0]!.doc], trace, open: [], conditions: [] };
+      return { decision: "insufficient_info", evidence: [drafts[0]!.doc], trace, open: [], conditions: [], checks: [] };
     }
     policies = currentPolicies(drafts, trace);
   }
@@ -114,7 +128,7 @@ export function decide(facts: Facts, config: RulesConfig = RULES): Verdict | nul
   const mainPolicy = policies[0]!.doc;
   if (requirements.length === 0) {
     trace.push("The final policy has no readable requirements.");
-    return { decision: "insufficient_info", evidence: [mainPolicy], trace, open: [], conditions: [] };
+    return { decision: "insufficient_info", evidence: [mainPolicy], trace, open: [], conditions: [], checks: [] };
   }
 
   // --- Student records that count: the right person, official, in effect, not replaced
@@ -217,6 +231,12 @@ export function decide(facts: Facts, config: RulesConfig = RULES): Verdict | nul
     return { ...outcome, proofs: outcome.proofs.map((p) => [...base, ...p]) };
   });
 
+  const checks = evaluated.map((o, i): Check => ({
+    clause: requirements[i]!.rule?.any_of.map((b) => distinct(b.map((c) => c.quote)).join(" and ")).filter((c, j, all) => all.indexOf(c) === j).join(" or ") ?? "Requirement removed",
+    quotes: distinct(requirements[i]!.rule?.any_of.flat().map((c) => c.quote) ?? []),
+    status: o.status, gap: o.gap, proofs: o.proofs,
+  }));
+
   // --- Decide, then cite the smallest proof
   const policyDocs = policies.map((p) => p.doc);
   const noticeDocs = notices.map((n) => n.doc);
@@ -227,7 +247,7 @@ export function decide(facts: Facts, config: RulesConfig = RULES): Verdict | nul
       .filter((r, i) => r.rule && evaluated[i]!.status === "unknown")
       .flatMap((r) => r.rule!.any_of.flat())
       .filter((c) => evaluateRecords(c).gap === "missing" && !records.some((r) => r.kind === "pending" && key(r.field) === key(c.field)));
-    return { decision, evidence, trace, open, conditions: requirements.flatMap((r) => r.rule?.any_of.flat() ?? []) };
+    return { decision, evidence, trace, open, conditions: requirements.flatMap((r) => r.rule?.any_of.flat() ?? []), checks };
   };
   const best = (outcomes: Outcome[]) => smallest(outcomes.flatMap((o) => o.proofs))!;
 

@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import { Anek_Latin } from "next/font/google";
 import type { ReactNode } from "react";
+import "./globals.css";
+
+const anek = Anek_Latin({ subsets: ["latin"], axes: ["wdth"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "Context War",
@@ -9,7 +13,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body className={anek.className}>{children}</body>
     </html>
   );
 }

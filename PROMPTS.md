@@ -291,3 +291,31 @@ Asking GPT-OSS directly for the answer scored 67.8. It was faster, at 1.4 second
 - One request took 25.8 seconds, over our limit. The app now stops at 23.
 
 **Caution:** the new cases use the same wording as the development cases. The held-out cases have still not been run.
+
+---
+
+## 16 · The held-out test and the proof view · 20 Dec, about 2:28 AM
+
+**Goal:** switch the main model, test the deployed app on cases nobody had tuned on, then start the product page.
+
+**Prompt:**
+> All three approved. Commit first, then deploy, then run the held-out cases.
+>
+> - Run the 40 held-out cases once through the live URL, so we test the real deployed app. [...]
+> - Don't look at the individual held-out cases or tune on them, even if the score is low.
+> - Then send 20 development cases to the live URL at the same time. All 20 must come back valid and under 25 seconds. [...]
+>
+> After that, start the product page: the proof view first, using saved results. Visitors' own cases should use only GPT-OSS.
+
+**Result:**
+- Held-out cases on the live site: 100 out of 100, average 4.7 s, slowest 10.5 s. Gemini 3.1 Flash Lite answered all 40.
+- 20 at once: all valid, score 97.0, slowest 7.9 s. Three models shared the work.
+- The proof view shows the verdict, each requirement, the records that prove it, and why every other record was set aside.
+
+**AI ideas:** the strip of 30 slips with the cited ones raised, the yellow marker on the words that count, and the limits on visitors' checks.
+
+**What went wrong:**
+- One of the 20 simultaneous answers was wrong (DEV-13). It was right on three more tries, and the test hadn't saved enough to show why. The script now prints the full reply when a development case goes wrong.
+- First versions of the page gave some wrong reasons, such as calling another student's record "another drive", and marked the "it" inside "eligibility".
+
+**Caution:** our own generator wrote the held-out cases, so the judges' cases may be harder.
