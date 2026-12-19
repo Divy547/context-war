@@ -89,3 +89,17 @@ I listed five hardest parts, from document authority to strict JSON output.
 **Check:** the AI read the providers' own docs. Groq's free tier covers only about 28–40 cases a day by its estimate. Gemini and Vercel don't publish their free request limits, so the design needs a 100-case rehearsal before submission.
 
 **Status:** proposed, not approved yet. No accuracy or speed has been measured.
+
+---
+
+## 07 · Organizers answer our edge cases · 19 Dec, 10:51 PM
+
+**Goal:** replace assumptions with official rules before writing the decision code.
+
+**Input:** I shared the organizers' reply to four edge-case questions the AI had drafted from its review in 02. The full answers are in [organizer-clarifications.md](problem-statements/organizer-clarifications.md).
+
+**Now confirmed:** two failing values are a proven disqualifier, an official notice replaces the clause it amends, and a draft never counts as the final policy.
+
+**Still waiting:** the decision when both conflicting values pass, the records to cite when one requirement is missing and another is in conflict, and how to answer when only a draft exists.
+
+**Result:** the confirmed rules are recorded. The open cases will be easy to switch in code once the organizers confirm them.
