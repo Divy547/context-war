@@ -65,3 +65,27 @@ I listed five hardest parts, from document authority to strict JSON output.
 > how will u maintain prompts.md
 
 **Result:** this repo, this log and the prompt-capture hook. Earlier prompts were recovered from the Claude Code session transcript. No agent code yet; the architecture comes next, for review.
+
+---
+
+## 05 · First model and hosting proposal · 19 Dec, 10:29 PM
+
+**Prompt:**
+> I'd prefer a model with sufficient reasoning and structured-output capabilities, reasonable memory requirements, low cost, and reliable availability during judging. [...] Vercel is my preferred choice.
+
+**AI response:** Gemini 3.8 Flash on the paid tier (about $5), GPT-OSS 120B on Groq as the fallback, and Vercel for hosting. It proposed that the LLM only extracts facts, while plain code decides and picks the evidence.
+
+**Decision:** I didn't accept the paid plan. See 06.
+
+---
+
+## 06 · Asking for a zero-cost design · 19 Dec, 10:35 PM
+
+**Prompt:**
+> I want to avoid paid API credits while ensuring we can handle 100 evaluation requests without quota exhaustion or downtime. [...] Recommend the most practical solution based on verified free-tier limits, accuracy and reliability. Include trade-offs and realistic capacity.
+
+**AI response:** a chain of free routes: Gemini 3.8 Flash, GPT-OSS 120B through Vercel AI Gateway, the same model on Groq, then a rule-based reader.
+
+**Check:** the AI read the providers' own docs. Groq's free tier covers only about 28–40 cases a day by its estimate. Gemini and Vercel don't publish their free request limits, so the design needs a 100-case rehearsal before submission.
+
+**Status:** proposed, not approved yet. No accuracy or speed has been measured.
