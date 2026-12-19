@@ -45,12 +45,12 @@ function toReading(facts: Facts, request: CaseRequest): Reading {
  * Answers cases with the first reader, using the others as backups. Limits are
  * remembered per answerer, so each server instance learns them by itself.
  */
-export function createAnswerer(readers: Reader[]) {
+export function createAnswerer(readers: Reader[], totalMs = TOTAL_MS, backupAfterMs = BACKUP_AFTER_MS) {
   const blockedUntil = new Map<string, number>();
 
   return async function answerCase(request: CaseRequest): Promise<PipelineResult> {
     const start = Date.now();
-    const deadline = start + TOTAL_MS;
+    const deadline = start + totalMs;
     const abort = new AbortController();
     const log: string[] = [];
     const attempts: Attempt[] = [];
@@ -59,7 +59,7 @@ export function createAnswerer(readers: Reader[]) {
       new Promise<void>((resolve) => {
         timers.add(setTimeout(resolve, Math.max(0, ms)));
       });
-    const timeUp = sleep(TOTAL_MS);
+    const timeUp = sleep(totalMs);
 
     const begin = (reader: Reader): Attempt => {
       const attempt: Attempt = { reader, done: false, finished: Promise.resolve() };
@@ -95,7 +95,7 @@ export function createAnswerer(readers: Reader[]) {
           continue;
         }
         const attempt = begin(reader);
-        await Promise.race([attempt.finished, sleep(BACKUP_AFTER_MS), timeUp]);
+        await Promise.race([attempt.finished, sleep(backupAfterMs), timeUp]);
         if (attempt.done && attempt.reading) break;
       }
       // An earlier reader is preferred, so give it until the deadline.
@@ -146,10 +146,10 @@ export function createAnswerer(readers: Reader[]) {
   };
 }
 
-/** MAIN_MODEL=gateway makes GPT-OSS the main model and Gemini the backup. */
+/** GPT-OSS is the main model and Gemini the backup. MAIN_MODEL=gemini swaps them. */
 export function readersFromEnv(env: Record<string, string | undefined> = process.env): Reader[] {
   const gatewayKey = env.AI_GATEWAY_API_KEY || env.VERCEL_AI_GATEWAY_API_KEY;
   const gemini = env.GEMINI_API_KEY ? [geminiReader(env.GEMINI_API_KEY)] : [];
   const gateway = gatewayKey ? [gatewayReader(gatewayKey)] : [];
-  return env.MAIN_MODEL === "gateway" ? [...gateway, ...gemini] : [...gemini, ...gateway];
+  return env.MAIN_MODEL === "gemini" ? [...gemini, ...gateway] : [...gateway, ...gemini];
 }

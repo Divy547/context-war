@@ -2,9 +2,47 @@
 
 Saved 19 Dec 2026, 11:10 PM IST. All times are IST. "The user" is the person running this project; "you" is the Claude Code session reading this.
 
-**Status:** the user approved this plan. No code has been written. When the user asks you to continue, start at the first unchecked step in [Steps](#steps). You don't need to ask for approval again, except where a step or the limits below say so.
+**Status:** the user approved this plan on 19 Dec and changed it on 20 Dec. [Changes approved on 20 Dec](#changes-approved-on-20-dec) wins wherever the two differ. When the user asks you to continue, start at the first unchecked step in [Steps](#steps). You don't need to ask for approval again, except where a step or the limits below say so.
 
 **Deadline:** submissions close **20 Dec 2026, 8:45 PM**. The live URL must then stay up, on the submitted commit, until 27 Dec.
+
+## Changes approved on 20 Dec
+Set by the user at about 12:35 AM. Priority order: always return a valid answer, then accuracy, then speed.
+
+**Spending:** at most **$1 of the free credit on testing in total**. No top-ups, no billing. Used so far: $0.082.
+
+- [x] **Groq check and 10-request load test first,** then report to the user before the full tuning run. Results are below.
+- [ ] **Main model: GPT-OSS 120B.** Provider order Groq, Nebius, Baseten, using `order` and not `only`. Keep Groq only if its score is at least as good as the current setup. **Progress:** GPT-OSS is the default in code, but not deployed. The Groq decision is with the user.
+- [ ] **Accuracy:** run the 40 development cases and tune on the mistakes.
+  - [ ] Before returning `insufficient_info` for a missing record, do a second check: list the student's records and ask only about that requirement.
+  - [ ] Try low reasoning effort (already in use) and a shorter output format. Keep them only if the score holds.
+  - [ ] Compare with asking GPT-OSS directly for the answer and citations. Keep whichever scores higher.
+  - [ ] When tuning is finished, run the 40 held-out cases **once** and show totals only.
+- [ ] **Speed:** under 8 seconds for most requests, never over 25, including the main call, retry, second check and backup. Show the user the time budget.
+- [ ] **Load:** 10 at once is done; 20 at once is still to do. Report rate-limit errors and the slowest response.
+- [ ] **Gemini is backup only.** At most 4 calls, 60-second limit, lowest thinking setting. 2 are used; the other 2 come after 8 AM (`eval/gemini-check.ts` makes exactly 2). Make it the main model again only if it answers reliably in under 10 seconds, scores higher than GPT-OSS, and its daily limit covers judging.
+
+### Results, 20 Dec, 12:40 to 12:45 AM
+Run locally with Gemini switched off, so no Gemini calls were used.
+
+**Same 10 development cases on each setup**
+
+| Setup | Score | Average | Slowest | Cost |
+|---|---|---|---|---|
+| As committed in `c2f6b57` (gateway picks the provider) | 53.2 | 10.0 s | 16.3 s | $0.0150 |
+| Gateway picks, plus the output format in the prompt | 64.1 | 8.5 s | 13.3 s | $0.0146 |
+| Groq first, plus the output format in the prompt | 58.8 | 4.8 s | 13.7 s | $0.0255 |
+
+Ten cases are few: one changed decision moves the average by 4 points or more.
+
+**10 requests at once, Groq first, on 10 other development cases:** no rate-limit errors, average 5.6 s, slowest 11.4 s, $0.0190. Every answer came from GPT-OSS. Score 43.7. Groq gave the first answer for only 2 of the 10; the gateway sent the rest to other providers.
+
+**What we learned**
+- Groq works with the free credit. It sometimes rejects its own output for not matching the schema, and the gateway then moves to the next provider.
+- Some providers don't enforce the output schema or show it to the model, so the prompt now describes the format (`shapeText`).
+- The gateway's own provider timeouts only work with our own provider keys. `lib/readers/gateway.ts` therefore gives up after 7 seconds and asks again, starting from the next provider.
+- Most mistakes are in reading branch rules, and in reporting conflicts that aren't there.
+- **Gemini is slow, not down:** 11.8 s and 26.2 s on the two 30-record cases, 100/100 on both, no quote mismatches. `low` is its lowest thinking setting; `minimal` isn't supported. Starting it as backup after 12 seconds leaves it 13, which would have been too short for the second case.
 
 ## What we're building
 A live endpoint, `POST /api/context-war`. It gets a question and 30 short records, decides whether a student is `eligible`, `ineligible` or `insufficient_info` for a placement drive, and cites the one to five records that prove it. A product page explains the answers.
@@ -82,15 +120,15 @@ One Next.js (TypeScript) app on Vercel. The model only reads the records. Code m
 | Use | Model | Access |
 |---|---|---|
 | Everyday testing | Claude Haiku 5.5, low effort | `claude -p` on the user's Pro plan. Local scripts only; the deployed app can't use it |
-| Final tuning and production | Gemini 3.8 Flash, free tier | Direct, with `GEMINI_API_KEY` |
-| Backup | GPT-OSS 120B (`openai/gpt-oss-120b`) | Vercel AI Gateway free credit, with `AI_GATEWAY_API_KEY` |
+| Final tuning and production | GPT-OSS 120B (`openai/gpt-oss-120b`) | Vercel AI Gateway free credit, with `AI_GATEWAY_API_KEY` |
+| Backup | Gemini 3.8 Flash, free tier | Direct, with `GEMINI_API_KEY` |
 | Last resort | Rule-based reader | Plain code, used only if both models fail |
 
-Groq, mentioned in older `PROMPTS.md` entries, was dropped.
+Groq is now used as a provider through the Gateway, not with its own key.
 
-**Which model is main:** Gemini, if its daily limit covers the 100 judged requests plus at least 30 spare. Otherwise GPT-OSS is main and Gemini is the backup.
+**Which model is main:** GPT-OSS, changed by the user on 20 Dec.
 
-**Switching, within one request** (with Gemini as main; swap the two if GPT-OSS is main)
+**Switching, within one request** (written with Gemini as main; GPT-OSS is main now, so swap the two)
 - On any Gemini limit error, switch to GPT-OSS immediately.
 - If Gemini fails in another way or is silent for about 12 seconds, start GPT-OSS. Still prefer Gemini's answer if it arrives in time.
 - If both are rate limited, wait briefly and retry before using the rule-based reader.
@@ -136,14 +174,14 @@ Times are targets. Three are fixed: Gemini testing ends at 1:30 PM, features sto
 - [x] **By 12:30 AM: stub live.** Live at https://context-war-theta.vercel.app. Create the Next.js app with `POST /api/context-war`. It validates the request and returns a valid placeholder answer with a real ID. Ask the user to log in by typing `! npx vercel login`, then deploy, then test the live URL with the sample request. *Needs: Vercel login.*
 - [x] By 12:30 AM: add entry 08 to `PROMPTS.md` about this planning round. The user's exact messages are in `.prompt-log/raw.md`.
 - [x] By 2:00 AM: build the rule-based reader, decision, citations and output guard, with the unit tests listed under [Checks](#checks). Deploy when the sample returns `eligible` with D1, D3 and D5.
-- [ ] By 3:00 AM: add the Gemini, GPT-OSS and Haiku readers, the quote retry and model switching. Tests can use fake model responses until the keys arrive. Then ask the user to add both keys to the Vercel project, and deploy. *Live calls need: both API keys.* **Progress:** deployed with both keys. GPT-OSS answers live. Still to do: a successful Gemini call. On 19 Dec at about 11:50 PM, two local calls were silent for 25 seconds and the live call got a 503 "high demand".
+- [ ] By 3:00 AM: add the Gemini, GPT-OSS and Haiku readers, the quote retry and model switching. Tests can use fake model responses until the keys arrive. Then ask the user to add both keys to the Vercel project, and deploy. *Live calls need: both API keys.* **Progress:** both models have now answered real cases. Still to do: deploy the 20 Dec changes.
 
 ### Morning, 20 Dec
-- [ ] By 8:00 AM: write the test set. Every case has 30 records: 40 development, 40 held-out and 20 extra variations. Include pairs where one changed fact flips the answer. Put any teammate-written cases in the held-out set.
-- [ ] By 9:45 AM: tune on the development cases with Haiku. Compare this design with simply asking the model for the answer, and keep whichever scores higher. Cache results to save the Pro limit.
-- [ ] By 10:00 AM: fill in the Gemini call table below with the real limits, show the user the total, and **wait for their go-ahead.** If the daily limit can't cover judging plus 30 spare, make GPT-OSS the main model now and run the live tests below on it. *Needs: Gemini's limits.*
-- [ ] 10:00 to 11:15 AM: do the final tuning on Gemini, using development cases only. Deploy the tuned version before the next step.
-- [ ] 11:15 AM to 12:15 PM: run the 100-request test on the live URL, one request at a time: 40 held-out, 40 development and 20 variations.
+- [x] By 8:00 AM: write the test set. Every case has 30 records: 40 development, 40 held-out and 20 extra variations. Include pairs where one changed fact flips the answer. Put any teammate-written cases in the held-out set.
+- [ ] By 9:45 AM: tune on the development cases with Haiku. Compare this design with simply asking the model for the answer, and keep whichever scores higher. Cache results to save the Pro limit. **Progress:** this design scored 100 on all 40 development cases with Haiku. The direct-answer comparison has not been run; it could only tie on these cases.
+- [ ] *(Replaced by the 20 Dec changes.)* By 10:00 AM: fill in the Gemini call table below with the real limits, show the user the total, and **wait for their go-ahead.** If the daily limit can't cover judging plus 30 spare, make GPT-OSS the main model now and run the live tests below on it. *Needs: Gemini's limits.*
+- [ ] *(Replaced: tune on GPT-OSS.)* 10:00 to 11:15 AM: do the final tuning on Gemini, using development cases only. Deploy the tuned version before the next step.
+- [ ] *(Needs rechecking with the user: the held-out cases may run only once, and Gemini has a 4-call cap.)* 11:15 AM to 12:15 PM: run the 100-request test on the live URL, one request at a time: 40 held-out, 40 development and 20 variations.
 - [ ] 12:15 to 12:45 PM: send 10 requests at once, then 20 at once, to the live URL.
 - [ ] By 1:00 PM: score GPT-OSS on the same 40 held-out cases through the Gateway, then confirm the main model with the rule under [Models](#models). If GPT-OSS also scores clearly higher, tell the user.
 - [ ] **1:30 PM: Gemini testing is over.** The daily quota resets here.

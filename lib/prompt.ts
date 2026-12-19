@@ -67,6 +67,23 @@ export function modelSchema(request: CaseRequest): Record<string, unknown> {
   return simplify(schema) as Record<string, unknown>;
 }
 
+/** The same schema as short TypeScript-like text, for providers that don't show the model the schema. */
+export function shapeText(request: CaseRequest): string {
+  type Node = {
+    $ref?: string; enum?: string[]; type?: string | string[]; anyOf?: Node[]; items?: Node; properties?: Record<string, Node>;
+  };
+  const schema = modelSchema(request) as Node & { $defs: Record<string, Node> };
+  const show = (node: Node): string => {
+    if (node.$ref) return show(schema.$defs[node.$ref.split("/").pop()!]!);
+    if (node.enum) return node.enum[0] === request.documents[0]!.id ? "RecordID" : node.enum.map((v) => JSON.stringify(v)).join("|");
+    if (node.anyOf) return node.anyOf.map(show).join("|");
+    if (node.type === "array") return `Array<${show(node.items!)}>`;
+    if (node.properties) return `{${Object.entries(node.properties).map(([k, v]) => `${k}: ${show(v)}`).join(", ")}}`;
+    return [node.type].flat().join("|");
+  };
+  return `OUTPUT: one JSON object of exactly this shape. Include every key, using null or [] when there is nothing to report. RecordID is a record's id.\n${show(schema)}`;
+}
+
 /** Turn anyOf [type, null] into the shorter {"type": [type, "null"]}. */
 function simplify(node: unknown): unknown {
   if (Array.isArray(node)) return node.map(simplify);

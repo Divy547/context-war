@@ -170,3 +170,50 @@ I also asked for a stub deployment before the decision code, and for held-out ca
 
 **My direction for the test set:**
 > For the 100-case set, vary the wording, record order and ID formats so the cases don't all match how our code expects records to look. Include plenty of distractors. Don't look at held-out failures while tuning.
+
+---
+
+## 11 · A test set that doesn't match our own wording · 19 Dec, about 11:55 PM
+
+**Goal:** follow my direction in 10: varied wording, order and IDs, with plenty of distractors.
+
+**What the AI built:** a generator for 40 development, 40 held-out and 20 variation cases, each with 30 records. Each scenario states its own expected answer, so the app's decision code doesn't grade itself. Held-out cases use separate wording, names and ID formats, and the runner prints only their totals.
+
+**Result:**
+
+| Reader | Development (40) | Held-out (40) |
+|---|---|---|
+| Rule-based reader | 68.1 | 23.7 |
+| Claude Haiku 5.5 (testing only) | 100 | not run yet |
+
+**What it shows:** pattern matching breaks when the wording changes, which is why it is only the last resort. Haiku's 100 is on cases the AI wrote, and Haiku is not the production model, so it doesn't predict the judged score.
+
+---
+
+## 12 · Making GPT-OSS the main model, and finding out it misreads · 20 Dec, about 12:35 AM
+
+**Goal:** stop depending on Gemini, and compare providers before spending more credit.
+
+**Prompt:**
+> All three requests approved, with the changes below. Priority order: always return a valid answer, then accuracy, then speed. Stay at zero cost: no top-ups, no billing, and at most $1 of the free credit on testing in total.
+>
+> [...] On AI Gateway, set the provider order to Groq, then Nebius, then Baseten. Use `order`, not `only`, so it can still fall back to others. Add a provider timeout so a slow one is skipped. [...] Run the same 10 development cases on Groq and on the current setup. Compare score, average time, slowest time and cost. Keep Groq only if its score is at least as good.
+>
+> [...] Do the Groq check and the 10-request load test first, and tell me the results before the full tuning run.
+
+**Result, same 10 cases:**
+
+| Setup | Score | Average time | Slowest | Cost |
+|---|---|---|---|---|
+| As it was | 53.2 | 10.0 s | 16.3 s | $0.0150 |
+| As it was, plus the output format in the prompt | 64.1 | 8.5 s | 13.3 s | $0.0146 |
+| Groq first, plus the output format in the prompt | 58.8 | 4.8 s | 13.7 s | $0.0255 |
+
+Ten requests at once caused no rate-limit errors, and the slowest took 11.4 seconds.
+
+**What went wrong:**
+- GPT-OSS often misread branch rules and reported conflicts that weren't there. Accuracy is now the main problem.
+- Some providers ignored the required output format. The AI's fix was to describe the format in the prompt too.
+- The gateway's provider timeout only works with your own provider keys, so the AI built the timeout into the app.
+
+**Gemini:** it answered two long cases correctly, in 11.8 and 26.2 seconds. It is slow, not unavailable.

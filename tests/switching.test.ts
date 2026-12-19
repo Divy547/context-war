@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createAnswerer, readersFromEnv } from "@/lib/pipeline";
-import { modelSchema } from "@/lib/prompt";
+import { modelSchema, shapeText } from "@/lib/prompt";
 import { gatewayReader } from "@/lib/readers/gateway";
 import { geminiRateLimit, geminiReader, nextPacificMidnight } from "@/lib/readers/gemini";
 import { readWithRules } from "@/lib/readers/rules";
@@ -139,11 +139,33 @@ describe("providers", () => {
     expect((await run(createAnswerer([geminiReader("k")]))).reader).toBe("gemini-3.8-flash");
     expect((await run(createAnswerer([gatewayReader("k")]))).reader).toBe("openai/gpt-oss-120b");
   });
+  it("skips a slow, failing or malformed provider and asks the next one first", async () => {
+    const orders: string[][] = [];
+    const reply = (text: string) => Response.json({ choices: [{ message: { content: text } }] });
+    vi.stubGlobal("fetch", (_: string, init: RequestInit) => {
+      orders.push(JSON.parse(init.body as string).providerOptions.gateway.order);
+      if (orders.length === 3) return Promise.resolve(reply(JSON.stringify(good())));
+      if (orders.length === 2) return Promise.resolve(reply('{"policies":[]}'));
+      return new Promise((_resolve, reject) => {
+        init.signal!.addEventListener("abort", () => reject(init.signal!.reason));
+      });
+    });
+    const pending = gatewayReader("k", { timeoutMs: 50 }).read(request, new AbortController().signal);
+    vi.useRealTimers();
+    expect((await pending).policies.length).toBeGreaterThan(0);
+    expect(orders).toEqual([["groq", "nebius", "baseten"], ["nebius", "baseten"], ["baseten"]]);
+  });
+  it("describes the whole output shape, without repeating the IDs", () => {
+    const text = shapeText(request);
+    for (const key of ["target", "any_of", "replaces", "is_correction", "replacement", '"gte"|"gt"']) expect(text).toContain(key);
+    expect(text).toContain("supersedes: Array<RecordID>");
+    expect(text).not.toContain("undefined");
+  });
   it("accepts either Gateway key name, and can swap the main model", () => {
     const names = (env: Record<string, string>) => readersFromEnv(env).map((r) => r.name);
     expect(names({})).toEqual([]);
-    expect(names({ GEMINI_API_KEY: "a", VERCEL_AI_GATEWAY_API_KEY: "b" })).toEqual(["gemini-3.8-flash", "openai/gpt-oss-120b"]);
-    expect(names({ GEMINI_API_KEY: "a", AI_GATEWAY_API_KEY: "b", MAIN_MODEL: "gateway" })).toEqual(["openai/gpt-oss-120b", "gemini-3.8-flash"]);
+    expect(names({ GEMINI_API_KEY: "a", VERCEL_AI_GATEWAY_API_KEY: "b" })).toEqual(["openai/gpt-oss-120b", "gemini-3.8-flash"]);
+    expect(names({ GEMINI_API_KEY: "a", AI_GATEWAY_API_KEY: "b", MAIN_MODEL: "gemini" })).toEqual(["gemini-3.8-flash", "openai/gpt-oss-120b"]);
   });
   it("lists the record IDs only once in the schema", () => {
     const ids = Array.from({ length: 30 }, (_, i) => ({ id: `REC-${i}`, text: "" }));
