@@ -1,7 +1,7 @@
 import { modelSchema, retryPrompt, shapeText, SYSTEM_PROMPT, userPrompt } from "../prompt";
 import { z } from "zod";
 import { findingsSchema, RECHECK_PROMPT, recheckPrompt } from "../recheck";
-import { parseFacts, RateLimitError, type Reader, type Usage } from "./types";
+import { parseFacts, RateLimitError, type ModelCall, type Reader } from "./types";
 
 const MODEL = "openai/gpt-oss-120b";
 const URL = "https://ai-gateway.vercel.sh/v1/chat/completions";
@@ -15,22 +15,15 @@ export const PROVIDER_TIMEOUT_MS = 7_000;
 /** The second check reads a few records, so a provider that takes longer is stuck. */
 export const RECHECK_TIMEOUT_MS = 3_000;
 
-/** One HTTP request to the gateway, reported for the eval scripts. */
-export interface GatewayCall extends Usage {
-  ms: number;
-  cost: number;
-  /** Providers tried in order, with the reason if one failed. */
-  providers: string[];
-  error?: string;
-}
-
 export interface GatewayOptions {
-  /** An empty list leaves the choice to the gateway. */
+  model?: string;
+  effort?: "minimal" | "low";
+  /** An empty list leaves the choice to the gateway. Only GPT-OSS has a default order. */
   order?: string[];
   timeoutMs?: number;
   /** Describe the output format in the prompt as well as in the schema. */
   shape?: boolean;
-  onCall?: (call: GatewayCall) => void;
+  onCall?: (call: ModelCall) => void;
 }
 
 interface Body {
@@ -59,20 +52,20 @@ interface Prompt<T> {
  * a slow provider is skipped here: abort, then ask again starting from the next.
  */
 export function gatewayClient(apiKey: string, options: GatewayOptions = {}) {
-  const { order = PROVIDER_ORDER, timeoutMs = PROVIDER_TIMEOUT_MS, onCall } = options;
+  const { model = MODEL, effort = "low", order = model === MODEL ? PROVIDER_ORDER : [], timeoutMs = PROVIDER_TIMEOUT_MS, onCall } = options;
   return async function ask<T>({ system, content, schema, parse }: Prompt<T>, signal: AbortSignal): Promise<T> {
     const send = async (providers: string[], limited: boolean) => {
       const start = Date.now();
-      const call: GatewayCall = { ms: 0, input: 0, output: 0, cost: 0, providers: [] };
+      const call: ModelCall = { ms: 0, input: 0, output: 0, cost: 0, providers: [] };
       try {
         const response = await fetch(URL, {
           method: "POST",
           signal: limited ? AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]) : signal,
           headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
           body: JSON.stringify({
-            model: MODEL,
+            model,
             messages: [{ role: "system", content: system }, { role: "user", content }],
-            reasoning: { effort: "low" },
+            reasoning: { effort },
             response_format: {
               type: "json_schema",
               json_schema: { name: "result", strict: true, schema },
@@ -120,7 +113,7 @@ export function gatewayReader(apiKey: string, options: GatewayOptions = {}): Rea
   const ask = gatewayClient(apiKey, options);
   const askAgain = gatewayClient(apiKey, { ...options, timeoutMs: RECHECK_TIMEOUT_MS });
   return {
-    name: MODEL,
+    name: options.model ?? MODEL,
     read: (request, signal, retry) =>
       ask({
         system: options.shape === false ? SYSTEM_PROMPT : `${SYSTEM_PROMPT}\n\n${shapeText(request)}`,

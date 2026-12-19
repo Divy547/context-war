@@ -27,6 +27,8 @@ export interface Verdict {
   trace: string[];
   /** Conditions with no usable record that left the answer open. Worth a second look. */
   open: Condition[];
+  /** Every condition of the requirements in force. */
+  conditions: Condition[];
 }
 
 const key = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
@@ -78,7 +80,7 @@ export function decide(facts: Facts, config: RulesConfig = RULES): Verdict | nul
     if (drafts.length === 0) return null;
     if (config.draftOnly === "insufficient_info") {
       trace.push("Only a draft policy exists, and a draft never counts as final.");
-      return { decision: "insufficient_info", evidence: [drafts[0]!.doc], trace, open: [] };
+      return { decision: "insufficient_info", evidence: [drafts[0]!.doc], trace, open: [], conditions: [] };
     }
     policies = currentPolicies(drafts, trace);
   }
@@ -112,7 +114,7 @@ export function decide(facts: Facts, config: RulesConfig = RULES): Verdict | nul
   const mainPolicy = policies[0]!.doc;
   if (requirements.length === 0) {
     trace.push("The final policy has no readable requirements.");
-    return { decision: "insufficient_info", evidence: [mainPolicy], trace, open: [] };
+    return { decision: "insufficient_info", evidence: [mainPolicy], trace, open: [], conditions: [] };
   }
 
   // --- Student records that count: the right person, official, in effect, not replaced
@@ -225,7 +227,7 @@ export function decide(facts: Facts, config: RulesConfig = RULES): Verdict | nul
       .filter((r, i) => r.rule && evaluated[i]!.status === "unknown")
       .flatMap((r) => r.rule!.any_of.flat())
       .filter((c) => evaluateRecords(c).gap === "missing" && !records.some((r) => r.kind === "pending" && key(r.field) === key(c.field)));
-    return { decision, evidence, trace, open };
+    return { decision, evidence, trace, open, conditions: requirements.flatMap((r) => r.rule?.any_of.flat() ?? []) };
   };
   const best = (outcomes: Outcome[]) => smallest(outcomes.flatMap((o) => o.proofs))!;
 

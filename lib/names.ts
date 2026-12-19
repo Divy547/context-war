@@ -39,6 +39,13 @@ export function isPerson({ name, rolls: known }: Person, text: string): boolean 
   return name.length > 1 && new RegExp(`(?<![\\p{L}\\p{N}-])${escape(name.at(-1)!)},\\s*${name.slice(0, -1).map(escape).join("\\s+")}(?![\\p{L}\\p{N}-])`, "iu").test(text);
 }
 
+/** True if the text names this drive exactly, and doesn't exclude it. */
+export function isDrive(drive: string, text: string): boolean {
+  const name = tokens(drive).filter((t) => !/^(?:the|drive|campus|placement)$/i.test(t));
+  if (name.length === 0 || /\b(?:except|excluding|other than|(?:does|do) not apply)\b/i.test(text)) return false;
+  return new RegExp(`(?<![\\p{L}\\p{N}-])${name.map(escape).join("\\s+")}(?![\\p{L}\\p{N}-])`, "iu").test(text) && !isOtherDrive(drive, text);
+}
+
 function distance(a: string, b: string): number {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (let i = 1; i <= a.length; i++) {

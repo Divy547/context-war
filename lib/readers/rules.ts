@@ -55,7 +55,7 @@ function findOp(text: string, fallback: "gte" | "lte"): Condition["op"] {
   return fallback;
 }
 
-const findField = (text: string) => FIELDS.find((f) => f.pattern.test(text));
+export const findField = (text: string) => FIELDS.find((f) => f.pattern.test(text));
 const findBranches = (text: string) => BRANCHES.filter(([, p]) => p.test(text)).map(([name]) => name);
 
 /** The drive and student named in the question. */

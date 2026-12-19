@@ -21,6 +21,15 @@ export interface Usage {
   output: number;
 }
 
+/** One HTTP request to a model, reported for the eval scripts. */
+export interface ModelCall extends Usage {
+  ms: number;
+  cost: number;
+  /** Providers tried in order, with the reason if one failed. */
+  providers: string[];
+  error?: string;
+}
+
 /** A rate limit, with the time after which this reader may be tried again. */
 export class RateLimitError extends Error {
   constructor(message: string, readonly until: number) {

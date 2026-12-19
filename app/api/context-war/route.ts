@@ -1,9 +1,9 @@
-import { createAnswerer, readersFromEnv } from "@/lib/pipeline";
+import { judgedAnswerer } from "@/lib/pipeline";
 import { parseCase } from "@/lib/schema";
 
 export const maxDuration = 30;
 
-const answerCase = createAnswerer(readersFromEnv());
+const answerCase = judgedAnswerer();
 
 export async function POST(request: Request): Promise<Response> {
   let body: unknown;

@@ -210,8 +210,14 @@ const write = (name: string, cases: Case[]) => {
   console.log(`${name}: ${cases.length} cases`);
 };
 const twice = [...SCENARIOS, ...SCENARIOS];
-write("dev", twice.map((s, i) => build(`DEV-${number(i)}`, s, DEV, 100 + i)));
-write("heldout", twice.map((s, i) => build(`HELD-${number(i)}`, s, HELDOUT, 500 + i)));
-// Both halves of a pair share a seed, so they share people, cutoffs and most records.
-write("variations", FLIPS.flatMap((pair, i) =>
-  pair.map((type, j) => build(`VAR-${number(i)}${"ab"[j]}`, find(type), i % 2 ? HELDOUT : DEV, 900 + i))));
+if (process.argv[2] === "fresh") {
+  // New cases in the development wording only. Leaves every other file alone.
+  const seed = Number(process.argv[3] ?? 3000);
+  write(`fresh-${seed}`, twice.map((s, i) => build(`F${seed}-${number(i)}`, s, DEV, seed + i)));
+} else {
+  write("dev", twice.map((s, i) => build(`DEV-${number(i)}`, s, DEV, 100 + i)));
+  write("heldout", twice.map((s, i) => build(`HELD-${number(i)}`, s, HELDOUT, 500 + i)));
+  // Both halves of a pair share a seed, so they share people, cutoffs and most records.
+  write("variations", FLIPS.flatMap((pair, i) =>
+    pair.map((type, j) => build(`VAR-${number(i)}${"ab"[j]}`, find(type), i % 2 ? HELDOUT : DEV, 900 + i))));
+}

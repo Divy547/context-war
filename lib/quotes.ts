@@ -44,6 +44,17 @@ export interface QuoteProblem {
 const numbersIn = (text: string) =>
   (normalize(text).match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
 
+/** True if the record states this number in digits. */
+export const digitsInText = (number: number, text: string) =>
+  numbersIn(text).includes(number) || (text.match(/\d+(?:\.\d+)?/g) ?? []).map(Number).includes(number);
+
+/** True if the record states this number. Small counts may be in words, such as "nil" or "two". */
+export function numberInText(number: number, text: string): boolean {
+  if (digitsInText(number, text)) return true;
+  const words = [/\b(?:no|nil|zero|none|not? any|without|clear(?:ed)?)\b/i, /\b(?:one|single)\b/i, /\b(?:two|both)\b/i, /\bthree\b/i, /\bfour\b/i, /\bfive\b/i];
+  return words[number]?.test(text) ?? false;
+}
+
 /** Every fact whose quote isn't in its record. Facts are reported, never dropped. */
 export function findQuoteProblems(facts: Facts, documents: Doc[]): QuoteProblem[] {
   const texts = new Map(documents.map((d) => [d.id, d.text]));

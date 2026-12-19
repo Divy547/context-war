@@ -1,8 +1,16 @@
 import { modelSchema, retryPrompt, SYSTEM_PROMPT, userPrompt } from "../prompt";
-import { parseFacts, RateLimitError, type Reader, type Usage } from "./types";
+import { z } from "zod";
+import { findingsSchema, RECHECK_PROMPT, recheckPrompt } from "../recheck";
+import { parseFacts, RateLimitError, type ModelCall, type Reader } from "./types";
 
 const MODEL = "gemini-3.8-flash";
-const URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
+
+export interface GeminiOptions {
+  model?: string;
+  /** 3.8 Flash doesn't support "minimal"; the Flash Lite models do. */
+  thinking?: "minimal" | "low";
+  onCall?: (call: ModelCall) => void;
+}
 
 /** Daily quotas reset at midnight Pacific. */
 export function nextPacificMidnight(now: number): number {
@@ -31,22 +39,25 @@ export function geminiRateLimit(body: string, now: number): RateLimitError {
   return new RateLimitError("Gemini per-minute limit", now + (Number.isFinite(delay) ? delay : 60) * 1000);
 }
 
-export function geminiReader(apiKey: string, onUsage?: (usage: Usage) => void): Reader {
-  return {
-    name: MODEL,
-    async read(request, signal, retry) {
-      const text = retry ? retryPrompt(request, retry.previous, retry.problems) : userPrompt(request);
-      const response = await fetch(URL, {
+export function geminiReader(apiKey: string, options: GeminiOptions = {}): Reader {
+  const { model = MODEL, thinking = "low", onCall } = options;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+
+  const ask = async <T>(system: string, text: string, schema: Record<string, unknown>, parse: (text: string) => T, signal: AbortSignal): Promise<T> => {
+    const start = Date.now();
+    const call: ModelCall = { ms: 0, input: 0, output: 0, cost: 0, providers: ["google"] };
+    try {
+      const response = await fetch(url, {
         method: "POST",
         signal,
         headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+          systemInstruction: { parts: [{ text: system }] },
           contents: [{ role: "user", parts: [{ text }] }],
           generationConfig: {
             responseMimeType: "application/json",
-            responseJsonSchema: modelSchema(request),
-            thinkingConfig: { thinkingLevel: "low" },
+            responseJsonSchema: schema,
+            thinkingConfig: { thinkingLevel: thinking },
           },
         }),
       });
@@ -57,12 +68,31 @@ export function geminiReader(apiKey: string, onUsage?: (usage: Usage) => void): 
         usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number };
       };
       const used = body.usageMetadata;
-      onUsage?.({
-        input: used?.promptTokenCount ?? 0,
-        output: (used?.candidatesTokenCount ?? 0) + (used?.thoughtsTokenCount ?? 0),
-      });
+      call.input = used?.promptTokenCount ?? 0;
+      call.output = (used?.candidatesTokenCount ?? 0) + (used?.thoughtsTokenCount ?? 0);
       const parts = body.candidates?.[0]?.content?.parts ?? [];
-      return parseFacts(request, parts.filter((p) => !p.thought).map((p) => p.text ?? "").join(""));
+      return parse(parts.filter((p) => !p.thought).map((p) => p.text ?? "").join(""));
+    } catch (error) {
+      call.error = (error instanceof Error ? error.message : String(error)).slice(0, 300);
+      throw error;
+    } finally {
+      call.ms = Date.now() - start;
+      onCall?.(call);
+    }
+  };
+
+  return {
+    name: model,
+    read: (request, signal, retry) =>
+      ask(
+        SYSTEM_PROMPT,
+        retry ? retryPrompt(request, retry.previous, retry.problems) : userPrompt(request),
+        modelSchema(request), (text) => parseFacts(request, text), signal,
+      ),
+    recheck: (request, gaps, signal) => {
+      const shape = findingsSchema(gaps);
+      const { $schema: _, ...schema } = z.toJSONSchema(shape) as Record<string, unknown>;
+      return ask(RECHECK_PROMPT, recheckPrompt(request, gaps), schema, (text) => shape.parse(JSON.parse(text)).findings, signal);
     },
   };
 }

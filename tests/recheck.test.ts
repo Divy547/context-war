@@ -2,10 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanFacts } from "@/lib/clean";
 import { decide } from "@/lib/decide";
 import { createAnswerer, RECHECK_MS } from "@/lib/pipeline";
-import type { Finding } from "@/lib/recheck";
+import { addFindings, type Finding } from "@/lib/recheck";
 import type { Facts } from "@/lib/schema";
 import { exemptionStatus, isCorrection, isFromOffice } from "@/lib/sources";
-import type { Reader } from "@/lib/readers/types";
+import { RateLimitError, type Reader } from "@/lib/readers/types";
 import { backlogs, cgpa, cond, exemption, facts, notice, policy, record, rule } from "./helpers";
 
 const question = "Is Priya Menon eligible for the Zentra drive?";
@@ -68,6 +68,42 @@ describe("cleaning", () => {
     expect(run(f(), { ...own, P: "Zentra policy: a CGPA of 7 and 70% in Class 12" })).toEqual(["ineligible", "A", "P"]);
     expect(run(f(), { ...own, P: "Zentra policy: a CGPA of 7 or above, and 70% in Class 12" })).toEqual(["ineligible", "A", "P"]);
   });
+  it("adds an office's pending record the model left out, if it fits one requirement", () => {
+    const f = () => facts({ policies: [policy("P", [cgpa()])] });
+    expect(run(f(), { P: "Zentra policy", A: "Registrar: Priya Menon's CGPA is not yet published" })).toEqual(["insufficient_info", "A", "P"]);
+    for (const A of ["Registrar: Priya Menen's CGPA is not yet published", "Registrar: Priya Menon's hostel form is pending", "Forum: Priya Menon's CGPA is pending"]) {
+      expect(run(f(), { P: "Zentra policy", A })).toEqual(["insufficient_info", "P"]);
+    }
+  });
+  it("reads a plain official record the model left out", () => {
+    const f = () => facts({ policies: [policy("P", [cgpa()])], records: [record("A", "cgpa", 8)] });
+    const texts = { P: "Zentra policy", A: "Registrar: Priya Menon, CGPA 8" };
+    expect(run(f(), { ...texts, B: "Official transcript, Priya Menon (21CS4): CGPA 6.2" })).toEqual(["insufficient_info", "A", "B", "P"]);
+    expect(run(f(), { ...texts, B: "Official correction from the Registrar: Priya Menon's CGPA was wrong. The corrected CGPA is 6.2." })).toEqual(["ineligible", "B", "P"]);
+    for (const B of [
+      "Official transcript, Priya Menen: CGPA 6.2", "Forum: Priya Menon has CGPA 6.2", "Registrar: Priya Menon, semester 2 CGPA 6.2",
+      "Registrar: Priya Menon has 2 backlogs", "Registrar: Priya Menon, CGPA went from 5.9 to 6.2",
+    ]) expect(run(f(), { ...texts, B })).toEqual(["eligible", "A", "P"]);
+  });
+  it("uses a notice the model said was for another drive, if it names this one", () => {
+    const f = () => facts({ policies: [policy("P", [cgpa()])], records: [record("A", "cgpa", 7.5)], notices: [notice("N", [{ replaces: "cgpa", rule: cgpa(8) }], { is_target: false })] });
+    const texts = { P: "Zentra policy", A: "Registrar: Priya Menon, CGPA 7.5" };
+    expect(run(f(), { ...texts, N: "Notice: the Zentra cutoff is now 8" })).toEqual(["ineligible", "A", "N", "P"]);
+    for (const N of ["Notice: the Zentro cutoff is now 8", "Notice: the cutoff is 8 for all drives except Zentra"]) expect(run(f(), { ...texts, N })).toEqual(["eligible", "A", "P"]);
+  });
+  it("drops a claimed correction the record doesn't support", () => {
+    const f = () => facts({ policies: [policy("P", [cgpa()])], records: [record("A", "cgpa", 6), record("B", "cgpa", 7.5, { is_correction: true })] });
+    const A = "Registrar: Priya Menon, 6";
+    expect(run(f(), { P: "Zentra policy", A, B: "Official transcript: Priya Menon, 7.5" })).toEqual(["insufficient_info", "A", "B", "P"]);
+    expect(run(f(), { P: "Zentra policy", A, B: "Official transcript, updated after re-evaluation: Priya Menon, 7.5" })).toEqual(["eligible", "B", "P"]);
+  });
+  it("reads a stated count as a value, not as pending", () => {
+    const f = (quote: string) => facts({ policies: [policy("P", [backlogs()])], records: [record("A", "backlogs", null, { quote })] });
+    const go = (quote: string) => run(f(quote), { P: "Zentra policy", A: `Exam cell: Priya Menon (21CS4), ${quote}` })[0];
+    expect(go("3 arrears not yet cleared")).toBe("ineligible");
+    expect(go("result of 3 papers awaited")).toBe("insufficient_info");
+    expect(go("arrears not recorded")).toBe("insufficient_info");
+  });
   it("lets a correction the model missed replace the old record", () => {
     const f = facts({ policies: [policy("P", [cgpa()])], records: [record("A", "cgpa", 7.5), record("B", "cgpa", 6)] });
     expect(run(f, { P: "Zentra policy", A: "Registrar: Priya Menon, 7.5", B: "Registrar, rectified: Priya Menon, 6" })).toEqual(["ineligible", "B", "P"]);
@@ -103,8 +139,16 @@ describe("second check", () => {
     expect(r).toMatchObject({ decision: "eligible", reader: "main" });
     expect([...r.evidence].sort()).toEqual(["A", "B", "P"]);
     const gaps = r.main.recheck.mock.calls[0]![1];
-    expect(gaps.conditions.map((c) => c.field)).toEqual(["backlogs"]);
+    expect(gaps.conditions.map((c) => c.field)).toEqual(["backlogs", "cgpa"]);
     expect(gaps.documents.map((d) => d.id)).toEqual(["A", "B"]);
+  });
+  it("accepts a finding with a typo in its quote only if the record states the number in digits", () => {
+    const documents = [{ id: "A", text: "Marks register, Priya Menon: CGPA 7.5" }];
+    const conditions = [cgpa().any_of[0]![0]!];
+    const add = (extra: Partial<Finding>) => addFindings(facts({}), facts({}), conditions, { conditions, documents }, [finding({ doc: "A", quote: "Prija Menon: CGPA 7.5", ...extra })]).facts.records;
+    expect(add({ number: 7.5 })).toMatchObject([{ doc: "A", number: 7.5, quote: documents[0]!.text }]);
+    expect(add({ number: 5.7 })).toEqual([]);
+    expect(add({ number: 0 })).toEqual([]);
   });
   it.each([
     ["nothing", []], ["an invented quote", [finding({ quote: "zero arrears" })]], ["a number the record lacks", [finding({ number: 40 })]],
@@ -120,8 +164,62 @@ describe("second check", () => {
       expect(r.backup.read).not.toHaveBeenCalled();
     }
   });
-  it("isn't used when the answer is settled or a record already shows the gap", async () => {
-    const failing = first(); failing.records[0]!.number = 5;
+  it("finds a skipped record that conflicts with the one the model reported", async () => {
+    const f = first(); f.records.push(record("B", "backlogs", 0, { quote: "uncleared papers nil" }));
+    const withC = { ...texts, C: "Marks register, Priya Menon: CGPA 6.1" };
+    const main = { name: "main", read: async () => f, recheck: vi.fn(async () => [finding({ doc: "C", number: 6.1, quote: "CGPA 6.1" })]) };
+    const pending = createAnswerer([main])(request(withC));
+    await vi.advanceTimersByTimeAsync(30_000);
+    const r = await pending;
+    expect([r.decision, ...[...r.evidence].sort()]).toEqual(["insufficient_info", "A", "C", "P"]);
+    expect(main.recheck.mock.calls[0]![1 as never]).toMatchObject({ documents: [{ id: "C" }] });
+  });
+  it("reads a skipped amendment again, with the policy it changes", async () => {
+    const f = first(); f.records.push(record("B", "backlogs", 0, { quote: "uncleared papers nil" }));
+    const withN = { ...texts, N: "Placement Cell notice: the Zentra cutoff is now CGPA 8" };
+    const read = vi.fn(async (asked: { documents: { id: string }[] }) => asked.documents.length > 2 ? f : facts({
+      policies: [policy("P", [cgpa()], { quote: "Zentra policy" })],
+      notices: [notice("N", [{ replaces: "cgpa", rule: rule("new", [{ ...cond("new", "grade", "gte", 8), quote: "CGPA 8" }]) }], { quote: "CGPA 8" })],
+    }));
+    f.target.date = null;
+    const pending = createAnswerer([{ name: "main", read, recheck: async () => [] }])(request(withN));
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(read.mock.calls[1]![0].documents.map((d) => d.id)).toEqual(["P", "N"]);
+    expect((await pending).trace.join()).toContain("N replaces requirement cgpa");
+  });
+  it("is done by another model if the first is rate limited, which then rests", async () => {
+    const limited = { name: "main", read: vi.fn(async () => first()), recheck: vi.fn(async (): Promise<Finding[]> => { throw new RateLimitError("limit", Date.now() + 60_000); }) };
+    const other = { name: "other", read: vi.fn(async () => first()), recheck: vi.fn(async () => [finding()]) };
+    const answer = createAnswerer([limited, other]);
+    for (const reader of ["main", "other"]) {
+      const pending = answer(request(texts));
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(await pending).toMatchObject({ decision: "eligible", reader });
+    }
+    expect(limited.read).toHaveBeenCalledTimes(1);
+  });
+  it("reads an amendment again if the model saw it but reported no change", async () => {
+    const f = first(); f.records.push(record("B", "backlogs", 0, { quote: "uncleared papers nil" }));
+    f.notices = [notice("N", [], { is_target: false, quote: "the Zentra cutoff is now CGPA 8" })];
+    const read = vi.fn(async (asked: { documents: { id: string }[] }) => asked.documents.length > 2 ? f : facts({
+      policies: [policy("P", [cgpa()], { quote: "Zentra policy" })],
+      notices: [notice("N", [{ replaces: "cgpa", rule: rule("new", [{ ...cond("new", "cgpa", "gte", 8), quote: "CGPA 8" }]) }], { quote: "CGPA 8" })],
+    }));
+    const pending = createAnswerer([{ name: "main", read, recheck: async () => [] }])(request({ ...texts, N: "Placement Cell notice: the Zentra cutoff is now CGPA 8" }));
+    await vi.advanceTimersByTimeAsync(30_000);
+    const r = await pending;
+    expect([r.decision, ...[...r.evidence].sort()]).toEqual(["ineligible", "A", "N", "P"]);
+  });
+  it("can be given to a different model than the one that read the case", async () => {
+    const main = { name: "main", read: async () => first(), recheck: vi.fn(async () => [finding()]) };
+    const other = { name: "other", read: async () => first(), recheck: vi.fn(async () => [finding()]) };
+    const pending = createAnswerer([main, other], undefined, undefined, true)(request(texts));
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(await pending).toMatchObject({ decision: "eligible", reader: "main" });
+    expect([main.recheck.mock.calls.length, other.recheck.mock.calls.length]).toEqual([0, 1]);
+  });
+  it("isn't used when every record about the student was reported", async () => {
+    const failing = first(); failing.records[0]!.number = 5; failing.records.push(record("B", "backlogs", 0, { quote: "uncleared papers nil" }));
     const shown = first(); shown.records.push(record("B", "backlogs", null, { quote: "uncleared papers nil" }));
     for (const f of [failing, shown]) expect((await run(async () => [], f)).main.recheck).not.toHaveBeenCalled();
   });

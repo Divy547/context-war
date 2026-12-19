@@ -12,7 +12,7 @@ import type { CaseRequest } from "../lib/schema";
 import { scoreCase, type Expected } from "./score";
 
 let usage: Usage | undefined;
-const reader = geminiReader(process.env.GEMINI_API_KEY!, (u) => { usage = u; });
+const reader = geminiReader(process.env.GEMINI_API_KEY!, { onCall: (u) => { usage = u; } });
 for (const c of JSON.parse(readFileSync("eval/cases/long.json", "utf8")) as (CaseRequest & { expected: Expected })[]) {
   usage = undefined;
   const start = Date.now();

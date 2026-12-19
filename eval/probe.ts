@@ -17,7 +17,7 @@ const usages: Usage[] = [];
 const onUsage = (u: Usage) => { usages.push(u); };
 const inner =
   name === "gemini"
-    ? geminiReader(process.env.GEMINI_API_KEY!, onUsage)
+    ? geminiReader(process.env.GEMINI_API_KEY!, { onCall: onUsage })
     : gatewayReader((process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_AI_GATEWAY_API_KEY)!, { onCall: onUsage });
 
 const reader: Reader = {

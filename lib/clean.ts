@@ -1,9 +1,9 @@
 import { branchLists, findBranches, isOpenEnded } from "./branches";
 import { findEffectiveDate } from "./dates";
-import { isOtherDrive, isPerson, person } from "./names";
-import { parseTarget } from "./readers/rules";
+import { isDrive, isOtherDrive, isPerson, person } from "./names";
+import { findField, parseTarget } from "./readers/rules";
 import type { CaseRequest, Condition, Facts, Rule } from "./schema";
-import { exemptionStatus, isCorrection, isFromOffice } from "./sources";
+import { exemptionStatus, isCorrection, isFromOffice, isOfficialRecord, mayCorrect, saysPending } from "./sources";
 
 const isBranchField = (field: string) =>
   /branch|department|discipline|stream|program|speciali[sz]ation/i.test(field);
@@ -57,8 +57,16 @@ export function cleanFacts(original: Facts, { question, documents }: CaseRequest
   for (const item of [...facts.policies, ...facts.notices, ...facts.exemptions]) {
     if (isOtherDrive(drive, text(item.doc))) reject(item, "drive");
   }
+  for (const item of [...facts.policies, ...facts.notices]) {
+    if (item.is_target || !isDrive(drive, text(item.doc))) continue;
+    item.is_target = true;
+    notes.push(`${item.doc} names this drive, so it counts.`);
+  }
   for (const item of [...facts.records, ...facts.exemptions]) {
     if (!isPerson(student, text(item.doc))) reject(item, "student");
+  }
+  for (const r of facts.records) {
+    if (!r.is_target && student.name.length > 0 && isPerson(student, text(r.doc))) r.is_target = true;
   }
 
   // --- Who issued a record, and whether it corrects another
@@ -69,6 +77,10 @@ export function cleanFacts(original: Facts, { question, documents }: CaseRequest
   }
   for (const r of facts.records) {
     if (r.official && r.kind === "value" && isCorrection(text(r.doc))) r.is_correction = true;
+    else if ((r.is_correction || r.supersedes.length > 0) && !mayCorrect(text(r.doc)) && !r.supersedes.some((id) => text(r.doc).includes(id))) {
+      r.is_correction = false;
+      r.supersedes = [];
+    }
   }
 
   // --- A semester's SGPA is not the CGPA
@@ -79,6 +91,19 @@ export function cleanFacts(original: Facts, { question, documents }: CaseRequest
   // --- When a notice starts
   for (const n of facts.notices) {
     if (!n.effective_from && !n.effective_until) n.effective_from = findEffectiveDate(text(n.doc));
+  }
+
+  // --- A stated number read as pending: "2 papers not yet cleared"
+  const numeric = new Set(
+    [...facts.policies.flatMap((p) => p.rules), ...facts.notices.flatMap((n) => n.changes.flatMap((c) => c.rule ?? []))]
+      .flatMap((r) => r.any_of.flat()).filter((c) => c.op !== "text").map((c) => c.field),
+  );
+  for (const r of facts.records) {
+    if (r.kind !== "pending" || !numeric.has(r.field) || saysPending(text(r.doc))) continue;
+    const stated = r.quote.replace(/\([^)]*\)/g, " ").replace(/\b(?:class|semester|sem)\s*\d+\b|\b\d+(?:st|nd|rd|th)\b/gi, " ").match(/(?<![\w.-])\d+(?:\.\d+)?(?![\w-])/g) ?? [];
+    if (stated.length !== 1) continue;
+    r.kind = "value";
+    r.number = Number(stated[0]);
   }
 
   // --- Which rule a notice changes. Models sometimes give a condition's ID, a draft's rule or nothing.
@@ -171,6 +196,39 @@ export function cleanFacts(original: Facts, { question, documents }: CaseRequest
       effective_from: null, effective_until: null, quote: t,
     });
     notes.push(`${id} is a ${status} exemption the reading left out.`);
+  }
+
+  // --- An office's "result pending" record the model didn't report
+  const aboutField = (c: Condition, t: string) => {
+    if (c.field === "branch" || isBranchField(c.field)) return isBranchField(t);
+    const name = findField(`${c.field.replace(/_/g, " ")} ${c.quote}`)?.name;
+    return name !== undefined && findField(t)?.name === name;
+  };
+  for (const { id, text: t } of documents) {
+    if (!saysPending(t) || exemptionStatus(t) || !isFromOffice(t) || !isPerson(student, t)) continue;
+    if (facts.records.some((r) => r.doc === id) || facts.exemptions.some((e) => e.doc === id)) continue;
+    const about = [...new Set(conditions.filter((c) => aboutField(c, t.slice(t.indexOf(":") + 1))).map((c) => c.field))];
+    if (about.length !== 1) continue;
+    facts.records.push({
+      doc: id, is_target: true, field: about[0]!, kind: "pending", number: null, text: null, passes: [], fails: [],
+      official: true, is_correction: false, supersedes: [], effective_from: null, quote: t,
+    });
+    notes.push(`${id} says a result is pending, which the reading left out.`);
+  }
+
+  // --- A plain official record the model didn't report: one known field, one number
+  const reported = new Set([...facts.policies, ...facts.notices, ...facts.records, ...facts.exemptions].map((x) => x.doc));
+  for (const { id, text: t } of documents) {
+    if (reported.has(id) || !isOfficialRecord(t) || student.name.length === 0 || !isPerson(student, t)) continue;
+    if (saysPending(t) || exemptionStatus(t) || /\b(?:SGPA|semester|provisional|expected|predicted|projected|estimated|target|mock|sample|internal)\b/i.test(t)) continue;
+    const about = [...new Set(conditions.filter((c) => c.op !== "text" && aboutField(c, t)).map((c) => c.field))];
+    const numbers = t.replace(/\([^)]*\)/g, " ").replace(/\b(?:class|grade)\s*\d+\b|\b\d+(?:st|nd|rd|th)\b|\b(?=\w*\d)(?=\w*[a-z])\w+\b/gi, " ").match(/(?<![\w.-])\d+(?:\.\d+)?(?![\w-])/g) ?? [];
+    if (about.length !== 1 || numbers.length !== 1) continue;
+    facts.records.push({
+      doc: id, is_target: true, field: about[0]!, kind: "value", number: Number(numbers[0]), text: null, passes: [], fails: [],
+      official: true, is_correction: isCorrection(t), supersedes: [], effective_from: null, quote: t,
+    });
+    notes.push(`${id} states a ${about[0]} of ${numbers[0]}, which the reading left out.`);
   }
 
   // --- A pending value under a longer name: "branch_status" is about "branch"

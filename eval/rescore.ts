@@ -1,6 +1,6 @@
 /**
  * Scores the current code on model readings saved by eval/bench.ts. No model calls.
- * Usage: npx tsx eval/rescore.ts <eval/.cache/bench-*.json>
+ * Usage: npx tsx eval/rescore.ts <eval/.cache/bench-*.json> [case file]
  */
 import { readFileSync } from "node:fs";
 import { createAnswerer } from "../lib/pipeline";
@@ -9,7 +9,7 @@ import type { Facts } from "../lib/schema";
 import type { Case } from "./generate";
 import { scoreCase } from "./score";
 
-const dev = new Map((JSON.parse(readFileSync("eval/cases/dev.json", "utf8")) as Case[]).map((c) => [c.case_id, c]));
+const dev = new Map((JSON.parse(readFileSync(process.argv[3] ?? "eval/cases/dev.json", "utf8")) as Case[]).map((c) => [c.case_id, c]));
 const rows = (JSON.parse(readFileSync(process.argv[2]!, "utf8")) as { setup: string; id: string; score: number; facts?: Facts[]; findings?: Finding[][] }[]).filter((r) => r.facts?.length);
 let before = 0;
 let after = 0;
@@ -26,6 +26,7 @@ for (const r of rows) {
     if (!next) throw new Error("No saved second check.");
     return next;
   } }])({ case_id: c.case_id, question: c.question, documents: c.documents });
+  // Second-check findings depend on the question asked, so older ones may no longer fit.
   const { total } = scoreCase(got, c.expected, c.documents.map((d) => d.id));
   before += r.score;
   after += total;

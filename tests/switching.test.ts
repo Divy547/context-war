@@ -66,11 +66,14 @@ describe("model switching", () => {
     await vi.advanceTimersByTimeAsync(60_000);
     expect((await run(answer)).reader).toBe("main");
   });
-  it("starts the backup after 12 seconds, but still prefers the main answer", async () => {
+  it("starts the backup after 12 seconds, then uses whichever finishes first", async () => {
     const [main, backup] = [fake("main", { ...ok, after: 18_000 }), fake("backup", ok)];
     const r = await run(createAnswerer([main, backup]));
     expect(backup.read).toHaveBeenCalledTimes(1);
-    expect(r.reader).toBe("main");
+    expect(r.reader).toBe("backup");
+    const late = await run(createAnswerer([fake("main", { ...ok, after: 13_000 }), fake("backup", { ...ok, after: 5_000 })]));
+    expect(late.reader).toBe("main");
+    expect(late.ms).toBeLessThan(13_500);
   });
   it("uses the backup if the main model never answers", async () => {
     const r = await run(createAnswerer([fake("main", { ...ok, after: 90_000 }), fake("backup", ok)]));
@@ -170,11 +173,13 @@ describe("providers", () => {
     expect(text).toContain("supersedes: Array<RecordID>");
     expect(text).not.toContain("undefined");
   });
-  it("accepts either Gateway key name, and can swap the main model", () => {
+  it("accepts either Gateway key name, and puts the models in the agreed order", () => {
     const names = (env: Record<string, string>) => readersFromEnv(env).map((r) => r.name);
+    const order = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "openai/gpt-oss-120b", "gemini-3.8-flash"];
     expect(names({})).toEqual([]);
-    expect(names({ GEMINI_API_KEY: "a", VERCEL_AI_GATEWAY_API_KEY: "b" })).toEqual(["openai/gpt-oss-120b", "gemini-3.8-flash"]);
-    expect(names({ GEMINI_API_KEY: "a", AI_GATEWAY_API_KEY: "b", MAIN_MODEL: "gemini" })).toEqual(["gemini-3.8-flash", "openai/gpt-oss-120b"]);
+    expect(names({ AI_GATEWAY_API_KEY: "b" })).toEqual(["openai/gpt-oss-120b"]);
+    expect(names({ GEMINI_API_KEY: "a", VERCEL_AI_GATEWAY_API_KEY: "b" })).toEqual(order);
+    expect(names({ GEMINI_API_KEY: "a", AI_GATEWAY_API_KEY: "b" })).toEqual(order);
   });
   it("lists the record IDs only once in the schema", () => {
     const ids = Array.from({ length: 30 }, (_, i) => ({ id: `REC-${i}`, text: "" }));

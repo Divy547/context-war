@@ -9,7 +9,7 @@ Saved 19 Dec 2026, 11:10 PM IST. All times are IST. "The user" is the person run
 ## Changes approved on 20 Dec
 Set by the user at about 12:35 AM. Priority order: always return a valid answer, then accuracy, then speed.
 
-**Spending:** at most **$1 of the free credit on testing in total**. No top-ups, no billing. Used so far: $0.284.
+**Spending:** at most **$1 of the free credit on testing in total**. No top-ups, no billing. Used so far: $0.676.
 
 - [x] **Groq check and 10-request load test first,** then report to the user before the full tuning run. Results are below.
 - [ ] **Main model: GPT-OSS 120B.** Provider order Groq, Nebius, Baseten, using `order` and not `only`. Keep Groq only if its score is at least as good as the current setup. **Progress:** deployed at 12:50 AM as `69cd6ad`, with Groq first. The final choice of model is under "Choosing the model" below.
@@ -49,8 +49,9 @@ Set by the user at about 12:48 AM. Use the most accurate option that stays under
 
 - [x] Fix the GPT-OSS mistakes in code with general rules (`lib/clean.ts`, `lib/branches.ts`, `lib/names.ts`, `lib/dates.ts`): branches, exact student names, lookalike companies, notice start dates, and conflicts only between two records with different values.
 - [x] Compare with GPT-OSS answering directly (`eval/direct.ts`).
-- [ ] Compare with `gemini-3.5-flash-lite` and `gemini-3.1-flash-lite` on the lowest thinking setting. **Wait for the user to send their limits and confirm billing is off.**
-- [ ] Other free-credit Gateway models: listed for the user. **Ask before testing any.**
+- [x] Compare with `gemini-3.5-flash-lite` and `gemini-3.1-flash-lite` on `minimal` thinking. Billing is off. Free limits: 15 a minute and 500 a day each. Gemini 3.8 Flash allows only 5 a minute and 20 a day, so it is no longer tested and stays the last AI backup.
+- [x] Other Gateway models: GPT-5 mini, Gemini 2.5 Flash and Qwen4 35B. Results are under "Model comparison".
+- [x] **The user chose the main model** at about 2:28 AM: 3.1 Flash Lite, then 3.5 Flash Lite, GPT-OSS, Gemini 3.8 Flash and the rule-based reader.
 
 **Before and after the code fixes, scored on identical readings**
 
@@ -107,6 +108,43 @@ Every answer was valid. Gemini was switched off; on the live site it would be tr
 | Second check, only for a missing record | 6 s |
 | Gemini starts as backup | after 12 s without a clean reading |
 | Last resort: rule-based reader | at 25 s, or sooner if every model has failed |
+
+### Model comparison, 20 Dec, 1:30 to 2:25 AM
+Run locally, before this code was committed.
+
+**Live, one round, before the newest fixes**
+
+| Model | Same 10 cases | Average | Slowest | Errors | Other 30 cases |
+|---|---|---|---|---|---|
+| GPT-OSS | 100 | 5.3 s | 11.2 s | 0 | 98.7 |
+| 3.5 Flash Lite | 100 | 2.9 s | 4.8 s | 1 | 97.8 |
+| 3.1 Flash Lite | 94.0 | 3.4 s | 5.7 s | 0 | 97.8 |
+| Gemini 2.5 Flash (Gateway) | 100 | 8.3 s | 16.1 s | 0 | not run |
+| GPT-5 mini | 100 | 18.0 s | 21.6 s | 0 | not run |
+| Qwen4 35B | 82.4 | 13.2 s | 25.8 s | 2 | not run |
+
+GPT-OSS's "other 30" include DEV-24, which had already been used for a fix. Without it: 98.6.
+
+**Skipped records, one change at a time**
+1. Code finds every official record about the student or drive that the reading ignored, and a model is asked about just those. **Kept:** first readings alone score 94.8 to 98.4 on 40 fresh cases, and 100 with this check.
+2. Two models reading at once. **Removed:** no gain over change 1 (both 100 on the fresh cases).
+3. Smaller batches. **Not tried:** nothing was still being skipped after the fixes.
+4. The other Flash Lite model does the second check (`crossCheck`). Same score, but faster and spreads the calls over two limits.
+
+**Fresh cases at judging speed.** `eval/generate.ts fresh <seed>` makes new cases from the development wording only. 40 cases, back to back, no pacing:
+
+| Chain | Cases | Score | Average | Slowest |
+|---|---|---|---|---|
+| 3.5 Lite, 3.1 Lite, GPT-OSS | seed 4000 | 96.1 | 4.9 s | 16.0 s |
+| 3.1 Lite, 3.5 Lite, GPT-OSS | seed 4000 | 96.4 | 3.9 s | 10.0 s |
+| Second chain after fixing those misses | seed 5000 | 100 | 3.8 s | 11.9 s |
+| The same, with `crossCheck` | seed 5000 | 100 | 3.5 s | 6.8 s |
+
+At this speed the per-minute limits are hit a few times per 40 cases, and another model takes over. The fresh cases use the same wording and case types as the development ones, so the held-out score may be lower.
+
+**Recommended, waiting for the user:** 3.1 Flash Lite as main, then 3.5 Flash Lite, GPT-OSS, Gemini 3.8 Flash and the rule-based reader. Use `crossCheck` and start the backup after 7 s. The demo page should use saved results, and GPT-OSS only for visitors' own cases.
+
+**Also changed:** the app's own time limit is now 23 s, because one request took 25.8 s. Once a backup has started, the first complete answer wins.
 
 ## What we're building
 A live endpoint, `POST /api/context-war`. It gets a question and 30 short records, decides whether a student is `eligible`, `ineligible` or `insufficient_info` for a placement drive, and cites the one to five records that prove it. A product page explains the answers.

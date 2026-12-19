@@ -266,3 +266,28 @@ Asking GPT-OSS directly for the answer scored 67.8. It was faster, at 1.4 second
 - One case outside the 10 was wrong: the model pointed a notice at a condition instead of its rule, so the old cutoff still applied. The code now handles that.
 
 **Caution:** the rules were written from these cases, so the score on new cases will probably be lower.
+
+---
+
+## 15 · Comparing six models and catching skipped records · 20 Dec, about 1:25 AM
+
+**Goal:** choose the main model from results, and stop models from skipping records.
+
+**Prompt:**
+> Run the fixed GPT-OSS code on the other 30 development cases, so we get a score on cases you didn't use for the fixes. [...]
+>
+> Use code to find every record that mentions the student (name or roll number) or the drive. If the model ignored one, ask it again about just those records. [...] Read each case with two different models at the same time and combine the facts. [...] Keep only what improves the score.
+>
+> [...] Use general rules, nothing specific to our test cases, and leave the held-out cases alone. Show me the results before changing the main model.
+
+**Result:**
+- GPT-OSS scored 98.7 on the other 30 cases, and both Gemini Flash Lite models 97.8.
+- Asking again about ignored records worked. On 40 new cases, first readings alone scored 94.8 to 98.4, and 100 with the extra check.
+- Two models at once scored no higher than that check, so it was removed.
+
+**What went wrong:**
+- The development cases became too easy to tell the options apart. The AI generated new cases and sent them back to back, as it expected the judges to. The score dropped to about 96.
+- That run showed three new mistakes: a correct finding rejected over a typo in its quote, a correction the model ignored twice, and an amendment it thought was for another drive. After general fixes, 40 more new cases scored 100.
+- One request took 25.8 seconds, over our limit. The app now stops at 23.
+
+**Caution:** the new cases use the same wording as the development cases. The held-out cases have still not been run.
