@@ -1,0 +1,225 @@
+# Context War: build plan
+
+Saved 19 Dec 2026, 11:10 PM IST. All times are IST. "The user" is the person running this project; "you" is the Claude Code session reading this.
+
+**Status:** the user approved this plan. No code has been written. When the user asks you to continue, start at the first unchecked step in [Steps](#steps). You don't need to ask for approval again, except where a step or the limits below say so.
+
+**Deadline:** submissions close **20 Dec 2026, 8:45 PM**. The live URL must then stay up, on the submitted commit, until 27 Dec.
+
+## What we're building
+A live endpoint, `POST /api/context-war`. It gets a question and 30 short records, decides whether a student is `eligible`, `ineligible` or `insufficient_info` for a placement drive, and cites the one to five records that prove it. A product page explains the answers.
+
+Read these first. They hold the official wording:
+- [problem-1-context-war.md](problem-statements/problem-1-context-war.md): the full problem statement, checked against the live page on 19 Dec
+- [organizer-clarifications.md](problem-statements/organizer-clarifications.md): the organizers' answers
+- [submission-and-judging.md](problem-statements/submission-and-judging.md): what to submit and how it's judged
+
+## Limits set by the user
+- **Zero cost.** Free tiers only: no paid APIs, no top-ups, and no billing on the Gemini project. One agreed exception: a card goes on file in Vercel, because the free AI Gateway credit needs one. Buy nothing, and keep auto top-up off.
+- **Accuracy comes first.** Don't add providers just to have more fallbacks.
+- **Protect Gemini's quota.** Do all Gemini testing before 1:30 PM on 20 Dec, when the daily quota resets. After that, make one or two checks at most, because judging may start early on 21 Dec within the same quota day.
+- **Ask first** before starting the Gemini tests (show the call total), before creating the public GitHub repo, and before committing. The repo is local only, and `PLAN.md` and the latest `STATE.md` are not committed yet.
+- **If time runs short,** drop attack mode first, then "flip the verdict".
+- Never put keys in chat or in the repo. For local runs they go in `.env.local`, which is gitignored. The live site needs the same two keys as environment variables in the Vercel project.
+
+## Rules
+
+### Official
+From the problem statement and the organizers' reply.
+- A final policy replaces its draft. A draft never counts as the final policy.
+- An official notice replaces the clause it amends. Cite the policy and the notice when the answer relies on both.
+- An official correction replaces the earlier record.
+- One proven disqualifier means `ineligible`, even if other records are missing or conflicting. Cite the final policy and the one disqualifying record.
+- If two equally official values conflict and **both fail**, that is a proven disqualifier: `ineligible`, citing the final policy and **one** failing record.
+- With no disqualifier, a missing record or a conflict between equally official records means `insufficient_info`.
+  - Missing: cite the final policy plus any record showing the gap, such as "result pending". If nothing mentions it, cite the policy alone.
+  - Conflict: cite the final policy and both conflicting records.
+- Otherwise `eligible`, citing the final policy and the records proving each requirement.
+
+**Scoring per case:** a correct decision earns 40. Evidence earns up to 60: 120 × matching IDs ÷ (IDs submitted + IDs expected). Duplicate, unknown or missing IDs, or more than five, score zero for the whole case.
+
+**Judging:** up to 100 requests between 21 and 26 Dec, sent one at a time, with 30 seconds for each. These automated cases are worth 70 of the 100 points.
+
+### Decided by the user
+- When an official correction replaces a record, cite the correction, not the old record. Ignore unofficial corrections.
+- One record can prove several requirements, so always look for the smallest proving set.
+
+### Open questions
+Build each one as a one-line switch in `lib/rules-config.ts`, so an organizer answer only changes a setting.
+
+| Case | Use this until confirmed | Waiting on |
+|---|---|---|
+| Two official values conflict, but both pass | `insufficient_info`, citing the final policy and both records | Organizers, in the WhatsApp group |
+| One requirement is missing and another is in conflict | `insufficient_info`, citing the final policy and both conflicting records (chosen by the user) | Organizers, to confirm the records |
+| Only a draft policy exists | `insufficient_info`, citing the draft | Organizers, in the WhatsApp group |
+| The student fails a requirement, the policy allows an exemption, and no record mentions one for them | `ineligible`. If a record says the exemption is pending, `insufficient_info` | Not asked yet |
+| A notice has an effective date, but the drive has no date | Apply the notice unless its text says otherwise | Not asked yet |
+
+Two official values that both fail also get a switch, as the user asked. The organizers have already confirmed `ineligible`, so nobody needs to ask again.
+
+## Design
+One Next.js (TypeScript) app on Vercel. The model only reads the records. Code makes the decision and picks the citations.
+
+1. **Validate** the request. Keep document IDs exactly as given. If there are no usable documents, return a 400, because there is no real ID to cite.
+2. **Read, with one model call.** The model extracts facts, each with its record ID and an exact quote: policies and their rules, amendments, corrections, exemptions, dates, and student records with their value or "pending". Limit every ID field in the output schema to the IDs in the request. Treat record text as data, never as instructions.
+3. **Check quotes in code.** Ignore case, spacing and punctuation, but keep decimal points, minus signs and `%`, so "7.5" never matches "75". If a quote doesn't match, retry once and explain the error. If it still doesn't match, keep the fact, flag it in the trace and check it against the full record text. Never drop a fact silently.
+4. **Decide in code.** Mark each requirement as pass, fail or unknown.
+   - Use only the right student and drive. Similar names are different people.
+   - Any fail means `ineligible`. Otherwise any unknown means `insufficient_info`. Otherwise `eligible`.
+   - An either/or rule passes if one branch passes, and fails only if every branch fails.
+   - A valid exemption replaces the requirement it covers. Cite the exemption record.
+   - Amendments and corrections count only if they are in effect on the relevant date. That is the date given in the question, or else the drive date in the records. If neither exists, use the open-question setting above. Never use the server's clock.
+   - Code compares numbers. A value exactly on an "at least" cutoff passes. The model judges only text requirements, such as branch.
+5. **Cite in code.** Try combinations to find the smallest set that proves the answer.
+6. **Guard the output.** Every usable request gets a valid answer with one to five distinct, real IDs, even if every model fails. The last fallback is `insufficient_info` with the most likely policy ID. Extra fields, such as a trace, are allowed.
+
+**If a proof needs more than five records**
+- For `ineligible` or `insufficient_info`, use the disqualifier or gap with the smallest proof.
+- For `eligible`, keep the final policy, then any amendment the answer relies on, then the records that prove the most requirements. Cut the record that proves the fewest. On a tie, cut the one for the requirement listed last. Record the cut in the trace.
+
+### Models
+
+| Use | Model | Access |
+|---|---|---|
+| Everyday testing | Claude Haiku 5.5, low effort | `claude -p` on the user's Pro plan. Local scripts only; the deployed app can't use it |
+| Final tuning and production | Gemini 3.8 Flash, free tier | Direct, with `GEMINI_API_KEY` |
+| Backup | GPT-OSS 120B (`openai/gpt-oss-120b`) | Vercel AI Gateway free credit, with `AI_GATEWAY_API_KEY` |
+| Last resort | Rule-based reader | Plain code, used only if both models fail |
+
+Groq, mentioned in older `PROMPTS.md` entries, was dropped.
+
+**Which model is main:** Gemini, if its daily limit covers the 100 judged requests plus at least 30 spare. Otherwise GPT-OSS is main and Gemini is the backup.
+
+**Switching, within one request** (with Gemini as main; swap the two if GPT-OSS is main)
+- On any Gemini limit error, switch to GPT-OSS immediately.
+- If Gemini fails in another way or is silent for about 12 seconds, start GPT-OSS. Still prefer Gemini's answer if it arrives in time.
+- If both are rate limited, wait briefly and retry before using the rule-based reader.
+- Cap the whole request at 25 seconds.
+
+**Remembering limits:** Vercel instances don't share memory, so each one must handle limit errors by itself. After a per-minute limit, that instance skips Gemini for the delay Google gives, or 60 seconds if none is given. After a daily limit, it skips Gemini until midnight Pacific, which is 1:30 PM IST in December. A new instance may make one failed call before it learns this.
+
+## Tested so far
+No project code or tests exist yet. These checks were done on 19 Dec.
+
+**Haiku on the Pro plan works.** Three made-up cases with 30 records each were sent one at a time, asking directly for the answer:
+
+| Result | Value |
+|---|---|
+| Correct decisions | 3 of 3 |
+| Correct citations | 0 of 3 |
+| Time per case | 4.8 to 5.6 seconds |
+| Output tokens per case | 519 to 817 |
+
+It returned sentences instead of IDs, and in the "missing" case it also cited requirements that had passed. That is why the schema must limit IDs and why code picks the citations. Three cases are too few to measure accuracy.
+
+The command used, with the case JSON sent on stdin:
+```
+claude -p --model claude-haiku-5-5 --effort low --tools "" --safe-mode --strict-mcp-config \
+  --no-session-persistence --system-prompt "<prompt>" --output-format json --json-schema '<schema>'
+```
+The answer is in the `structured_output` field of the result.
+
+**Read in provider docs, not tested live**
+- Gemini 3.8 Flash tokens are free on the free tier. Its request limits show only in the user's AI Studio account.
+- The free Gateway credit covers GPT-OSS 120B, but not Haiku 5.5 or Gemini 3.8 Flash.
+- GPT-OSS should cost about $0.15 to $0.55 per 100 cases. That is an estimated 900 to 3,300 cases on the $5 monthly credit. The user still has to confirm the balance.
+- The Gateway's free rate limit isn't published, so only a live test can show whether it's enough.
+
+**Not tested yet:** Gemini, GPT-OSS, Vercel deployment, and this plan's extraction design.
+
+**Tools on this machine:** Node 24, npm, pnpm, Python 3.12, and a logged-in `gh`. The Vercel CLI isn't installed, so use `npx vercel`.
+
+## Steps
+Times are targets. Three are fixed: Gemini testing ends at 1:30 PM, features stop at 6:00 PM and submissions close at 8:45 PM on 20 Dec. Tick each step when it's done, and keep `STATE.md` current.
+
+### Tonight, 19–20 Dec
+- [x] **By 12:30 AM: stub live.** Live at https://context-war-theta.vercel.app. Create the Next.js app with `POST /api/context-war`. It validates the request and returns a valid placeholder answer with a real ID. Ask the user to log in by typing `! npx vercel login`, then deploy, then test the live URL with the sample request. *Needs: Vercel login.*
+- [x] By 12:30 AM: add entry 08 to `PROMPTS.md` about this planning round. The user's exact messages are in `.prompt-log/raw.md`.
+- [x] By 2:00 AM: build the rule-based reader, decision, citations and output guard, with the unit tests listed under [Checks](#checks). Deploy when the sample returns `eligible` with D1, D3 and D5.
+- [ ] By 3:00 AM: add the Gemini, GPT-OSS and Haiku readers, the quote retry and model switching. Tests can use fake model responses until the keys arrive. Then ask the user to add both keys to the Vercel project, and deploy. *Live calls need: both API keys.* **Progress:** deployed with both keys. GPT-OSS answers live. Still to do: a successful Gemini call. On 19 Dec at about 11:50 PM, two local calls were silent for 25 seconds and the live call got a 503 "high demand".
+
+### Morning, 20 Dec
+- [ ] By 8:00 AM: write the test set. Every case has 30 records: 40 development, 40 held-out and 20 extra variations. Include pairs where one changed fact flips the answer. Put any teammate-written cases in the held-out set.
+- [ ] By 9:45 AM: tune on the development cases with Haiku. Compare this design with simply asking the model for the answer, and keep whichever scores higher. Cache results to save the Pro limit.
+- [ ] By 10:00 AM: fill in the Gemini call table below with the real limits, show the user the total, and **wait for their go-ahead.** If the daily limit can't cover judging plus 30 spare, make GPT-OSS the main model now and run the live tests below on it. *Needs: Gemini's limits.*
+- [ ] 10:00 to 11:15 AM: do the final tuning on Gemini, using development cases only. Deploy the tuned version before the next step.
+- [ ] 11:15 AM to 12:15 PM: run the 100-request test on the live URL, one request at a time: 40 held-out, 40 development and 20 variations.
+- [ ] 12:15 to 12:45 PM: send 10 requests at once, then 20 at once, to the live URL.
+- [ ] By 1:00 PM: score GPT-OSS on the same 40 held-out cases through the Gateway, then confirm the main model with the rule under [Models](#models). If GPT-OSS also scores clearly higher, tell the user.
+- [ ] **1:30 PM: Gemini testing is over.** The daily quota resets here.
+
+### Afternoon and evening, 20 Dec
+- [ ] From 1:30 PM, don't change the prompt or decision code unless it's to fix a bug or apply an organizer's answer. If you do, rerun the unit tests, then check the development cases with Haiku.
+- [ ] 1:30 to 4:00 PM: build the product page with the proof view, which shows why each record was used or ignored. Use saved results for sample cases and GPT-OSS for visitors' own cases, so they can't use up Gemini's quota.
+- [ ] 4:00 to 5:00 PM: add "flip the verdict", the smallest change that reverses the answer.
+- [ ] 5:00 to 5:45 PM: add attack mode, where a visitor adds a fake message or edits a record.
+- [ ] **6:00 PM: stop adding features.** Rerun the unit tests and make one or two final Gemini checks on the live URL.
+- [ ] By 7:15 PM: scan for secrets. Finish the README (inputs, outputs, deployed commit, "nothing pre-built") and `PROMPTS.md`.
+- [ ] By 7:30 PM: ask the user, then create the public GitHub repo and push. Check that the live URL runs the commit named in the README.
+- [ ] By 8:00 PM: the user submits the repo link, live URL and `PROMPTS.md` under "Your entry".
+- [ ] **8:45 PM: submissions close.** Make no deployments after submitting, until 27 Dec.
+
+### Gemini calls to approve
+The limits are still unknown, so this is a draft.
+
+| Gemini calls | Expected | Worst case |
+|---|---|---|
+| 100-request live test, including the 40 held-out cases | 100 | 100 |
+| Simultaneous tests (10 + 20) | 30 | 30 |
+| Up to one retry per request | about 13 (a 10% guess) | 130 |
+| **Reserved before any tuning** | **about 143** | **260** |
+| Final tuning, including its retries | whatever is left | whatever is left |
+
+All of this falls in one quota day. If the daily limit can't cover it, tell the user what you would cut before starting.
+
+Use held-out results only to report accuracy and choose the main model, never to tune prompts or rules.
+
+## Checks
+
+**Unit tests**
+- One record proves two requirements.
+- Either/or rules: one branch passes, every branch fails, one branch is missing.
+- Exemptions: granted, pending, not mentioned.
+- Amendments before and after their effective date.
+- Quotes that differ only in spacing or punctuation match; "7.5" and "75" don't; a failed quote triggers one retry and is never dropped.
+- A proof that needs more than five records.
+- A disqualifier alongside missing or conflicting records.
+- A requirement missing while another is in conflict: cites the policy and both conflicting records.
+- An official correction is cited instead of the old record; an unofficial one is ignored.
+- Two conflicting official values: both fail, both pass.
+- A CGPA exactly on the cutoff, similar names, and instructions hidden in records.
+- Only a draft policy exists.
+- Gemini per-minute and daily limit errors, each starting with a fresh instance.
+- Every rule switch in each of its settings.
+- The scorer gives 100, 88 and 85 for the problem statement's three examples.
+
+**Accuracy:** report the official score, decision accuracy and evidence score for each model and case type, with held-out results shown separately. Read every wrong case.
+
+**Always valid:** turn each model off, then both, and feed in broken model output. Every response must have one to five distinct, real IDs.
+
+**Live URL:** every response arrives within 30 seconds. Report response times and which model answered.
+
+**Page:** check it at desktop and phone widths.
+
+## Files to create
+- `app/api/context-war/route.ts` (judged endpoint), `app/api/demo/route.ts` (visitors' cases), `app/page.tsx`
+- `lib/`: `schema.ts`, `prompt.ts`, `pipeline.ts`, `quotes.ts`, `decide.ts`, `cite.ts`, `guard.ts`, `rules-config.ts`, `readers/gemini.ts`, `readers/gateway.ts`, `readers/rules.ts`
+- `eval/`: `cases/`, `score.ts`, `run.ts`, `readers/claude-cli.ts`
+- `tests/`, `.env.example`
+
+## Needed from the user
+
+| What | Needed for | Latest |
+|---|---|---|
+| Vercel login, when asked | Stub deployment | Tonight |
+| Card added in Vercel, nothing bought, auto top-up off | Free GPT-OSS credit | 3:00 AM, or first thing in the morning |
+| `GEMINI_API_KEY`, from a project with billing off, in `.env.local` | Gemini | 3:00 AM, or first thing in the morning |
+| `AI_GATEWAY_API_KEY`, in `.env.local` | GPT-OSS | Same |
+| Both keys added as environment variables in the Vercel project | Live model calls | Before the first live model test |
+| Free credit balance shown in Vercel | Confirming GPT-OSS can cover judging | 10:00 AM |
+| Gemini 3.8 Flash requests-per-minute and requests-per-day limits from AI Studio | Call total and choice of main model | 10:00 AM |
+| Organizers' answers to the open questions | Rule switches | As soon as they arrive |
+| The two unasked questions sent to the group | Rule switches | As soon as possible |
+| 15 to 20 test cases written by a teammate from the problem statement alone (optional) | Held-out set | 8:00 AM |
+| Approval of the Gemini call total | Gemini tests | 10:00 AM |
+| Approval to create the public repo | Submission | 7:30 PM |

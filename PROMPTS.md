@@ -103,3 +103,70 @@ I listed five hardest parts, from document authority to strict JSON output.
 **Still waiting:** the decision when both conflicting values pass, the records to cite when one requirement is missing and another is in conflict, and how to answer when only a draft exists.
 
 **Result:** the confirmed rules are recorded. The open cases will be easy to switch in code once the organizers confirm them.
+
+---
+
+## 08 · Reviewing the build plan three times · 19 Dec, 10:54 to 11:10 PM
+
+**Goal:** fix the plan's logic before writing any code.
+
+**Prompt, on which model to use for testing:**
+> For testing and development, use your own Claude Haiku Low through the Claude Pro plan as the primary model. [...] My biggest priority is accuracy, so don't sacrifice decision quality just to have more fallback providers.
+
+**Prompt, after the first plan:**
+> Fix the logic:
+>    - One record can prove two requirements, so find the smallest set that proves the answer.
+>    - Handle either/or rules, exemptions and effective dates.
+>    - Ignore spacing and punctuation differences when checking quotes. If a quote still doesn't match, retry. Never drop the fact silently.
+>    - Decide what to cut if the proof needs more than five records.
+>    - One proven disqualifier means ineligible, even if other records are missing or conflicting.
+
+**Prompt, after the second plan:**
+> Don't rely on shared memory between Vercel instances. Each one must handle Gemini limit errors by itself. Skip Gemini briefly after a per-minute limit, and until the reset after a daily limit.
+
+I also asked for a stub deployment before the decision code, and for held-out cases to be part of the 100-request live test.
+
+**Check:** Claude Haiku 5.5 was asked directly for the answer to three made-up cases with 30 records each. It got 3 of 3 decisions right but 0 of 3 citations: it returned sentences instead of IDs.
+
+**Result:** the approved [PLAN.md](PLAN.md). The model will only read the records; code will decide and pick the citations. Groq was dropped. Gemini and GPT-OSS have not been tested yet.
+
+---
+
+## 09 · From stub to working pipeline · 19 Dec, from 11:24 PM
+
+**Goal:** get a live endpoint first, then build the real decision code behind it.
+
+**Prompt:**
+> Read PLAN.md, PROBLEM.md and STATE.md. Tell me what you'll do first and anything unclear, then start from the first unchecked step. Tick off steps once you've checked they work. Ask me before spending money, creating the public repo or changing a rule.
+
+**What the AI built:** a stub, deployed first; then the decision code, citation picker, output guard and rule-based reader; then the Gemini, GPT-OSS and Haiku readers with model switching.
+
+**Problems found:**
+- Linking the Vercel project changed `.gitignore` so that `.env.example` was ignored too. Fixed.
+- Gemini's docs warn that large schemas can be rejected. The schema now lists the 30 record IDs once instead of repeating them.
+
+**Check:** 98 unit tests pass, including 1,000 random messy packets and fake rate limits. The live sample returns `eligible` with D1, D3 and D5. Haiku scored 100 on 8 short cases. The AI wrote both the cases and the code, so this doesn't measure accuracy yet.
+
+**Not tested yet:** Gemini and GPT-OSS, and packets of 30 realistic records.
+
+---
+
+## 10 · First live model calls · 19 Dec, about 11:50 PM
+
+**Goal:** try the real models on full-length cases before trusting them.
+
+**Prompt:**
+> Make the 2 + 2 test calls with 30-record cases, not short ones. Report the time, tokens, quote mismatches and whether each answer was right.
+
+**Result:**
+
+| Model | Case 1: amendment and correction | Case 2: conflict in an either/or rule |
+|---|---|---|
+| Gemini 3.8 Flash | no reply in 25 s | no reply in 25 s |
+| GPT-OSS 120B | 40/100, 18.2 s, one quote retry | 100/100, 8.3 s |
+| Claude Haiku 5.5 (testing only) | 100/100, 22.0 s | 100/100, 23.4 s |
+
+**What went wrong:** Gemini returned a 503 "high demand" on the live site, which switched to GPT-OSS and still answered the sample correctly in 11.4 seconds. In case 1, GPT-OSS never extracted the student's branch.
+
+**My direction for the test set:**
+> For the 100-case set, vary the wording, record order and ID formats so the cases don't all match how our code expects records to look. Include plenty of distractors. Don't look at held-out failures while tuning.
