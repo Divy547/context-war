@@ -217,3 +217,52 @@ Ten requests at once caused no rate-limit errors, and the slowest took 11.4 seco
 - The gateway's provider timeout only works with your own provider keys, so the AI built the timeout into the app.
 
 **Gemini:** it answered two long cases correctly, in 11.8 and 26.2 seconds. It is slow, not unavailable.
+
+---
+
+## 13 · Fixing the model's misreadings in code · 20 Dec, about 12:48 AM
+
+**Goal:** stop GPT-OSS's reading mistakes from reaching the decision, before spending credit on a full run.
+
+**Prompt:**
+> Fix the GPT-OSS mistakes in code. Match branches (CSE = Computer Science) and exact student names. Only call it a conflict if two current official records give different values for the same thing. Use general rules, not wording from our test cases. Show me the score before and after.
+>
+> Then compare it with: GPT-OSS giving the answer and citations directly [...]
+
+**What the AI built:** a clean-up step between the model and the decision. It checks names, companies, branches and notice dates against the record text. Where the wording is unclear, it keeps the model's reading. The AI also added lookalike companies and notice start dates, after finding those mistakes in the saved readings.
+
+**Result:**
+
+| Readings of the same 10 cases | Before | After |
+|---|---|---|
+| 10 used to find the mistakes | 66.4 | 91.0 |
+| 20 fresh ones | 57.8 | 88.1 |
+
+Asking GPT-OSS directly for the answer scored 67.8. It was faster, at 1.4 seconds on average against 6.7.
+
+**Caution:** the fixes were written from these 10 cases, so the score on new cases will probably be lower.
+
+---
+
+## 14 · A second look before saying "missing" · 20 Dec, about 1:13 AM
+
+**Goal:** fix the reading mistakes that were left, and finish the load test.
+
+**Prompt:**
+> Continue the Context War project. Read STATE.md first, then "Changes approved on 20 Dec" in PLAN.md. Run git status and keep the uncommitted changes: they are the GPT-OSS fixes.
+
+**What the AI built:** the second check the user had asked for earlier. Before saying a record is missing, the app asks the model only about that requirement and shows it only the student's own records. The AI also added code rules for records issued by an office, corrections, pending exemptions, "either A or B", and which rule a notice changes.
+
+**Result, same 10 cases, two live rounds each:**
+
+| Version | Score | Average time | Slowest |
+|---|---|---|---|
+| Before | 88.1 | 6.7 s | 20.2 s |
+| Second check and first rules | 92.5 | 5.7 s | 15.8 s |
+| Two more rules | 100.0 | 6.0 s | 12.6 s |
+
+**What went wrong:**
+- With 20 requests at once, the gateway hit its rate limit and asked for a 60-second wait. The app gave up early, and 15 of the 20 answers came from the rule-based reader. Trying again sooner cut that to 9.
+- One case outside the 10 was wrong: the model pointed a notice at a condition instead of its rule, so the old cutoff still applied. The code now handles that.
+
+**Caution:** the rules were written from these cases, so the score on new cases will probably be lower.

@@ -9,17 +9,17 @@ Saved 19 Dec 2026, 11:10 PM IST. All times are IST. "The user" is the person run
 ## Changes approved on 20 Dec
 Set by the user at about 12:35 AM. Priority order: always return a valid answer, then accuracy, then speed.
 
-**Spending:** at most **$1 of the free credit on testing in total**. No top-ups, no billing. Used so far: $0.082.
+**Spending:** at most **$1 of the free credit on testing in total**. No top-ups, no billing. Used so far: $0.284.
 
 - [x] **Groq check and 10-request load test first,** then report to the user before the full tuning run. Results are below.
-- [ ] **Main model: GPT-OSS 120B.** Provider order Groq, Nebius, Baseten, using `order` and not `only`. Keep Groq only if its score is at least as good as the current setup. **Progress:** GPT-OSS is the default in code, but not deployed. The Groq decision is with the user.
-- [ ] **Accuracy:** run the 40 development cases and tune on the mistakes.
-  - [ ] Before returning `insufficient_info` for a missing record, do a second check: list the student's records and ask only about that requirement.
+- [ ] **Main model: GPT-OSS 120B.** Provider order Groq, Nebius, Baseten, using `order` and not `only`. Keep Groq only if its score is at least as good as the current setup. **Progress:** deployed at 12:50 AM as `69cd6ad`, with Groq first. The final choice of model is under "Choosing the model" below.
+- [ ] **Accuracy:** run the 40 development cases and tune on the mistakes. **On hold: ask the user before the full 40-case run.**
+  - [x] Before returning `insufficient_info` for a missing record, do a second check: list the student's records and ask only about that requirement. Built in `lib/recheck.ts`; results are under "Second check and more fixes".
   - [ ] Try low reasoning effort (already in use) and a shorter output format. Keep them only if the score holds.
-  - [ ] Compare with asking GPT-OSS directly for the answer and citations. Keep whichever scores higher.
+  - [x] Compare with asking GPT-OSS directly for the answer and citations. On 10 cases, two rounds: 88.1 for our design, 67.8 for direct answers. Keep our design.
   - [ ] When tuning is finished, run the 40 held-out cases **once** and show totals only.
 - [ ] **Speed:** under 8 seconds for most requests, never over 25, including the main call, retry, second check and backup. Show the user the time budget.
-- [ ] **Load:** 10 at once is done; 20 at once is still to do. Report rate-limit errors and the slowest response.
+- [x] **Load:** 10 at once and 20 at once are done. At 20 the free credit's rate limit is hit; see "Second check and more fixes".
 - [ ] **Gemini is backup only.** At most 4 calls, 60-second limit, lowest thinking setting. 2 are used; the other 2 come after 8 AM (`eval/gemini-check.ts` makes exactly 2). Make it the main model again only if it answers reliably in under 10 seconds, scores higher than GPT-OSS, and its daily limit covers judging.
 
 ### Results, 20 Dec, 12:40 to 12:45 AM
@@ -43,6 +43,70 @@ Ten cases are few: one changed decision moves the average by 4 points or more.
 - The gateway's own provider timeouts only work with our own provider keys. `lib/readers/gateway.ts` therefore gives up after 7 seconds and asks again, starting from the next provider.
 - Most mistakes are in reading branch rules, and in reporting conflicts that aren't there.
 - **Gemini is slow, not down:** 11.8 s and 26.2 s on the two 30-record cases, 100/100 on both, no quote mismatches. `low` is its lowest thinking setting; `minimal` isn't supported. Starting it as backup after 12 seconds leaves it 13, which would have been too short for the second case.
+
+### Choosing the model
+Set by the user at about 12:48 AM. Use the most accurate option that stays under 25 seconds and has enough free quota for judging. The second best is the backup. Compare score, average time, slowest time and errors on the same 10 cases.
+
+- [x] Fix the GPT-OSS mistakes in code with general rules (`lib/clean.ts`, `lib/branches.ts`, `lib/names.ts`, `lib/dates.ts`): branches, exact student names, lookalike companies, notice start dates, and conflicts only between two records with different values.
+- [x] Compare with GPT-OSS answering directly (`eval/direct.ts`).
+- [ ] Compare with `gemini-3.5-flash-lite` and `gemini-3.1-flash-lite` on the lowest thinking setting. **Wait for the user to send their limits and confirm billing is off.**
+- [ ] Other free-credit Gateway models: listed for the user. **Ask before testing any.**
+
+**Before and after the code fixes, scored on identical readings**
+
+| Readings | Before | After |
+|---|---|---|
+| 10 readings used to find the mistakes | 66.4 | 91.0 |
+| 20 fresh readings of the same 10 cases | 57.8 | 88.1 |
+
+**Live, same 10 cases, two rounds each**
+
+| Setup | Score | Average | Slowest | Errors | Cost |
+|---|---|---|---|---|---|
+| GPT-OSS reads, code decides (fixed) | 88.1 | 6.7 s | 20.2 s | 4 provider timeouts, all recovered | $0.0345 |
+| GPT-OSS answers directly | 67.8 | 1.4 s | 3.8 s | none | $0.0099 |
+
+All of these are the same 10 cases the fixes were written from, so expect less on new ones. Haiku's saved readings still score 100 on the 40 development cases with the new code.
+
+**Mistakes left, all in reading:** a relevant record not reported (the planned second check is for this), an official record marked unofficial, a correction not marked as one, and a pending branch given a different field name.
+
+### Second check and more fixes, 20 Dec, 1:15 to 1:25 AM
+Local only, not committed or deployed. No Gemini calls.
+
+**Added**
+- `lib/recheck.ts`: the second check. It runs only when a requirement has no record, asks only about that requirement, and shows only the student's own records. It took 0.5 to 1.1 s in the benchmark. It gets 6 s at most, and if it fails, the first reading stands.
+- `lib/sources.ts` and `lib/clean.ts`: recognise records issued by an office, correction wording, exemption records the model left out, pending values under a longer field name, "either A or B" read as "A and B", and which rule a notice changes.
+- `lib/readers/gateway.ts`: after a rate limit, try again within 4 s even if the gateway asks for 60.
+
+**Live, same 10 cases, two rounds each**
+
+| Version | Score | Average | Slowest | Cost |
+|---|---|---|---|---|
+| Before (from the table above) | 88.1 | 6.7 s | 20.2 s | $0.0345 |
+| Second check, source, correction and pending rules | 92.5 | 5.7 s | 15.8 s | $0.0391 |
+| Plus the "or" and missing-exemption rules | 100.0 | 6.0 s | 12.6 s | $0.0395 |
+
+The fixes were written from these same 10 cases, so expect less on new ones. The notice fix came later and was checked only on saved readings, all of which score the same or better with it.
+
+**20 at once, on 20 other development cases**
+
+| Version | Answered by GPT-OSS | Rule-based reader | Average | Slowest |
+|---|---|---|---|---|
+| Trusting the gateway's 60 s wait | 5 | 15 | 5.7 s | 15.5 s |
+| Trying again within 4 s | 11 | 9 | 12.0 s | 25.0 s |
+
+Every answer was valid. Gemini was switched off; on the live site it would be tried before the rule-based reader. Judging sends one request at a time, so this limit shouldn't matter there. On the 20 cases not used for tuning, GPT-OSS got 10 of 11 right in the second run; the miss is now fixed.
+
+**Time budget, 25 s in total**
+
+| Step | Limit |
+|---|---|
+| First provider | 7 s |
+| Second provider | 7 s |
+| Last provider | whatever is left |
+| Second check, only for a missing record | 6 s |
+| Gemini starts as backup | after 12 s without a clean reading |
+| Last resort: rule-based reader | at 25 s, or sooner if every model has failed |
 
 ## What we're building
 A live endpoint, `POST /api/context-war`. It gets a question and 30 short records, decides whether a student is `eligible`, `ineligible` or `insufficient_info` for a placement drive, and cites the one to five records that prove it. A product page explains the answers.

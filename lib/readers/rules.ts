@@ -1,3 +1,4 @@
+import { findDate } from "../dates";
 import type { CaseRequest, Condition, Facts, Rule } from "../schema";
 
 /**
@@ -36,18 +37,8 @@ const UNOFFICIAL =
 const PENDING =
   /\b(?:pending|awaited|withheld|under review|not (?:yet )?(?:been )?(?:available|declared|published|released|updated))\b/i;
 const WORDS: Record<string, number> = { no: 0, zero: 0, nil: 0, one: 1, two: 2, three: 3, four: 4, five: 5 };
-const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-function findDate(text: string): string | null {
-  const iso = /\b(\d{4})-(\d{2})-(\d{2})\b/.exec(text);
-  if (iso) return iso[0];
-  const named = /\b(\d{1,2})(?:st|nd|rd|th)? ([A-Za-z]{3})[a-z]*,? (\d{4})\b/.exec(text);
-  const month = named ? MONTHS.indexOf(named[2]!.toLowerCase()) + 1 : 0;
-  if (!named || month === 0) return null;
-  return `${named[3]}-${String(month).padStart(2, "0")}-${named[1]!.padStart(2, "0")}`;
-}
 
 function findNumber(text: string): number | null {
   const digits = /(?<![\w.])\d+(?:\.\d+)?(?!\w)/.exec(text.replace(/\b(?:10|12)th\b|\bclass (?:10|12)\b/gi, ""));

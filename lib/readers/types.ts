@@ -1,4 +1,5 @@
 import type { QuoteProblem } from "../quotes";
+import type { Finding, Gaps } from "../recheck";
 import { factsSchema, type CaseRequest, type Facts } from "../schema";
 
 export interface Retry {
@@ -9,6 +10,8 @@ export interface Retry {
 export interface Reader {
   name: string;
   read(request: CaseRequest, signal: AbortSignal, retry?: Retry): Promise<Facts>;
+  /** A second, narrower look for records the first reading missed. */
+  recheck?(request: CaseRequest, gaps: Gaps, signal: AbortSignal): Promise<Finding[]>;
 }
 
 /** Token counts for one model call, as the provider reports them. */

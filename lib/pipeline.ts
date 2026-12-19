@@ -1,4 +1,6 @@
+import { cleanFacts } from "./clean";
 import { decide, type Verdict } from "./decide";
+import { addFindings, findGaps } from "./recheck";
 import { guardAnswer } from "./guard";
 import { findQuoteProblems } from "./quotes";
 import { gatewayReader } from "./readers/gateway";
@@ -11,6 +13,8 @@ export const TOTAL_MS = 25_000;
 export const BACKUP_AFTER_MS = 12_000;
 /** Don't start another model call with less time than this left. */
 const MIN_CALL_MS = 5_000;
+/** The second check for missing records gets at most this long, then the first reading stands. */
+export const RECHECK_MS = 6_000;
 
 export interface PipelineResult extends CaseAnswer {
   reader: string;
@@ -18,7 +22,9 @@ export interface PipelineResult extends CaseAnswer {
 }
 
 interface Reading {
+  facts: Facts;
   verdict: Verdict;
+  notes: string[];
   flagged: string[];
 }
 
@@ -31,14 +37,15 @@ interface Attempt {
 }
 
 function toReading(facts: Facts, request: CaseRequest): Reading {
-  const verdict = decide(facts);
+  const { facts: cleaned, notes } = cleanFacts(facts, request);
+  const verdict = decide(cleaned);
   if (!verdict) throw new Error("No policy for this drive was found.");
   const flagged = findQuoteProblems(facts, request.documents).map(
     (p) =>
       `${p.doc}: the quote ${JSON.stringify(p.quote)} doesn't match the record` +
       (p.numberInRecord === null ? "." : `; its number ${p.numberInRecord ? "is" : "is not"} in the record.`),
   );
-  return { verdict, flagged };
+  return { facts, verdict, notes, flagged };
 }
 
 /**
@@ -61,16 +68,41 @@ export function createAnswerer(readers: Reader[], totalMs = TOTAL_MS, backupAfte
       });
     const timeUp = sleep(totalMs);
 
+    /** Before calling a record missing, ask only about that requirement. Any failure keeps the first reading. */
+    const lookAgain = async (attempt: Attempt) => {
+      const first = attempt.reading!;
+      const gaps = attempt.reader.recheck ? findGaps(first.verdict.open, first.facts, request) : null;
+      if (!gaps) return;
+      const stop = new AbortController();
+      try {
+        const asked = attempt.reader.recheck!(request, gaps, AbortSignal.any([abort.signal, stop.signal]));
+        const findings = await Promise.race([asked, sleep(RECHECK_MS)]);
+        const facts = findings && addFindings(first.facts, gaps, findings);
+        if (facts) {
+          attempt.reading = toReading(facts, request);
+          attempt.reading.notes.push(`A second check found ${facts.records.slice(first.facts.records.length).map((r) => `${r.doc} (${r.field})`).join(", ")}.`);
+        } else {
+          first.notes.push(findings ? "A second check found no record for the open requirements." : "The second check took too long.");
+        }
+      } catch {
+        first.notes.push("The second check failed, so the first reading stands.");
+      } finally {
+        stop.abort();
+      }
+    };
+
     const begin = (reader: Reader): Attempt => {
       const attempt: Attempt = { reader, done: false, finished: Promise.resolve() };
       const work = async () => {
         const facts = await reader.read(request, abort.signal);
         const problems = findQuoteProblems(facts, request.documents);
         attempt.reading = toReading(facts, request);
-        if (problems.length === 0) return;
-        const again = await reader.read(request, abort.signal, { previous: facts, problems });
-        const second = toReading(again, request);
-        if (second.flagged.length <= attempt.reading.flagged.length) attempt.reading = second;
+        if (problems.length > 0) {
+          const again = await reader.read(request, abort.signal, { previous: facts, problems });
+          const second = toReading(again, request);
+          if (second.flagged.length <= attempt.reading.flagged.length) attempt.reading = second;
+        }
+        await lookAgain(attempt);
       };
       attempt.finished = work()
         .catch((error: unknown) => {
@@ -96,7 +128,8 @@ export function createAnswerer(readers: Reader[], totalMs = TOTAL_MS, backupAfte
         }
         const attempt = begin(reader);
         await Promise.race([attempt.finished, sleep(backupAfterMs), timeUp]);
-        if (attempt.done && attempt.reading) break;
+        // With a clean reading in hand, only the short second check is left to wait for.
+        if (attempt.reading && (attempt.done || attempt.reading.flagged.length === 0)) break;
       }
       // An earlier reader is preferred, so give it until the deadline.
       for (const attempt of [...attempts]) {
@@ -123,11 +156,11 @@ export function createAnswerer(readers: Reader[], totalMs = TOTAL_MS, backupAfte
         (a.done ? 0 : a.reading!.flagged.length > 0 ? 2 : 0) * readers.length + readers.indexOf(a.reader);
       const best = attempts.filter((a) => a.reading).sort((a, b) => order(a) - order(b))[0];
       if (best) {
-        const { verdict, flagged } = best.reading!;
+        const { verdict, notes, flagged } = best.reading!;
         return {
           ...guardAnswer(request, verdict),
           reader: best.reader.name,
-          trace: [...log, ...flagged, ...verdict.trace],
+          trace: [...log, ...flagged, ...notes, ...verdict.trace],
         };
       }
       const verdict = decide(readWithRules(request));

@@ -155,6 +155,15 @@ describe("providers", () => {
     expect((await pending).policies.length).toBeGreaterThan(0);
     expect(orders).toEqual([["groq", "nebius", "baseten"], ["nebius", "baseten"], ["baseten"]]);
   });
+  it("keeps trying when the gateway asks for a wait longer than the request", async () => {
+    let calls = 0;
+    vi.stubGlobal("fetch", async () => ++calls < 4
+      ? new Response("", { status: 429, headers: { "retry-after": "60" } })
+      : Response.json({ choices: [{ message: { content: JSON.stringify(good()) } }] }));
+    const r = await run(createAnswerer([gatewayReader("k")]));
+    expect(r.reader).toBe("openai/gpt-oss-120b");
+    expect(calls).toBe(4);
+  });
   it("describes the whole output shape, without repeating the IDs", () => {
     const text = shapeText(request);
     for (const key of ["target", "any_of", "replaces", "is_correction", "replacement", '"gte"|"gt"']) expect(text).toContain(key);
