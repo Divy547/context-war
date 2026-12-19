@@ -13,5 +13,5 @@ const TITLES = [
 ];
 
 export default function Home() {
-  return <Desk samples={(samples as Proof[]).map((proof, i) => ({ title: TITLES[i]!, proof }))} />;
+  return <Desk samples={(samples as Proof[]).map((proof, i) => ({ title: TITLES[i]!, proof }))} visitorCases={process.env.VISITOR_CASES !== "off"} />;
 }

@@ -1,7 +1,7 @@
 import { cleanFacts } from "./clean";
 import { decide, type Verdict } from "./decide";
 import { combineFacts } from "./merge";
-import { addFindings, findGaps, missedRules } from "./recheck";
+import { addFindings, findByCode, findGaps, missedRules, readRulesByCode } from "./recheck";
 import { guardAnswer } from "./guard";
 import { findQuoteProblems } from "./quotes";
 import { gatewayReader } from "./readers/gateway";
@@ -15,8 +15,12 @@ export const TOTAL_MS = 23_000;
 export const BACKUP_AFTER_MS = 12_000;
 /** Don't start another model call with less time than this left. */
 const MIN_CALL_MS = 5_000;
-/** The second check for skipped records gets at most this long, then the first reading stands. */
-export const RECHECK_MS = 6_000;
+/** The models get at most this long for one second check, then plain code does it. */
+export const RECHECK_MS = 12_000;
+/** A model silent for this long in a second check gets company from the next one. */
+export const RECHECK_NEXT_MS = 3_000;
+/** Kept free before the time limit, so the check by plain code always fits. */
+const CODE_CHECK_MS = 500;
 
 export interface PipelineResult extends CaseAnswer {
   reader: string;
@@ -80,75 +84,95 @@ export function createAnswerer(readers: Reader[], totalMs = TOTAL_MS, backupAfte
       return { ...guardAnswer(request, verdict), reader: reader.name, trace: [...log, ...flagged, ...notes, ...verdict.trace] };
     };
 
-    /** Ask again about records the first reading ignored. Any failure keeps the first reading. */
+    /**
+     * Asks about records the first reading ignored. When one model is limited, failing or silent, the
+     * next is asked. If none can answer, plain code reads those records, so a check that
+     * couldn't run never passes for one that found nothing.
+     */
     const lookAgain = async (attempt: Attempt) => {
       const { reader } = attempt;
       if (!reader.recheck) return;
-      /** If the model that read the case is limited or failing, any other one can do this. */
-      const ask = async <T>(call: (r: Reader) => Promise<T>): Promise<T> => {
-        const own = reader;
-        let failure: unknown = new Error("no model is free");
-        const others = readers.filter((x) => x !== own);
-        for (const r of crossCheck ? [...others, own] : [own, ...others]) {
-          if (blocked(r) || !r.recheck) continue;
-          try {
-            return await call(r);
-          } catch (error) {
-            if (signal.aborted) throw error;
-            if (error instanceof RateLimitError) blockedUntil.set(r.name, error.until);
-            failure = error;
+      const others = readers.filter((r) => r !== reader);
+      const order = (crossCheck ? [...others, reader] : [reader, ...others]).filter((r) => r.recheck);
+
+      const ask = async <T>(call: (r: Reader, signal: AbortSignal) => Promise<T>): Promise<T | null> => {
+        const stop = new AbortController();
+        const signal = AbortSignal.any([abort.signal, stop.signal]);
+        const until = Math.min(Date.now() + RECHECK_MS, deadline - CODE_CHECK_MS);
+        const late = sleep(until - Date.now()).then(() => null);
+        let found: { value: T } | null = null;
+        let answered = () => {};
+        const answer = new Promise<void>((resolve) => { answered = resolve; });
+        const start = (r: Reader) => call(r, signal).then(
+          (value) => { found ??= { value }; answered(); },
+          (error: unknown) => {
+            if (!signal.aborted && error instanceof RateLimitError) blockedUntil.set(r.name, error.until);
+          },
+        );
+        const started: Promise<void>[] = [];
+        try {
+          for (const r of order) {
+            if (blocked(r)) continue;
+            started.push(start(r));
+            // A silent model keeps running while the next one is asked. The first answer is used.
+            await Promise.race([started.at(-1), answer, sleep(RECHECK_NEXT_MS), late]);
+            if (found || Date.now() >= until) break;
           }
+          await Promise.race([answer, Promise.all(started), late]);
+          // Every model failed: if a limit ends soon enough, wait for it.
+          const next = order.filter(blocked).sort((x, y) => blockedUntil.get(x.name)! - blockedUntil.get(y.name)!)[0];
+          if (!found && next && blockedUntil.get(next.name)! + RECHECK_NEXT_MS <= until) {
+            await sleep(blockedUntil.get(next.name)! - Date.now());
+            await Promise.race([start(next), late]);
+          }
+          return (found as { value: T } | null)?.value ?? null;
+        } finally {
+          stop.abort();
         }
-        throw failure;
       };
-      const stop = new AbortController();
-      const signal = AbortSignal.any([abort.signal, stop.signal]);
-      const late = sleep(RECHECK_MS);
-      try {
-        const rules = missedRules(attempt.reading!.facts, request);
-        if (rules.length > 0) {
-          const { facts } = attempt.reading!;
-          const final = new Set(facts.policies.filter((p) => p.is_target && p.status === "final").map((p) => p.doc));
-          const documents = request.documents.filter((d) => final.has(d.id) || rules.includes(d));
-          const more = await Promise.race([ask((r) => r.read({ ...request, documents }, signal)), late]);
-          if (!more) throw new Error("too slow");
-          attempt.reading = toReading(combineFacts(facts, more, request), request);
-        }
-        const { facts, cleaned, verdict } = attempt.reading!;
-        const gaps = findGaps(verdict.conditions, verdict.open, cleaned, request);
-        if (!gaps) return;
-        const findings = await Promise.race([ask((r) => r.recheck!(request, gaps, signal)), late]);
-        if (!findings) throw new Error("too slow");
-        const more = addFindings(facts, cleaned, verdict.open, gaps, findings);
-        if (more.added.length > 0) attempt.reading = toReading(more.facts, request);
-        attempt.reading!.notes.push(more.added.length > 0 ? `A second check found ${more.added.join(", ")}.` : "A second check found nothing new.");
-      } catch {
-        attempt.reading!.notes.push("The second check failed, so the first reading stands.");
-      } finally {
-        stop.abort();
+      const note = (text: string) => attempt.reading!.notes.push(text);
+
+      const rules = missedRules(attempt.reading!.facts, request);
+      if (rules.length > 0) {
+        const { facts } = attempt.reading!;
+        const final = new Set(facts.policies.filter((p) => p.is_target && p.status === "final").map((p) => p.doc));
+        const part = { ...request, documents: request.documents.filter((d) => final.has(d.id) || rules.includes(d)) };
+        const more = await ask((r, signal) => r.read(part, signal));
+        attempt.reading = toReading(combineFacts(facts, more ?? readRulesByCode(part, rules), request), request);
+        if (!more) note(`No model could read ${rules.map((d) => d.id).join(", ")} again, so plain code read it.`);
       }
+      const { facts, cleaned, verdict } = attempt.reading!;
+      const gaps = findGaps(verdict.conditions, verdict.open, cleaned, request);
+      if (!gaps) return;
+      const findings = await ask((r, signal) => r.recheck!(request, gaps, signal));
+      const more = addFindings(facts, cleaned, verdict.open, gaps, findings ?? findByCode(gaps, request));
+      if (more.added.length > 0) attempt.reading = toReading(more.facts, request);
+      if (!findings) note("No model could run the second check, so plain code did.");
+      note(more.added.length > 0 ? `The second check found ${more.added.join(", ")}.` : "The second check found nothing new.");
     };
 
     const begin = (reader: Reader): Attempt => {
       const attempt: Attempt = { reader, done: false, finished: Promise.resolve() };
+      const failed = (error: unknown) => {
+        if (abort.signal.aborted) return;
+        if (error instanceof RateLimitError) blockedUntil.set(reader.name, error.until);
+        const message = error instanceof Error ? error.message : String(error);
+        log.push(`${reader.name}: ${message.slice(0, 200)}`);
+      };
       const work = async () => {
         const facts = await reader.read(request, abort.signal);
         const problems = findQuoteProblems(facts, request.documents);
         attempt.reading = toReading(facts, request);
         if (problems.length > 0) {
-          const again = await reader.read(request, abort.signal, { previous: facts, problems });
-          const second = toReading(again, request);
-          if (second.flagged.length <= attempt.reading.flagged.length) attempt.reading = second;
+          // A failed retry keeps the first reading, which still needs the second check.
+          const second = await reader.read(request, abort.signal, { previous: facts, problems })
+            .then((again) => toReading(again, request)).catch(failed);
+          if (second && second.flagged.length <= attempt.reading.flagged.length) attempt.reading = second;
         }
         await lookAgain(attempt);
       };
       attempt.finished = work()
-        .catch((error: unknown) => {
-          if (abort.signal.aborted) return;
-          if (error instanceof RateLimitError) blockedUntil.set(reader.name, error.until);
-          const message = error instanceof Error ? error.message : String(error);
-          log.push(`${reader.name}: ${message.slice(0, 200)}`);
-        })
+        .catch(failed)
         .finally(() => {
           attempt.done = true;
         });

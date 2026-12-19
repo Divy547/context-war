@@ -57,6 +57,13 @@ describe("POST /api/demo", () => {
     expect(urls.some((u) => u.includes("google"))).toBe(false);
     expect(readersFromEnv().length).toBe(4); // The judged endpoint still has all of them.
   });
+  it("can be switched off, without calling a model", async () => {
+    vi.stubEnv("VISITOR_CASES", "off");
+    const fetched = vi.fn();
+    vi.stubGlobal("fetch", fetched);
+    expect((await post(sample, "4.4.4.4")).status).toBe(503);
+    expect(fetched).not.toHaveBeenCalled();
+  });
   it("rejects oversized cases", async () => {
     const many = Array.from({ length: 31 }, (_, i) => ({ id: `D${i}`, text: "x" }));
     expect((await post({ ...sample, documents: many })).status).toBe(400);

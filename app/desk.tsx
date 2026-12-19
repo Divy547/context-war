@@ -14,7 +14,7 @@ function parseLines(text: string) {
   });
 }
 
-export function Desk({ samples }: { samples: Item[] }) {
+export function Desk({ samples, visitorCases }: { samples: Item[]; visitorCases: boolean }) {
   const [index, setIndex] = useState(0);
   const [own, setOwn] = useState<Proof | null>(null);
   const [question, setQuestion] = useState("");
@@ -87,7 +87,7 @@ export function Desk({ samples }: { samples: Item[] }) {
         <ProofView key={index} proof={current.proof} saved={current.proof !== own} />
       </section>
 
-      <form ref={form} className="own" onSubmit={check}>
+      {visitorCases && <form ref={form} className="own" onSubmit={check}>
         <div className="own-intro">
           <h2>Check your own records</h2>
           <p>Use made-up people only. Put one record on each line, up to 30. An ID in front, like “D1:”, is optional.</p>
@@ -108,7 +108,7 @@ export function Desk({ samples }: { samples: Item[] }) {
             </p>
           </div>
         </div>
-      </form>
+      </form>}
     </main>
   );
 }

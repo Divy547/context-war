@@ -1,9 +1,10 @@
 import { z } from "zod";
+import { findBranches, isOpenEnded } from "./branches";
 import { isOtherDrive, isPerson, person } from "./names";
 import { digitsInText, numberInText, quoteMatches } from "./quotes";
-import { parseTarget } from "./readers/rules";
+import { findField, parseTarget, readWithRules } from "./readers/rules";
 import type { CaseRequest, Condition, Doc, Facts } from "./schema";
-import { isInformal } from "./sources";
+import { exemptionStatus, isCorrection, isInformal, isOfficialRecord, saysPending } from "./sources";
 
 /**
  * The second check. Code finds every record that names the student and that the
@@ -136,4 +137,51 @@ export function addFindings(facts: Facts, cleaned: Facts, open: Condition[], gap
     added.push(`${f.doc} (${condition.field})`);
   }
   return { facts: next, added };
+}
+
+/** Reads skipped rules without a model. Keeps only changes it can read as a number or a list of branches. */
+export function readRulesByCode(request: CaseRequest, rules: Doc[]): Facts {
+  const wanted = new Set(rules.map((d) => d.id));
+  const facts = readWithRules(request);
+  const clear = (c: Condition) => c.number !== null || c.field === "branch";
+  return {
+    ...facts, records: [], exemptions: [],
+    notices: facts.notices.filter((n) => wanted.has(n.doc))
+      .map((n) => ({ ...n, changes: n.changes.filter((c) => c.rule?.any_of.flat().every(clear)) })),
+  };
+}
+
+/** "Uncleared papers, nil" and "2 papers not yet cleared" are backlogs, though neither says so. */
+const UNCLEARED = /\b(?:uncleared|not (?:yet )?(?:been )?cleared|failed|due)\b/i;
+const NONE = /\b(?:nil|none|zero|no)\b/i;
+
+/** Does the second check without a model: official records that plainly state a value, or say it is pending. */
+export function findByCode(gaps: Gaps, request: CaseRequest): Finding[] {
+  const { records } = readWithRules(request);
+  const findings: Finding[] = [];
+  gaps.conditions.forEach((condition, i) => {
+    const isBranch = condition.field === "branch";
+    const allowed = findBranches(condition.quote);
+    const field = findField(`${condition.field.replace(/_/g, " ")} ${condition.quote}`)?.name;
+    for (const { id, text } of gaps.documents) {
+      // A semester's SGPA isn't the CGPA.
+      if (!isOfficialRecord(text) || exemptionStatus(text) || /\b(?:semester|sgpa)\b/i.test(text)) continue;
+      const add = (found: Pick<Finding, "kind" | "number" | "text" | "meets">) =>
+        findings.push({ requirement: `q${i + 1}`, doc: id, ...found, official: true, is_correction: isCorrection(text), quote: text });
+      const body = text.slice(text.indexOf(":") + 1);
+      if (isBranch) {
+        const own = findBranches(body);
+        if (saysPending(body) && /\bbranch\b/i.test(body)) add({ kind: "pending", number: null, text: null, meets: null });
+        else if (own.length === 1 && allowed.length > 0 && !isOpenEnded(condition.quote)) add({ kind: "value", number: null, text: own[0]!, meets: allowed.includes(own[0]!) });
+        continue;
+      }
+      const record = field && records.find((r) => r.doc === id && r.field === field);
+      if (record && (record.kind === "pending" || record.number !== null)) add({ kind: record.kind, number: record.number, text: null, meets: null });
+      else if (field === "active_backlogs" && /\b(?:papers?|subjects?|courses?)\b/i.test(body) && UNCLEARED.test(body)) {
+        const count = /(?<![\w.])\d+(?![\w.])/.exec(body.replace(/\([^)]*\)/g, " "))?.[0] ?? (NONE.test(body) ? "0" : null);
+        if (count !== null) add({ kind: "value", number: Number(count), text: null, meets: null });
+      }
+    }
+  });
+  return findings;
 }

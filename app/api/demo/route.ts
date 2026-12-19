@@ -19,6 +19,7 @@ let served = 0;
 const fail = (status: number, error: string) => Response.json({ error }, { status });
 
 export async function POST(request: Request): Promise<Response> {
+  if (process.env.VISITOR_CASES === "off") return fail(503, "Checking your own records is switched off for now. The saved cases still work.");
   let body: unknown;
   try {
     body = await request.json();

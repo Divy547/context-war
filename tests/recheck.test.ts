@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanFacts } from "@/lib/clean";
 import { decide } from "@/lib/decide";
-import { createAnswerer, RECHECK_MS } from "@/lib/pipeline";
+import { createAnswerer, RECHECK_MS, RECHECK_NEXT_MS } from "@/lib/pipeline";
 import { addFindings, type Finding } from "@/lib/recheck";
 import type { Facts } from "@/lib/schema";
 import { exemptionStatus, isCorrection, isFromOffice } from "@/lib/sources";
@@ -156,13 +156,88 @@ describe("second check", () => {
   ])("keeps the first answer when it returns %s", async (_, found) => {
     expect(await run(async () => found)).toMatchObject({ decision: "insufficient_info", evidence: ["P"], reader: "main" });
   });
-  it("keeps the first answer when it fails or hangs, without starting the backup", async () => {
-    for (const recheck of [async () => { throw new Error("HTTP 500"); }, () => new Promise<Finding[]>(() => {})]) {
+  it("is done by plain code when the only model fails or hangs, without starting the backup", async () => {
+    for (const [, recheck] of failures) {
       const r = await run(recheck);
-      expect(r).toMatchObject({ decision: "insufficient_info", evidence: ["P"], reader: "main" });
+      expect(r).toMatchObject({ decision: "eligible", reader: "main" });
       expect(r.ms).toBeLessThanOrEqual(RECHECK_MS);
       expect(r.backup.read).not.toHaveBeenCalled();
     }
+  });
+  // The same gap, with every kind of failure a model can have. No real model is called.
+  const failures: [string, () => Promise<never>][] = [
+    ["hits a limit", async () => { throw new RateLimitError("limit", Date.now() + 60_000); }],
+    ["fails", async () => { throw new Error("HTTP 500"); }],
+    ["never answers", () => new Promise<never>(() => {})],
+  ];
+  const chain = async (readers: Reader[], records: Record<string, string>, crossCheck = true) => {
+    const start = Date.now();
+    let ms = 0;
+    const pending = createAnswerer(readers, undefined, undefined, crossCheck)(request(records)).then((r) => { ms = Date.now() - start; return r; });
+    await vi.advanceTimersByTimeAsync(30_000);
+    return { ...(await pending), ms };
+  };
+  const working = (name: string) => ({ name, read: vi.fn(async () => first()), recheck: vi.fn(async () => [finding()]) });
+
+  it.each(failures)("goes to the next model when one %s", async (_, fail) => {
+    const bad = (name: string) => ({ ...working(name), recheck: vi.fn(fail) });
+    const [main, second, third] = [working("main"), bad("second"), working("third")];
+    const r = await chain([main, second, third], texts);
+    expect(r).toMatchObject({ decision: "eligible", reader: "main" });
+    expect([second.recheck.mock.calls.length, third.recheck.mock.calls.length]).toEqual([1, 1]);
+    expect(r.ms).toBeLessThanOrEqual(RECHECK_NEXT_MS + 100);
+    // Two bad models in a row: back to the one that read the case.
+    expect(await chain([working("main"), bad("second"), bad("third")], texts)).toMatchObject({ decision: "eligible" });
+  });
+  it("uses a slow model's answer if it comes before the next one's", async () => {
+    const slow = { ...working("second"), recheck: async () => { await new Promise((r) => setTimeout(r, 4_000)); return [finding()]; } };
+    const stuck = { ...working("third"), recheck: () => new Promise<Finding[]>(() => {}) };
+    const r = await chain([working("main"), slow, stuck], texts);
+    expect(r).toMatchObject({ decision: "eligible" });
+    expect(r.ms).toBeLessThan(4_500);
+  });
+  it("waits for a limit that ends in time", async () => {
+    let calls = 0;
+    const main = { ...working("main"), recheck: async () => { if (++calls === 1) throw new RateLimitError("limit", Date.now() + 2_000); return [finding()]; } };
+    expect(await chain([main], texts)).toMatchObject({ decision: "eligible", reader: "main" });
+  });
+  it.each(failures)("reads the skipped records with plain code when every model %s", async (_, fail) => {
+    const readers = () => ["main", "second", "third"].map((name) => ({ ...working(name), recheck: fail }));
+    const answer = async (B: string) => {
+      const r = await chain(readers(), { ...texts, B });
+      expect(r.ms).toBeLessThanOrEqual(23_000);
+      expect(r.trace.join()).toContain("plain code did");
+      return [r.decision, ...[...r.evidence].sort()];
+    };
+    expect(await answer("Exam cell: Priya Menon, uncleared papers nil")).toEqual(["eligible", "A", "B", "P"]);
+    expect(await answer("Exam cell: Priya Menon, 2 papers not yet cleared")).toEqual(["ineligible", "B", "P"]);
+    // Still missing: hearsay, or a record that says nothing plain.
+    expect(await answer("Forum: Priya Menon has uncleared papers nil")).toEqual(["insufficient_info", "P"]);
+    expect(await answer("Exam cell: Priya Menon visited on Monday")).toEqual(["insufficient_info", "P"]);
+  });
+  it.each(failures)("never ignores a skipped cutoff change when every model %s (DEV-13)", async (_, fail) => {
+    const f = first(); f.records.push(record("B", "backlogs", 0, { quote: "uncleared papers nil" }));
+    const readers = ["main", "second"].map((name): Reader => {
+      let calls = 0;
+      return { name, read: () => (name === "main" && ++calls === 1 ? Promise.resolve(structuredClone(f)) : fail()), recheck: fail };
+    });
+    const r = await chain(readers, { ...texts, N: "Official notice from the Placement Cell: the CGPA clause for the Zentra drive is amended to a minimum of 8.0. Other clauses are unchanged." });
+    expect([r.decision, ...[...r.evidence].sort()]).toEqual(["ineligible", "A", "N", "P"]);
+    expect(r.ms).toBeLessThanOrEqual(23_000);
+  });
+  it("still checks the student's records when a notice can't be read again", async () => {
+    let calls = 0;
+    const main = { name: "main", read: async () => { if (++calls > 1) throw new Error("HTTP 500"); return first(); }, recheck: vi.fn(async () => [finding()]) };
+    const r = await chain([main], { ...texts, N: "Placement Cell notice: Zentra eligibility queries close on Friday" });
+    expect(main.recheck).toHaveBeenCalledTimes(1);
+    expect(r).toMatchObject({ decision: "eligible" });
+  });
+  it("still runs when the retry for a bad quote fails", async () => {
+    const bad = first(); bad.records[0]!.quote = "not in the record";
+    let calls = 0;
+    const main = { name: "main", read: async () => { if (++calls > 1) throw new Error("HTTP 500"); return bad; }, recheck: vi.fn(async () => [finding()]) };
+    expect(await chain([main], texts)).toMatchObject({ decision: "eligible" });
+    expect(main.recheck).toHaveBeenCalledTimes(1);
   });
   it("finds a skipped record that conflicts with the one the model reported", async () => {
     const f = first(); f.records.push(record("B", "backlogs", 0, { quote: "uncleared papers nil" }));

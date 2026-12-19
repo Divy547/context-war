@@ -319,3 +319,24 @@ Asking GPT-OSS directly for the answer scored 67.8. It was faster, at 1.4 second
 - First versions of the page gave some wrong reasons, such as calling another student's record "another drive", and marked the "it" inside "eligibility".
 
 **Caution:** our own generator wrote the held-out cases, so the judges' cases may be harder.
+
+---
+
+## 17 · What if the second check fails? · 20 Dec, about 2:50 AM
+
+**Goal:** explain the one wrong answer from the 20-at-once test without spending Gemini quota, then get the submission ready.
+
+**Prompt:**
+> Next, look into DEV-13 using fake rate-limit errors, so we don't spend Gemini quota. Check what happens if the second check hits a limit, times out or fails. It should go to the next model, and never treat a record as missing just because the check didn't run. Add tests for this. Otherwise, leave the decision logic alone.
+
+**What we found, using fake errors only:**
+- If the first reading missed the new cutoff and every follow-up call failed, the app said `eligible` and scored 40. That matches the wrong answer, but doesn't prove it was the cause.
+- A silent model used up all the time for the check, so the next model was never asked.
+- If re-reading a notice failed, the check of the student's records was skipped as well.
+- If the retry for a bad quote failed, the whole second check was skipped.
+
+**What changed:** after 3 silent seconds the next model is asked too, and the first answer is used. The two checks no longer depend on each other. If no model can answer, plain code reads the skipped records.
+
+**Result:** 456 saved readings were replayed with every follow-up call failing. Wrong decisions fell from 6 to 1, and the one left came from a model the app doesn't use.
+
+**What went wrong:** an existing test expected the old behaviour, where a failed check left the record "missing". The bug had been written into the tests, so that test was corrected.

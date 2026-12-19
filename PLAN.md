@@ -154,13 +154,24 @@ Sent to the live URL, running `264e62a`, with `eval/live.ts`.
 | 40 held-out cases, one at a time, run once | 100 | 100% | 60/60 | 4.7 s | 10.5 s | 3.1 Flash Lite 40 |
 | 20 development cases at once | 97.0 | 95% | 59/60 | 4.1 s | 7.9 s | 3.1 Flash Lite 15, 3.5 Flash Lite 4, GPT-OSS 1 |
 
-All 60 answers were valid. The one miss at 20 at once was DEV-13. Sent again three times, it was right each time, so the cause isn't known; `eval/live.ts` now prints the full reply when a development case goes wrong. The held-out cases were written by our own generator, so the judges' cases may still be harder. `eval/live.ts` refuses to run them a second time.
+All 60 answers were valid. The one miss at 20 at once was DEV-13. Sent again three times, it was right each time. The likely cause is under "When the second check fails"; `eval/live.ts` now prints the full reply when a development case goes wrong. The held-out cases were written by our own generator, so the judges' cases may still be harder. `eval/live.ts` refuses to run them a second time.
+
+### When the second check fails, 20 Dec, about 2:55 AM
+Tested with fake errors only (`eval/outage.ts`, `tests/recheck.test.ts`). With the notice missed and every follow-up call failing, DEV-13 gives the same wrong answer and score as in the live test.
+
+- [x] A limited or failing model is replaced at once. A silent one gets company from the next after 3 s, and the first answer is used. 12 s at most for each check, within the 23 s total.
+- [x] Re-reading a notice, checking the student's records and retrying a bad quote no longer depend on each other.
+- [x] If no model can answer, plain code reads the skipped records (`readRulesByCode`, `findByCode`). The trace says so.
+- [x] Every follow-up call failing, on 456 saved readings: 6 wrong decisions before, 1 after. The one left is from Qwen, which the app doesn't use.
+
+The decision rules in `lib/decide.ts` are unchanged.
 
 ### Product page, 20 Dec, 2:35 AM onwards
 - [x] Proof view (`app/desk.tsx`, `app/proof-view.tsx`, `lib/proof.ts`): the verdict, each requirement, the cited records with the key words marked, and a reason for every record set aside.
 - [x] Six saved development cases in `app/samples.json`, written by `eval/save-samples.ts`. Opening them calls no model.
 - [x] Visitors' own cases go to `app/api/demo/route.ts`, which uses GPT-OSS only. Limits: 30 records, 600 characters each, 4 checks a minute per visitor and 60 per server instance. Instances don't share memory, so these limits are approximate.
-- [x] Commit and deploy the page. Approved by the user.
+- [x] Commit and deploy the page. Live as `a584b3e`.
+- [x] `VISITOR_CASES=off` switches off visitors' own cases after a redeploy.
 
 ## What we're building
 A live endpoint, `POST /api/context-war`. It gets a question and 30 short records, decides whether a student is `eligible`, `ineligible` or `insufficient_info` for a placement drive, and cites the one to five records that prove it. A product page explains the answers.
