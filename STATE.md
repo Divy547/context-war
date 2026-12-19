@@ -1,6 +1,6 @@
 # Project state
 
-Updated 20 Dec 2026, 3:05 AM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.**
+Updated 20 Dec 2026, 3:15 AM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.**
 
 ## Start here in a new session
 1. Read [PLAN.md](PLAN.md). It has the approved plan, rules, open questions, test results and step checklist.
@@ -11,8 +11,9 @@ Updated 20 Dec 2026, 3:05 AM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.*
 ## Where things stand
 - **Problem:** Problem 1, Context War. The user is in a team and wants Vercel.
 - **Plan:** approved on 19 Dec, changed by the user on 20 Dec. Read "Changes approved on 20 Dec" at the top of `PLAN.md` first; it holds the new limits, checklist and results.
-- **Live site:** https://context-war-theta.vercel.app runs `a584b3e`, deployed about 2:55 AM, with 3.1 Flash Lite as main and the product page. To roll back, promote an older deployment in the Vercel dashboard.
-- **Not committed or deployed yet:** the fix for a failing second check, its tests, the `VISITOR_CASES` switch, the README, `SUBMISSION.md` and these docs. Ask first.
+- **Live site:** https://context-war-theta.vercel.app runs `97ecb5d`, deployed at 3:11 AM, with 3.1 Flash Lite as main, the product page and the fix for a failing second check. To roll back, promote an older deployment in the Vercel dashboard.
+- **GitHub:** private repo `context-war`; `build-agent` is pushed there as `main`. It is not connected to Vercel, so a push can't change the live site. The user decides when it becomes public.
+- **Judged endpoint:** change it only to fix a real bug (set by the user).
 - **Accuracy:** 100 on the 40 held-out cases, run once on the live site (average 4.7 s, slowest 10.5 s). 20 development cases at once: all valid, 97.0, slowest 7.9 s. Details: "Live results" in `PLAN.md`.
 - **Test set:** `eval/generate.ts` writes 40 development, 40 held-out and 20 variation cases. Never look at held-out failures; half of the variation cases use held-out wording, so don't tune on them either. The held-out run is used up; don't run them again.
 - **Budgets:** about $0.71 of the $1 testing limit used. 3.1 Flash Lite has used roughly 430 of its 500 calls for the quota day that ends at 1:30 PM IST (an estimate), so avoid more Gemini tests before then. Don't test Gemini 3.8 Flash any more.
@@ -21,9 +22,9 @@ Updated 20 Dec 2026, 3:05 AM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.*
 - **Confirmed by the user:** if a notice changes a cutoff and the student has no record for it, cite the policy alone (`amendedButMissing`).
 - **Waiting on:** the organizers' answers. The full list is in `PLAN.md` under "Needed from the user".
 
-## Waiting for the user's answer (asked 20 Dec, about 3:05 AM)
-1. Commit the fix and submission files to `build-agent` (no push) and deploy. Then put the new commit in the README as a docs-only commit.
-2. Create the public GitHub repo and push. Always ask before this.
+## Waiting for the user
+1. Say when to make the GitHub repo public.
+2. Add the links under "Your entry" before 8:45 PM IST.
 
 ## Notes for the next session
 **Commands**

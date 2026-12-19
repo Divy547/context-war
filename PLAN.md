@@ -164,13 +164,15 @@ Tested with fake errors only (`eval/outage.ts`, `tests/recheck.test.ts`). With t
 - [x] If no model can answer, plain code reads the skipped records (`readRulesByCode`, `findByCode`). The trace says so.
 - [x] Every follow-up call failing, on 456 saved readings: 6 wrong decisions before, 1 after. The one left is from Qwen, which the app doesn't use.
 
-The decision rules in `lib/decide.ts` are unchanged.
+The decision rules in `lib/decide.ts` are unchanged. Live as `97ecb5d` since 3:11 AM; the official sample and DEV-13 were both correct there.
+
+**From here on, change the judged endpoint only to fix a real bug** (set by the user).
 
 ### Product page, 20 Dec, 2:35 AM onwards
 - [x] Proof view (`app/desk.tsx`, `app/proof-view.tsx`, `lib/proof.ts`): the verdict, each requirement, the cited records with the key words marked, and a reason for every record set aside.
 - [x] Six saved development cases in `app/samples.json`, written by `eval/save-samples.ts`. Opening them calls no model.
 - [x] Visitors' own cases go to `app/api/demo/route.ts`, which uses GPT-OSS only. Limits: 30 records, 600 characters each, 4 checks a minute per visitor and 60 per server instance. Instances don't share memory, so these limits are approximate.
-- [x] Commit and deploy the page. Live as `a584b3e`.
+- [x] Commit and deploy the page. First live as `a584b3e`.
 - [x] `VISITOR_CASES=off` switches off visitors' own cases after a redeploy.
 
 ## What we're building
@@ -185,7 +187,7 @@ Read these first. They hold the official wording:
 - **Zero cost.** Free tiers only: no paid APIs, no top-ups, and no billing on the Gemini project. One agreed exception: a card goes on file in Vercel, because the free AI Gateway credit needs one. Buy nothing, and keep auto top-up off.
 - **Accuracy comes first.** Don't add providers just to have more fallbacks.
 - **Protect Gemini's quota.** Do all Gemini testing before 1:30 PM on 20 Dec, when the daily quota resets. After that, make one or two checks at most, because judging may start early on 21 Dec within the same quota day.
-- **Ask first** before starting the Gemini tests (show the call total), before creating the public GitHub repo, and before committing. The repo is local only, and `PLAN.md` and the latest `STATE.md` are not committed yet.
+- **Ask first** before starting the Gemini tests (show the call total), before creating the public GitHub repo, and before committing. The GitHub repo is private; only the user decides when it becomes public.
 - **If time runs short,** drop attack mode first, then "flip the verdict".
 - Never put keys in chat or in the repo. For local runs they go in `.env.local`, which is gitignored. The live site needs the same two keys as environment variables in the Vercel project.
 
