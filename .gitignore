@@ -1,0 +1,17 @@
+# Raw prompt capture: private, curated into PROMPTS.md
+.prompt-log/
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Build and dependencies
+node_modules/
+.next/
+dist/
+.vercel/
+__pycache__/
+*.log
+.DS_Store
