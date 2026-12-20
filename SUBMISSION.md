@@ -4,7 +4,7 @@ Deadline: **20 Dec 2026, 8:45 PM IST**. Source: [submission and judging rules](p
 
 ## What we submit
 - [ ] **Public GitHub repo,** cloneable. It exists and is private. *The user says when to make it public.*
-  - [x] Names the deployed commit, `d38ae83` (README). Update it if we deploy again.
+  - [x] Names the deployed commit, `710266e` (README). Update it if we deploy again.
   - [x] Documents inputs and outputs (README)
   - [x] Discloses anything pre-built: none (README)
 - [x] **Live URL:** https://context-war-theta.vercel.app

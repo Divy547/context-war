@@ -521,3 +521,35 @@ Asking GPT-OSS directly for the answer scored 67.8. It was faster, at 1.4 second
 - Seven timed visitor checks with GPT-OSS took 1.6 to 10.2 seconds. The page now says "usually takes 2 to 10 seconds".
 
 **What went wrong:** on the first phone version, the cited slips were below the screen when they lit up. The page now brings them into view. A blank records box also gave an error written for developers.
+
+---
+
+## 24 · Page live, then a moving version in preview · 20 Dec, about 5:35 PM
+
+**Goal:** fix the cut-off verdict and deploy, then try a richer animation without risking the live page.
+
+**Prompt:**
+> 1. After "Find the proof" ends, the top of the verdict is cut off, and it stays that way when the CGPA changes. The question, full verdict and reason must all be visible. Check at 1366x768, 1536x864 and 360 px wide.
+>
+> [...]
+>
+> 2. "Find the proof", about 5 seconds:
+>    - All 30 slips are visible, with a large counter: "30 records".
+>    - Wrong ones leave group by group, each with its label. They shrink and fade, the rest close the gaps smoothly, and the counter drops with the real numbers.
+>    - The last 3 slide together into a row under the verdict and grow to a readable size.
+>
+> [...]
+>
+> Make the movement smooth and natural, with no bouncing, spinning, glow or 3D. Animate only position, size and opacity so it stays smooth on a cheap phone. [...] Don't add a large library.
+
+**What I caught:** the AI had tested the page on a tall screen. On a 768 px one, it scrolled down to show the cited slips and pushed the verdict off the top.
+
+**Part 1:** live as `710266e` at 5:18 PM. The official sample took 3.3 s and was right. 86 of the 150 calls used.
+
+**Part 2, in preview only:**
+- The hunt takes about 5 seconds and the counter goes 30, 20, 18, 14, 3. No library was added.
+- With the processor slowed six times at 360 px, 95% of frames took 17 ms and one took longer than 50 ms. This was a simulation, not a real phone.
+
+**What went wrong:**
+- In the AI's first version, slips piled up in mid-move. Now the wrong ones leave first and the rest close up after.
+- A browser test found that pressing "Change the CGPA" could leave the verdict below the screen.
