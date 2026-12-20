@@ -363,3 +363,41 @@ Asking GPT-OSS directly for the answer scored 67.8. It was faster, at 1.4 second
 - The project was backed up outside the repo before the history was rewritten.
 - `97ecb5d` went live at 3:11 AM. The official sample and DEV-13, the case that had failed under load, were both correct there.
 - The GitHub repo was created as private. Every commit uses the no-reply email.
+
+---
+
+## 19 · Harder cases, without our own generator · 20 Dec, 3:27 PM
+
+**Goal:** find the bugs our own test set couldn't show, because the same generator wrote every case.
+
+**Prompt:**
+> - Without AI, check: a newer final policy replacing an older one, a correction of a correction, cleared backlogs, a student known only by first name or roll number, marks on different scales, odd IDs, and fewer than 30 records.
+> - Write 25 harder cases in very different writing styles, without the old generator. [...]
+> - Run them once. For each wrong answer, check the brief first, since the expected answer may be wrong. Fix only real bugs with general rules, then rerun the failed cases and all saved tests.
+>
+> [...]
+>
+> Keep the five open rules as they are unless I bring answers from the organizers. [...] Ask me before any deploy or rule change.
+
+**My other decisions:** at most 150 calls to 3.1 Flash Lite today, replacing "no Gemini tests after 1:30 PM", because judging could start before tomorrow's reset. No API changes after 5:15 PM. Then a page redesign, and one deploy at the end.
+
+**What we found without AI:** the code was given the facts a perfect reader would report, and still got these wrong:
+- A first name, a roll number or a middle initial made it throw away the student's own records. So did a line break after the name.
+- A second correction counted as a conflict with the first.
+- "2 backlogs, since cleared" could count as two active ones.
+- 72% passed a CGPA cutoff of 7.0.
+- "New placement policy" was taken for a company that looks like Nexa.
+- Record IDs sent as numbers got an error.
+
+**What the new cases found:**
+- The first 25 were run after those fixes: 24 right, score 97.9. The miss trusted a message "from 'Registrar' (sent from a gmail address)".
+- The AI suggested 29 more on patterns the first 25 didn't cover. They found four more bugs: cutoffs that depend on the branch, an exemption for another drive, a correction that was refused, and a notice that adds a branch.
+- The first backup model, tested alone, showed four more misreadings that code can correct.
+
+**Result:**
+- Every failed case was right when run again.
+- On the same saved readings, the version that was live would have scored 88.7 on the 25 cases and 90.3 on the other 29. The new code scores 100 on both, but the fixes were written from these cases, so expect less on new ones.
+- No score changed on the older saved readings or the 40 development cases.
+- 56 of the 150 calls used. Credit used in total: $0.717.
+
+**What went wrong:** an older unit test said "Priya" must never match "Priya Menon". That rule was too strict, so a first name now counts if only one student in the records fits it.

@@ -31,6 +31,12 @@ describe("POST /api/context-war", () => {
     expect((await res.json()).evidence).toEqual([" d-01 "]);
   });
 
+  it("gives number IDs back as numbers", async () => {
+    const documents = [{ id: 101, text: "Nexa drive policy (final): CGPA of at least 7." }, { id: 102, text: "Official transcript, Asha: CGPA 6.1." }];
+    const body = await (await post(JSON.stringify({ case_id: 5, question: "Does Asha qualify for the Nexa drive?", documents }))).json();
+    expect([body.case_id, body.decision, ...body.evidence.sort()]).toEqual([5, "ineligible", 101, 102]);
+  });
+
   it.each(["not json", "null", "{}", '{"documents":[]}', '{"documents":[{"id":""}]}'])(
     "returns 400 for %s",
     async (body) => {

@@ -20,7 +20,7 @@ export interface CaseAnswer {
   evidence: string[];
 }
 
-const docSchema = z.object({ id: z.string().min(1), text: z.string() });
+const docSchema = z.object({ id: z.union([z.string().min(1), z.number()]), text: z.string() });
 
 const bodySchema = z.object({
   case_id: z.union([z.string(), z.number()]).optional(),
@@ -28,7 +28,8 @@ const bodySchema = z.object({
   documents: z.array(z.unknown()),
 });
 
-export type ParseResult = { ok: true; value: CaseRequest } | { ok: false; error: string };
+/** `given` turns an ID back into what was sent, because a number must not come back as a string. */
+export type ParseResult = { ok: true; value: CaseRequest; given: (id: string) => string | number; case_id: string | number } | { ok: false; error: string };
 
 /**
  * Accept anything we can still answer. Malformed documents are skipped rather
@@ -39,13 +40,13 @@ export function parseCase(body: unknown): ParseResult {
   if (!parsed.success) {
     return { ok: false, error: "Expected JSON with case_id, question and a documents array." };
   }
-  const seen = new Set<string>();
+  const sent = new Map<string, string | number>();
   const documents: Doc[] = [];
   for (const raw of parsed.data.documents) {
     const doc = docSchema.safeParse(raw);
-    if (!doc.success || seen.has(doc.data.id)) continue;
-    seen.add(doc.data.id);
-    documents.push(doc.data);
+    if (!doc.success || sent.has(String(doc.data.id))) continue;
+    sent.set(String(doc.data.id), doc.data.id);
+    documents.push({ id: String(doc.data.id), text: doc.data.text });
   }
   if (documents.length === 0) {
     return { ok: false, error: "No usable documents: each needs a non-empty string id and a text." };
@@ -57,6 +58,8 @@ export function parseCase(body: unknown): ParseResult {
       question: parsed.data.question ?? "",
       documents,
     },
+    given: (id) => sent.get(id) ?? id,
+    case_id: parsed.data.case_id ?? "",
   };
 }
 

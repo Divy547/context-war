@@ -26,4 +26,4 @@ Deadline: **20 Dec 2026, 8:45 PM IST**. Source: [submission and judging rules](p
 
 ## After submitting
 - [ ] Keep the live URL on the submitted commit until results on 27 Dec. No deployments.
-- [ ] No Gemini testing after 1:30 PM IST on 20 Dec, to keep the quota for judging.
+- [ ] At most 150 calls to Gemini 3.1 Flash Lite after 1:30 PM IST on 20 Dec, to keep the quota for judging.

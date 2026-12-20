@@ -1,14 +1,14 @@
 /**
  * Live model checks through the whole pipeline, one request at a time. Development cases only.
- * Usage: npx tsx --env-file=.env.local eval/bench.ts compare <setup,setup> [rounds] [ten|rest|fresh-<seed>]
+ * Usage: npx tsx --env-file=.env.local eval/bench.ts compare <setup,setup> [rounds] [ten|rest|fresh-<seed>|hard[:n,n]]
  *        npx tsx --env-file=.env.local eval/bench.ts load <how many at once>
  * A setup "a>b>c" uses b and c as
  * backups, without pacing, so limits are hit as they would be in judging. "fresh-<seed>" needs
- * eval/generate.ts fresh <seed> first.
+ * eval/generate.ts fresh <seed> first. "hard" are the 25 hand-written cases; "hard:3,7" runs two of them.
  * CROSS_CHECK=1 lets another model in the chain do the second check.
  * "ten" are the cases the fixes were written from; "rest" are the other 30.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createAnswerer } from "../lib/pipeline";
 import { gatewayReader } from "../lib/readers/gateway";
 import { geminiReader } from "../lib/readers/gemini";
@@ -48,7 +48,12 @@ const rows: Row[] = [];
 const file = `eval/.cache/bench-${mode}-${Date.now()}.json`;
 mkdirSync("eval/.cache", { recursive: true });
 
-const FRESH = group.startsWith("fresh") ? (JSON.parse(readFileSync(`eval/cases/${group}.json`, "utf8")) as Case[]) : [];
+const [groupFile, picked] = group.split(":");
+const FRESH = /^(?:fresh|hard|extra)/.test(group)
+  ? (JSON.parse(readFileSync(`eval/cases/${groupFile}.json`, "utf8")) as Case[]).filter((c, i) => !picked || picked.split(",").includes(String(i + 1)))
+  : [];
+/** One line per Gemini call, to keep within the day's limit for testing. */
+const CALL_LOG = "eval/.cache/gemini-calls.log";
 /** When Google was last called, so a chain starts with its per-minute limits clear. */
 const LAST_GOOGLE = "eval/.cache/last-google-call";
 async function clearMinute() {
@@ -82,6 +87,7 @@ async function run(setup: string, c: Case) {
   const readers = parts.filter((p) => SETUPS[p]).map((part): Reader => {
     const inner = SETUPS[part]!((call) => {
       calls.push(call);
+      if (part.includes("flash-lite")) appendFileSync(CALL_LOG, `${new Date().toISOString()} ${part}${call.error ? " failed" : ""}\n`);
       if (part.includes("flash-lite")) writeFileSync(LAST_GOOGLE, String(Date.now()));
       if (part.includes("flash-lite")) geminiCalls.set(part, [...(geminiCalls.get(part) ?? []), Date.now()]);
     });
@@ -119,6 +125,7 @@ async function run(setup: string, c: Case) {
   const score = scoreCase(got, c.expected, c.documents.map((d) => d.id)).total;
   rows.push({ setup, id: c.case_id, type: c.type, score, decision: got.decision, expected: c.expected.decision, ms, reader: got.reader, calls, facts, findings, readings, trace: got.trace });
   writeFileSync(file, JSON.stringify(rows, null, 1));
+  if (score < 99.99) console.log(`   ${c.type}\n   got ${got.decision} ${JSON.stringify(got.evidence)} | expected ${c.expected.decision} ${JSON.stringify(c.expected.evidence)}\n   ${got.trace.join("\n   ")}`);
   console.log(`${setup.padEnd(16)} ${c.case_id} ${score.toFixed(0).padStart(3)} ${(ms / 1000).toFixed(1).padStart(5)}s ${got.reader} | ${calls.map((k) => `${(k.ms / 1000).toFixed(1)}s ${k.input}/${k.output} ${k.providers.join(" > ")}${k.error ? ` ERROR ${k.error.slice(0, 150)}` : ""}`).join(" || ")}`);
 }
 

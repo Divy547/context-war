@@ -15,5 +15,6 @@ export async function POST(request: Request): Promise<Response> {
   const parsed = parseCase(body);
   if (!parsed.ok) return Response.json({ error: parsed.error }, { status: 400 });
 
-  return Response.json(await answerCase(parsed.value));
+  const answer = await answerCase(parsed.value);
+  return Response.json({ ...answer, case_id: parsed.case_id, evidence: answer.evidence.map(parsed.given) });
 }

@@ -30,7 +30,7 @@ describe("names", () => {
     ["Priya Menon (20CS001)", "Roll 20CS001: CGPA 8"],
   ])("%j is in %j", (s, t) => expect(is(s, t)).toBe(true));
   it.each([
-    ["Priya Menon", "Priya Menen: CGPA 8"], ["Priya Menon", "Priyam Menon: CGPA 8"], ["Priya", "Priya Menon: CGPA 8"], ["Priya Menon", "Rahul: CGPA 8"],
+    ["Priya Menon", "Priya Menen: CGPA 8"], ["Priya Menon", "Priyam Menon: CGPA 8"], ["Priya Menon", "Rahul: CGPA 8"],
     ["Priya Menon (20CS001)", "Priya Menon (20EC417): CGPA 5"],
   ])("%j is not in %j", (s, t) => expect(is(s, t)).toBe(false));
   it("learns the roll number from a record with the exact name", () => {

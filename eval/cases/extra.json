@@ -1,0 +1,4004 @@
+[
+ {
+  "case_id": "EXTRA-01",
+  "type": "ineligible: cutoff depends on the branch",
+  "why": "IT students need 7.0.",
+  "question": "Does Parth Solanki qualify for the Zephyrine drive?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Registrar: Parth Solanki, CGPA 6.4."
+   },
+   {
+    "id": "D2",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D3",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D4",
+    "text": "Department office: Parth Solanki is enrolled in B.Tech Information Technology."
+   },
+   {
+    "id": "D5",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D6",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D7",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D8",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D9",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D10",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D11",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D12",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D13",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D14",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D15",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D16",
+    "text": "Zephyrine drive, final policy. CGPA: 7.0 for CSE and IT students, 6.0 for students of every other branch."
+   },
+   {
+    "id": "D17",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D18",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D19",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D20",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D21",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D22",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D23",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D24",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D25",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D26",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D27",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D28",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D29",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D30",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "D16",
+     "D1",
+     "D4"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-02",
+  "type": "eligible: cutoff depends on the branch, other side",
+  "why": "Civil students need only 6.0.",
+  "question": "Does Gayatri Nene qualify for the Zephyrine drive?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D2",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D3",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D4",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D5",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D6",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D7",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D8",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D9",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D10",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D11",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D12",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D13",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D14",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D15",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D16",
+    "text": "Zephyrine drive, final policy. CGPA: 7.0 for CSE and IT students, 6.0 for students of every other branch."
+   },
+   {
+    "id": "D17",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D18",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D19",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D20",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D21",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D22",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D23",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D24",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D25",
+    "text": "Registrar: Gayatri Nene, CGPA 6.4."
+   },
+   {
+    "id": "D26",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D27",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D28",
+    "text": "Department office: Gayatri Nene is enrolled in B.Tech Civil Engineering."
+   },
+   {
+    "id": "D29",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D30",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   }
+  ],
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    [
+     "D16",
+     "D25",
+     "D28"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-03",
+  "type": "eligible: notice removes a clause",
+  "why": "The Class 10 clause was withdrawn.",
+  "question": "Can Imran Sheikh apply for Calder & Hume?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D2",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D3",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D4",
+    "text": "Notice, Placement Cell: Clause 2 of the Calder & Hume policy is withdrawn. Clause 1 is unchanged."
+   },
+   {
+    "id": "D5",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D6",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D7",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D8",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D9",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D10",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D11",
+    "text": "School marksheet on file with the registrar: Imran Sheikh, Class 10, 64%"
+   },
+   {
+    "id": "D12",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D13",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D14",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D15",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D16",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D17",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D18",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D19",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D20",
+    "text": "Registrar's transcript: Imran Sheikh CGPA 6.9"
+   },
+   {
+    "id": "D21",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D22",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D23",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D24",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D25",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D26",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D27",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D28",
+    "text": "Calder & Hume: final placement policy. Clause 1: CGPA of 6.5 or more. Clause 2: at least 70% in Class 10."
+   },
+   {
+    "id": "D29",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D30",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   }
+  ],
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    [
+     "D28",
+     "D4",
+     "D20"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-04",
+  "type": "eligible: amendment later cancelled",
+  "why": "Notice 15 cancels the raise.",
+  "question": "Is Leena D'Souza eligible for Orchard Bay?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D2",
+    "text": "Final policy, Orchard Bay drive: CGPA 7.0 and above."
+   },
+   {
+    "id": "D3",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D4",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D5",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D6",
+    "text": "Placement Office notice no. 12, 20 Nov 2026: the Orchard Bay CGPA cutoff is raised to 8.0."
+   },
+   {
+    "id": "D7",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D8",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D9",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D10",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D11",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D12",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D13",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D14",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D15",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D16",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D17",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D18",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D19",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D20",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D21",
+    "text": "Official transcript, Leena D'Souza, CGPA 7.5"
+   },
+   {
+    "id": "D22",
+    "text": "Placement Office notice no. 15, 28 Nov 2026: notice no. 12 is cancelled. The Orchard Bay cutoff goes back to 7.0."
+   },
+   {
+    "id": "D23",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D24",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D25",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D26",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D27",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D28",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D29",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D30",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   }
+  ],
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    [
+     "D2",
+     "D21"
+    ],
+    [
+     "D2",
+     "D22",
+     "D21"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-05",
+  "type": "ineligible: both conflicting values fail",
+  "why": "Confirmed by the organizers: both fail, so one is enough.",
+  "question": "Does Faisal Qazi clear the Drummond criteria?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D2",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D3",
+    "text": "Registrar's record: Faisal Qazi, CGPA 7.1"
+   },
+   {
+    "id": "D4",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D5",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D6",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D7",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D8",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D9",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D10",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D11",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D12",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D13",
+    "text": "Department office record: Faisal Qazi, CGPA 6.9"
+   },
+   {
+    "id": "D14",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D15",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D16",
+    "text": "Drummond drive. Final policy. CGPA not less than 7.5."
+   },
+   {
+    "id": "D17",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D18",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D19",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D20",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D21",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D22",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D23",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D24",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D25",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D26",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D27",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D28",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D29",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D30",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "D16",
+     "D3"
+    ],
+    [
+     "D16",
+     "D13"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-06",
+  "type": "ineligible: disqualifier beside a missing record",
+  "why": "One active backlog is enough, though no licence is on record.",
+  "question": "Is Anvi Kulkarni eligible for Penrose?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D2",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D3",
+    "text": "Exam cell register - Kulkarni, Anvi - active: 1 (Thermodynamics)"
+   },
+   {
+    "id": "D4",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D5",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D6",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D7",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D8",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D9",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D10",
+    "text": "Registrar: Anvi Kulkarni CGPA 7.0"
+   },
+   {
+    "id": "D11",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D12",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D13",
+    "text": "PENROSE ENERGY - FINAL POLICY\n1. CGPA 6.0 or more\n2. No active backlogs\n3. Valid driving licence"
+   },
+   {
+    "id": "D14",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D15",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D16",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D17",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D18",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D19",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D20",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D21",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D22",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D23",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D24",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D25",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D26",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D27",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D28",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D29",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D30",
+    "text": "Quiz finals postponed to next week owing to rain."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "D13",
+     "D3"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-07",
+  "type": "ineligible: general policy plus the drive's own",
+  "why": "The general policy bars students who already accepted an offer.",
+  "question": "Does Kunal Deo qualify for the Lindqvist drive?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D2",
+    "text": "Lindqvist drive: final policy. CGPA at least 6.5."
+   },
+   {
+    "id": "D3",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D4",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D5",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D6",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D7",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D8",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D9",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D10",
+    "text": "Placement Office register of offers: Kunal Deo accepted an offer from Hartwell on 2 December."
+   },
+   {
+    "id": "D11",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D12",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D13",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D14",
+    "text": "General placement policy, final, for all campus drives: a student who has already accepted an offer may not sit for another drive."
+   },
+   {
+    "id": "D15",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D16",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D17",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D18",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D19",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D20",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D21",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D22",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D23",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D24",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D25",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D26",
+    "text": "Registrar: Kunal Deo, CGPA 7.9"
+   },
+   {
+    "id": "D27",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D28",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D29",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D30",
+    "text": "The robotics club won second prize at the zonal meet."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "D14",
+     "D10"
+    ],
+    [
+     "D2",
+     "D14",
+     "D10"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-08",
+  "type": "ineligible: exemption for another drive",
+  "why": "The exemption is for a different drive.",
+  "question": "Is Sneha Wagh eligible for the Tamarack drive?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D2",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D3",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D4",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D5",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D6",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D7",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D8",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D9",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D10",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D11",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D12",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D13",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D14",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D15",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D16",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D17",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D18",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D19",
+    "text": "Tamarack drive final policy: attendance of 75% or more (the Dean may exempt students)."
+   },
+   {
+    "id": "D20",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D21",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D22",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D23",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D24",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D25",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D26",
+    "text": "Dean's office: Sneha Wagh is exempt from the attendance requirement for the Bellwether drive only."
+   },
+   {
+    "id": "D27",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D28",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D29",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D30",
+    "text": "Attendance office, certified by the registrar: Sneha Wagh 70%."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "D19",
+     "D30"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-09",
+  "type": "ineligible: correction asked for, not made",
+  "why": "The correction was refused, so 6.8 stands.",
+  "question": "Does Rohan Tipnis qualify for Greywater?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Greywater Utilities final policy: CGPA 7 or above."
+   },
+   {
+    "id": "D2",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D3",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D4",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D5",
+    "text": "Official transcript, Rohan Tipnis: CGPA 6.8."
+   },
+   {
+    "id": "D6",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D7",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D8",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D9",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D10",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D11",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D12",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D13",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D14",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D15",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D16",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D17",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D18",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D19",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D20",
+    "text": "Registrar's office: Rohan Tipnis has applied for a correction of CGPA from 6.8 to 7.2. The application was rejected."
+   },
+   {
+    "id": "D21",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D22",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D23",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D24",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D25",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D26",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D27",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D28",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D29",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D30",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "D1",
+     "D5"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-10",
+  "type": "ineligible: several conditions in one sentence, strict cutoff",
+  "why": "Above 7.5 means 7.5 itself isn't enough.",
+  "question": "Can Bhavna Reddy join the Sable Point drive?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D2",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D3",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D4",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D5",
+    "text": "Sable Point - final policy: we want students with a CGPA above 7.5 and not more than two backlogs in their entire degree."
+   },
+   {
+    "id": "D6",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D7",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D8",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D9",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D10",
+    "text": "Exam cell: Bhavna Reddy has had one backlog during her degree, now cleared."
+   },
+   {
+    "id": "D11",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D12",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D13",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D14",
+    "text": "Registrar: Bhavna Reddy, CGPA 7.50"
+   },
+   {
+    "id": "D15",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D16",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D17",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D18",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D19",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D20",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D21",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D22",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D23",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D24",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D25",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D26",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D27",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D28",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D29",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D30",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "D5",
+     "D14"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-11",
+  "type": "ineligible: graduation year",
+  "why": "He graduates in 2028.",
+  "question": "Is Tarun Mehra eligible for Wrenfield?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D2",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D3",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D4",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D5",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D6",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D7",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D8",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D9",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D10",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D11",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D12",
+    "text": "Wrenfield: final policy: open only to the batch graduating in 2027. CGPA 6+."
+   },
+   {
+    "id": "D13",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D14",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D15",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D16",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D17",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D18",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D19",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D20",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D21",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D22",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D23",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D24",
+    "text": "Registrar: Tarun Mehra. Expected year of graduation 2028. CGPA 8.1."
+   },
+   {
+    "id": "D25",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D26",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D27",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D28",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D29",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D30",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "D12",
+     "D24"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-12",
+  "type": "insufficient_info: missing plus a pending notice about something else",
+  "why": "Her backlog status is unknown until the result is out.",
+  "question": "Does Ila Banerjee qualify for Fenwick Labs?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D2",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D3",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D4",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D5",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D6",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D7",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D8",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D9",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D10",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D11",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D12",
+    "text": "Fenwick Labs, final policy. Requirements: CGPA 7.0; zero active backlogs."
+   },
+   {
+    "id": "D13",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D14",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D15",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D16",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D17",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D18",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D19",
+    "text": "Examination cell: Ila Banerjee's supplementary paper in Control Systems has been written. The result is awaited, so her backlog status can't be confirmed."
+   },
+   {
+    "id": "D20",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D21",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D22",
+    "text": "Hostel office: Ila Banerjee's room allotment is pending."
+   },
+   {
+    "id": "D23",
+    "text": "Registrar: Ila Banerjee, CGPA 7.9."
+   },
+   {
+    "id": "D24",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D25",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D26",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D27",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D28",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D29",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D30",
+    "text": "Debate society auditions, bring a two-minute piece."
+   }
+  ],
+  "expected": {
+   "decision": "insufficient_info",
+   "evidence": [
+    [
+     "D12",
+     "D19"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-13",
+  "type": "ineligible: official correction of the name's record from the same office, old one later in the list",
+  "why": "The erratum replaces the grade list.",
+  "question": "Does Om Prakash Yadav qualify for Larkspur?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D2",
+    "text": "Registrar, erratum: for Om Prakash Yadav read CGPA 6.2 and not 6.7."
+   },
+   {
+    "id": "D3",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D4",
+    "text": "Registrar, grade list: Om Prakash Yadav 6.7"
+   },
+   {
+    "id": "D5",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D6",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D7",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D8",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D9",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D10",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D11",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D12",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D13",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D14",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D15",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D16",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D17",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D18",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D19",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D20",
+    "text": "Department office: Om Prakash Yadav, B.Tech Mechanical."
+   },
+   {
+    "id": "D21",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D22",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D23",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D24",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D25",
+    "text": "Larkspur drive policy - FINAL. CGPA: 6.5 minimum. Branch: Mechanical, Production or Aerospace."
+   },
+   {
+    "id": "D26",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D27",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D28",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D29",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D30",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "D25",
+     "D2"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-14",
+  "type": "eligible: six requirements, six records",
+  "why": "Three records cover all five requirements.",
+  "question": "Does Zoya Merchant qualify for Highmark?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D2",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D3",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D4",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D5",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D6",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D7",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D8",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D9",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D10",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D11",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D12",
+    "text": "Academic section: Zoya Merchant: attendance 93%."
+   },
+   {
+    "id": "D13",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D14",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D15",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D16",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D17",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D18",
+    "text": "Highmark drive (final policy): CGPA 7+; Class 10 60%+; Class 12 60%+; attendance 75%+; no active backlogs."
+   },
+   {
+    "id": "D19",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D20",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D21",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D22",
+    "text": "Registrar: Zoya Merchant: CGPA 8.2; no active backlogs."
+   },
+   {
+    "id": "D23",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D24",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D25",
+    "text": "Exam cell: Zoya Merchant, no active backlogs."
+   },
+   {
+    "id": "D26",
+    "text": "Registrar: Zoya Merchant, CGPA 8.2."
+   },
+   {
+    "id": "D27",
+    "text": "Admissions office: Zoya Merchant: Class 10 - 91%; Class 12 - 88%."
+   },
+   {
+    "id": "D28",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D29",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D30",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   }
+  ],
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    [
+     "D18",
+     "D22",
+     "D27",
+     "D12"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-15",
+  "type": "insufficient_info: only a draft exists",
+  "why": "A draft never counts as the final policy.",
+  "question": "Is Neel Chitnis eligible for the Ravensworth drive?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D2",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D3",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D4",
+    "text": "Registrar: Neel Chitnis, CGPA 9.0."
+   },
+   {
+    "id": "D5",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D6",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D7",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D8",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D9",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D10",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D11",
+    "text": "Ravensworth drive: draft policy, for discussion. CGPA 6.0."
+   },
+   {
+    "id": "D12",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D13",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D14",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D15",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D16",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D17",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D18",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D19",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D20",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D21",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D22",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D23",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D24",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D25",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D26",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D27",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D28",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D29",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D30",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   }
+  ],
+  "expected": {
+   "decision": "insufficient_info",
+   "evidence": [
+    [
+     "D11"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-16",
+  "type": "eligible: policy worded as a ban",
+  "why": "7.0 isn't below 7, and one backlog isn't more than one.",
+  "question": "does aarav joshi qualify for the pellworth drive?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D2",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D3",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D4",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D5",
+    "text": "Exam cell: Aarav Joshi, active backlogs: 1."
+   },
+   {
+    "id": "D6",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D7",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D8",
+    "text": "Pellworth drive, final policy. Students whose CGPA is below 7 need not apply. Nor should anyone with more than one active backlog."
+   },
+   {
+    "id": "D9",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D10",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D11",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D12",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D13",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D14",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D15",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D16",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D17",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D18",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D19",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D20",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D21",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D22",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D23",
+    "text": "Registrar: Aarav Joshi, CGPA 7.0."
+   },
+   {
+    "id": "D24",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D25",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D26",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D27",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D28",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D29",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D30",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   }
+  ],
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    [
+     "D8",
+     "D23",
+     "D5"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-17",
+  "type": "ineligible: one table for many students",
+  "why": "Nandita's own row says 7.2.",
+  "question": "Is Nandita Roy eligible for Silverpine?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D2",
+    "text": "Silverpine final policy: CGPA 7.5 or above; attendance 75% or above."
+   },
+   {
+    "id": "D3",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D4",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D5",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D6",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D7",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D8",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D9",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D10",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D11",
+    "text": "REGISTRAR: CGPA LIST\nRoll | Name | CGPA\n21CE004 | Nandini Roy | 8.9\n21CE005 | Nandita Roy | 7.2\n21CE006 | Nikita Roy | 9.0"
+   },
+   {
+    "id": "D12",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D13",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D14",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D15",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D16",
+    "text": "ACADEMIC SECTION: ATTENDANCE LIST\n21CE004 | Nandini Roy | 71%\n21CE005 | Nandita Roy | 88%\n21CE006 | Nikita Roy | 93%"
+   },
+   {
+    "id": "D17",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D18",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D19",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D20",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D21",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D22",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D23",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D24",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D25",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D26",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D27",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D28",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D29",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D30",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "D2",
+     "D11"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-18",
+  "type": "insufficient_info: only a semester SGPA",
+  "why": "One semester's SGPA isn't the CGPA.",
+  "question": "Does Vihaan Kothari qualify for Dunmere?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D2",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D3",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D4",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D5",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D6",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D7",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D8",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D9",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D10",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D11",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D12",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D13",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D14",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D15",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D16",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D17",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D18",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D19",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D20",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D21",
+    "text": "Registrar, semester 5 grade card: Vihaan Kothari, SGPA 8.6"
+   },
+   {
+    "id": "D22",
+    "text": "Dunmere drive - final policy - CGPA of 7.0 or above"
+   },
+   {
+    "id": "D23",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D24",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D25",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D26",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D27",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D28",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D29",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D30",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   }
+  ],
+  "expected": {
+   "decision": "insufficient_info",
+   "evidence": [
+    [
+     "D22"
+    ],
+    [
+     "D22",
+     "D21"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-19",
+  "type": "insufficient_info: missing and conflicting together",
+  "why": "The CGPA records conflict and no certificate is on record.",
+  "question": "Is Esha Trivedi eligible for Copperfield Rail?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D2",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D3",
+    "text": "Exam cell: Esha Trivedi has no active backlogs."
+   },
+   {
+    "id": "D4",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D5",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D6",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D7",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D8",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D9",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D10",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D11",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D12",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D13",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D14",
+    "text": "Registrar's record: Esha Trivedi, CGPA 7.4"
+   },
+   {
+    "id": "D15",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D16",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D17",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D18",
+    "text": "Controller of Examinations' record: Esha Trivedi, CGPA 6.7"
+   },
+   {
+    "id": "D19",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D20",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D21",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D22",
+    "text": "Copperfield Rail final policy: CGPA 7.0 minimum; no active backlogs; medical fitness certificate."
+   },
+   {
+    "id": "D23",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D24",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D25",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D26",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D27",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D28",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D29",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D30",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   }
+  ],
+  "expected": {
+   "decision": "insufficient_info",
+   "evidence": [
+    [
+     "D22",
+     "D14",
+     "D18"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-20",
+  "type": "eligible: policy waiting for approval",
+  "why": "The revised text isn't approved yet.",
+  "question": "Does Reyansh Kale qualify for Hollis Marine?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Registrar: Reyansh Kale, CGPA 7.0"
+   },
+   {
+    "id": "D2",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D3",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D4",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D5",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D6",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D7",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D8",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D9",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D10",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D11",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D12",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D13",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D14",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D15",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D16",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D17",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D18",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D19",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D20",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D21",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D22",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D23",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D24",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D25",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D26",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D27",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D28",
+    "text": "Hollis Marine drive policy. Status: FINAL, approved 3 November. CGPA 6.5 and above."
+   },
+   {
+    "id": "D29",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D30",
+    "text": "Hollis Marine drive policy. Status: revised text, awaiting sign-off by the Placement Committee. CGPA 7.5 and above."
+   }
+  ],
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    [
+     "D28",
+     "D1"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-21",
+  "type": "ineligible: exemption that has run out",
+  "why": "The exemption ended before the drive.",
+  "question": "Is Diya Fernandes eligible for the Aspenridge drive on 20 January 2027?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D2",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D3",
+    "text": "Aspenridge final policy: attendance 75% or above. The Dean may grant exemptions."
+   },
+   {
+    "id": "D4",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D5",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D6",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D7",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D8",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D9",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D10",
+    "text": "Attendance certified by the Registrar: Diya Fernandes 66%"
+   },
+   {
+    "id": "D11",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D12",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D13",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D14",
+    "text": "Dean's office: Diya Fernandes is exempt from the attendance requirement until 31 December 2026."
+   },
+   {
+    "id": "D15",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D16",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D17",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D18",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D19",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D20",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D21",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D22",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D23",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D24",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D25",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D26",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D27",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D28",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D29",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D30",
+    "text": "Debate society auditions, bring a two-minute piece."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "D3",
+     "D10"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-22",
+  "type": "eligible: short name of the company",
+  "why": "TCG is Tri Coast Grid, and the amendment lowers the cutoff.",
+  "question": "Can Mihir Sane apply to Tri Coast Grid?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D2",
+    "text": "Placement Cell amendment: for the TCG drive, the CGPA requirement is now 6.5 or above."
+   },
+   {
+    "id": "D3",
+    "text": "TCG (Tri Coast Grid) campus drive. Final policy. CGPA 7.0 or above."
+   },
+   {
+    "id": "D4",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D5",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D6",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D7",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D8",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D9",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D10",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D11",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D12",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D13",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D14",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D15",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D16",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D17",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D18",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D19",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D20",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D21",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D22",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D23",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D24",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D25",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D26",
+    "text": "Registrar: Mihir Sane, CGPA 6.7."
+   },
+   {
+    "id": "D27",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D28",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D29",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D30",
+    "text": "Library fines will be waived during the amnesty week."
+   }
+  ],
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    [
+     "D3",
+     "D2",
+     "D26"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-23",
+  "type": "ineligible: provisional against final transcript",
+  "why": "The final transcript replaces the provisional one.",
+  "question": "Does Anushka Pathak qualify for Wexley?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D2",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D3",
+    "text": "Registrar: final transcript, Anushka Pathak, CGPA 6.9. This replaces the provisional transcript."
+   },
+   {
+    "id": "D4",
+    "text": "Registrar: provisional transcript, Anushka Pathak, CGPA 7.1 (subject to revision)."
+   },
+   {
+    "id": "D5",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D6",
+    "text": "Wexley drive, final policy: CGPA 7.0 and above."
+   },
+   {
+    "id": "D7",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D8",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D9",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D10",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D11",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D12",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D13",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D14",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D15",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D16",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D17",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D18",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D19",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D20",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D21",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D22",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D23",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D24",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D25",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D26",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D27",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D28",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D29",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D30",
+    "text": "Swimming pool closed for retiling."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "D6",
+     "D3"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-24",
+  "type": "eligible: scanned text with odd spacing",
+  "why": "Plain, but badly spaced.",
+  "question": "Is Siddharth Wani eligible for Norbury Steel?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D2",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D3",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D4",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D5",
+    "text": "N O T I C E\nNorbury  Steel   drive -- FINAL policy\n  * C.G.P.A.  : 6 . 5  and above\n  * Backlogs (active) : NIL"
+   },
+   {
+    "id": "D6",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D7",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D8",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D9",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D10",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D11",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D12",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D13",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D14",
+    "text": "EXAM CELL\nName  :  SIDDHARTH  WANI\nBacklogs (active) :  NIL"
+   },
+   {
+    "id": "D15",
+    "text": "OFFICIAL TRANSCRIPT\nName  :  SIDDHARTH  WANI\nC.G.P.A. :  8.05"
+   },
+   {
+    "id": "D16",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D17",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D18",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D19",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D20",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D21",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D22",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D23",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D24",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D25",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D26",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D27",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D28",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D29",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D30",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   }
+  ],
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    [
+     "D5",
+     "D15",
+     "D14"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-25",
+  "type": "eligible: correction about a different subject",
+  "why": "The correction is about Class 10, which the policy doesn't ask for.",
+  "question": "Does Kiara Menezes qualify for Thornbury?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D2",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D3",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D4",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D5",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D6",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D7",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D8",
+    "text": "Registrar: Kiara Menezes, CGPA 7.8."
+   },
+   {
+    "id": "D9",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D10",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D11",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D12",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D13",
+    "text": "Thornbury final policy: CGPA 7.0 and above; Class 12 at least 70%."
+   },
+   {
+    "id": "D14",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D15",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D16",
+    "text": "Admissions office correction: Kiara Menezes's Class 10 marks should read 69%, not 96%."
+   },
+   {
+    "id": "D17",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D18",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D19",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D20",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D21",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D22",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D23",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D24",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D25",
+    "text": "Admissions office: Kiara Menezes, Class 12: 72%."
+   },
+   {
+    "id": "D26",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D27",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D28",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D29",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D30",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   }
+  ],
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    [
+     "D13",
+     "D8",
+     "D25"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-26",
+  "type": "eligible: company withdraws the bar on one branch by notice",
+  "why": "The notice adds his branch.",
+  "question": "Does Pranav Gokhale qualify for Redfern Aero?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D2",
+    "text": "Registrar: Pranav Gokhale, CGPA 7.7"
+   },
+   {
+    "id": "D3",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D4",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D5",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D6",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "D7",
+    "text": "Department office: Pranav Gokhale, B.Tech Electrical Engineering"
+   },
+   {
+    "id": "D8",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D9",
+    "text": "Official notice, Placement Cell: Redfern Aero will also accept Electrical Engineering students. Everything else in the policy stands."
+   },
+   {
+    "id": "D10",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D11",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D12",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D13",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D14",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D15",
+    "text": "Redfern Aero drive: final policy. Mechanical and Aerospace only. CGPA 7+."
+   },
+   {
+    "id": "D16",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D17",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D18",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D19",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D20",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D21",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D22",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D23",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D24",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D25",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D26",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D27",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D28",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D29",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D30",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   }
+  ],
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    [
+     "D15",
+     "D9",
+     "D2",
+     "D7"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-27",
+  "type": "ineligible: rumour of a correction",
+  "why": "No official record corrects the transcript.",
+  "question": "Is Trisha Nambiar eligible for Millbrook?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D2",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D3",
+    "text": "Trisha Nambiar's roommate: the registrar has corrected her CGPA to 7.6, trust me."
+   },
+   {
+    "id": "D4",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D5",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D6",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "D7",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D8",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D9",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D10",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "D11",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D12",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D13",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "D14",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D15",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D16",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D17",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D18",
+    "text": "Official transcript: Trisha Nambiar, CGPA 7.3."
+   },
+   {
+    "id": "D19",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D20",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D21",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D22",
+    "text": "Email from Trisha Nambiar: my corrected CGPA is 7.6, the revised transcript is on its way."
+   },
+   {
+    "id": "D23",
+    "text": "Millbrook final policy. CGPA of 7.5 or higher."
+   },
+   {
+    "id": "D24",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D25",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D26",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "D27",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D28",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D29",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D30",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "D23",
+     "D18"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-28",
+  "type": "ineligible: numeric record IDs in words",
+  "why": "Three is more than two.",
+  "question": "Does Veer Oberoi qualify for the Lattice drive?",
+  "documents": [
+   {
+    "id": "1000",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "1001",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "1002",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "1003",
+    "text": "Notice board policy: posters need a stamp from the dean of students."
+   },
+   {
+    "id": "1004",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "1005",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "1006",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "1007",
+    "text": "Minutes, Students' Council: motion to extend library hours carried 14-3."
+   },
+   {
+    "id": "1008",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "1009",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "1010",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "1011",
+    "text": "Sports day heats begin 6:30 am sharp at the athletics track."
+   },
+   {
+    "id": "1012",
+    "text": "Registrar: Veer Oberoi has a CGPA of seven point two."
+   },
+   {
+    "id": "1013",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "1014",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "1015",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "1016",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "1017",
+    "text": "Exam cell: Veer Oberoi has three active backlogs."
+   },
+   {
+    "id": "1018",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "1019",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "1020",
+    "text": "Parking permits for two-wheelers are renewed at Gate 2."
+   },
+   {
+    "id": "1021",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "1022",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "1023",
+    "text": "Bus route 7 will skip the Hinjewadi stop until the flyover opens."
+   },
+   {
+    "id": "1024",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "1025",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "1026",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "1027",
+    "text": "Lattice: final policy: a minimum CGPA of seven and no more than two active backlogs."
+   },
+   {
+    "id": "1028",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "1029",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "1027",
+     "1017"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXTRA-29",
+  "type": "eligible: question with a nickname in brackets and a roll number",
+  "why": "The roll number decides who is who.",
+  "question": "Is Mohammed Rafiq Ansari (Rafi), roll 20EE032, eligible for the Juniper Grid drive?",
+  "documents": [
+   {
+    "id": "D1",
+    "text": "FAQ: Can I bring a calculator to the aptitude round? Yes, a basic one."
+   },
+   {
+    "id": "D2",
+    "text": "Wi-Fi maintenance window Sunday 2-5 am."
+   },
+   {
+    "id": "D3",
+    "text": "Placement cell tip of the day: carry two copies of your resume."
+   },
+   {
+    "id": "D4",
+    "text": "Wanted: volunteers for the tech fest registration desk."
+   },
+   {
+    "id": "D5",
+    "text": "Lab 3 printers are out of toner again. Ticket raised."
+   },
+   {
+    "id": "D6",
+    "text": "Counselling drop-in hours are 3 to 5 pm on weekdays."
+   },
+   {
+    "id": "D7",
+    "text": "Reminder!! Photo day for the yearbook is Thursday, blazers please."
+   },
+   {
+    "id": "D8",
+    "text": "Your parcel is at the front desk (auto-generated)."
+   },
+   {
+    "id": "D9",
+    "text": "Registrar: 20EE032, CGPA 6.3"
+   },
+   {
+    "id": "D10",
+    "text": "Elective choices for next term lock on the 28th."
+   },
+   {
+    "id": "D11",
+    "text": "Library fines will be waived during the amnesty week."
+   },
+   {
+    "id": "D12",
+    "text": "Sub: Lost ID cards. Students must lodge an FIR copy with the security desk."
+   },
+   {
+    "id": "D13",
+    "text": "Swimming pool closed for retiling."
+   },
+   {
+    "id": "D14",
+    "text": "Canteen will shut at 8 pm through exam week."
+   },
+   {
+    "id": "D15",
+    "text": "Quiz finals postponed to next week owing to rain."
+   },
+   {
+    "id": "D16",
+    "text": "Alumni meet registrations are open, early bird till Friday."
+   },
+   {
+    "id": "D17",
+    "text": "Circular 88: helmets are compulsory inside campus."
+   },
+   {
+    "id": "D18",
+    "text": "Guest lecture: \"Building in public\", Auditorium, 4 pm."
+   },
+   {
+    "id": "D19",
+    "text": "The robotics club won second prize at the zonal meet."
+   },
+   {
+    "id": "D20",
+    "text": "Exam cell: Mohammed Rafiq Ansari (19EE032): active backlogs 4"
+   },
+   {
+    "id": "D21",
+    "text": "From: NSS Unit. Blood donation camp in the main foyer, all welcome."
+   },
+   {
+    "id": "D22",
+    "text": "Exam cell: 20EE032: active backlogs nil"
+   },
+   {
+    "id": "D23",
+    "text": "Workshop on resume writing, Room B-204, seats limited to 60."
+   },
+   {
+    "id": "D24",
+    "text": "Gym timings: 5-9 am and 5-10 pm."
+   },
+   {
+    "id": "D25",
+    "text": "Hostel B water supply will be interrupted on Tuesday morning."
+   },
+   {
+    "id": "D26",
+    "text": "Juniper Grid drive. Final policy. CGPA 6.0 and above. No active backlogs."
+   },
+   {
+    "id": "D27",
+    "text": "Debate society auditions, bring a two-minute piece."
+   },
+   {
+    "id": "D28",
+    "text": "Mess menu revised: idli on Mondays, poha on Wednesdays."
+   },
+   {
+    "id": "D29",
+    "text": "Fee receipts can be downloaded from the student portal."
+   },
+   {
+    "id": "D30",
+    "text": "Registrar: 20EE023, CGPA 5.1"
+   }
+  ],
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    [
+     "D26",
+     "D9",
+     "D22"
+    ]
+   ]
+  }
+ }
+]

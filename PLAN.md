@@ -2,9 +2,28 @@
 
 Saved 19 Dec 2026, 11:10 PM IST. All times are IST. "The user" is the person running this project; "you" is the Claude Code session reading this.
 
-**Status:** the user approved this plan on 19 Dec and changed it on 20 Dec. [Changes approved on 20 Dec](#changes-approved-on-20-dec) wins wherever the two differ. When the user asks you to continue, start at the first unchecked step in [Steps](#steps). You don't need to ask for approval again, except where a step or the limits below say so.
+**Status:** the user approved this plan on 19 Dec and changed it on 20 Dec. [Schedule for the afternoon of 20 Dec](#schedule-for-the-afternoon-of-20-dec) comes first, then [Changes approved on 20 Dec](#changes-approved-on-20-dec), then the rest. When the user asks you to continue, start at the first unchecked step in the schedule. You don't need to ask for approval again, except where a step or the limits below say so.
 
 **Deadline:** submissions close **20 Dec 2026, 8:45 PM**. The live URL must then stay up, on the submitted commit, until 27 Dec.
+
+## Schedule for the afternoon of 20 Dec
+Set by the user at 3:27 PM. This wins over everything below it, including the older [Steps](#steps).
+
+**How judging works,** checked by the user on the hackathon page: cases come one at a time, up to 100, with a 30-second limit, between 21 and 26 Dec. The 30 judge points are product judgment, prompting skill (`PROMPTS.md`) and polish.
+
+- [ ] **1. Until 5:15 PM: find and fix bugs**
+  - [x] Without AI, check: a newer final policy replacing an older one, a correction of a correction, cleared backlogs, a student known only by first name or roll number, marks on different scales, odd IDs, and fewer than 30 records.
+  - [x] Write 25 harder cases in very different writing styles, without the old generator. The user will also send some from ChatGPT.
+  - [x] Run them once. For each wrong answer, check the brief first, since the expected answer may be wrong. Fix only real bugs with general rules, then rerun the failed cases and all saved tests. Done at 3:48 PM: `eval/cases/hard.json` (25) and `eval/cases/extra.json` (29 more). Findings are in entry 19 of `PROMPTS.md`.
+  - [ ] Run the cases the user sends from ChatGPT.
+- [ ] **2. 5:15 to 7:15 PM: redesign the page.** Don't touch the API after 5:15. Show the user a short design plan before building it. Include "flip the verdict", using saved results.
+- [ ] **3. 7:15 to 7:45 PM:** deploy, do one live check, update the commit ID in the docs, then ask the user to make the repo public.
+
+**Limits for today**
+- At most **150 calls to 3.1 Flash Lite** (56 used by 3:48 PM; `eval/bench.ts` logs each call in `eval/.cache/gemini-calls.log`), because judging could start before tomorrow's reset at 1:30 PM. This replaces "no Gemini tests after 1:30 PM".
+- Total credit spending stays under **$1** ($0.717 used by 3:48 PM). Show the user the count.
+- The five open rules stay as they are unless the user brings answers from the organizers.
+- Ask the user before any deploy or rule change. Add their decisions to `PROMPTS.md` along the way.
 
 ## Changes approved on 20 Dec
 Set by the user at about 12:35 AM. Priority order: always return a valid answer, then accuracy, then speed.
@@ -186,7 +205,7 @@ Read these first. They hold the official wording:
 ## Limits set by the user
 - **Zero cost.** Free tiers only: no paid APIs, no top-ups, and no billing on the Gemini project. One agreed exception: a card goes on file in Vercel, because the free AI Gateway credit needs one. Buy nothing, and keep auto top-up off.
 - **Accuracy comes first.** Don't add providers just to have more fallbacks.
-- **Protect Gemini's quota.** Do all Gemini testing before 1:30 PM on 20 Dec, when the daily quota resets. After that, make one or two checks at most, because judging may start early on 21 Dec within the same quota day.
+- **Protect Gemini's quota.** At most 150 calls to 3.1 Flash Lite on the afternoon of 20 Dec; see the schedule at the top.
 - **Ask first** before starting the Gemini tests (show the call total), before creating the public GitHub repo, and before committing. The GitHub repo is private; only the user decides when it becomes public.
 - **If time runs short,** drop attack mode first, then "flip the verdict".
 - Never put keys in chat or in the repo. For local runs they go in `.env.local`, which is gitignored. The live site needs the same two keys as environment variables in the Vercel project.
@@ -318,6 +337,7 @@ Times are targets. Three are fixed: Gemini testing ends at 1:30 PM, features sto
 - [ ] **1:30 PM: Gemini testing is over.** The daily quota resets here.
 
 ### Afternoon and evening, 20 Dec
+*(Replaced by the schedule at the top.)*
 - [ ] From 1:30 PM, don't change the prompt or decision code unless it's to fix a bug or apply an organizer's answer. If you do, rerun the unit tests, then check the development cases with Haiku.
 - [x] *(Built early, at about 2:45 AM; not deployed.)* 1:30 to 4:00 PM: build the product page with the proof view, which shows why each record was used or ignored. Use saved results for sample cases and GPT-OSS for visitors' own cases, so they can't use up Gemini's quota.
 - [ ] 4:00 to 5:00 PM: add "flip the verdict", the smallest change that reverses the answer.

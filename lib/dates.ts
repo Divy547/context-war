@@ -12,6 +12,34 @@ export function findDate(text: string): string | null {
   return null;
 }
 
+/**
+ * The latest date in the text, for putting records in order, with or without a year.
+ * 02/12/2026 is 2 December. A date with no year gets one only for comparing: an
+ * academic year runs from July to June.
+ */
+export function latestDate(text: string): { value: string; hasYear: boolean } | null {
+  const full: string[] = [];
+  const short: string[] = [];
+  const two = (n: string) => n.padStart(2, "0");
+  let rest = text.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (_, y: string, m: string, d: string) => { full.push(`${y}-${m}-${d}`); return " "; })
+    .replace(/\b(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})\b/g, (all: string, d: string, m: string, y: string) => {
+      if (Number(m) < 1 || Number(m) > 12 || Number(d) > 31) return all;
+      full.push(`${y}-${two(m)}-${two(d)}`);
+      return " ";
+    });
+  const name = "(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?";
+  const add = (day: string, month: string, year?: string) => {
+    const m = MONTHS.indexOf(month.toLowerCase()) + 1;
+    if (Number(day) < 1 || Number(day) > 31) return;
+    if (year) full.push(`${year}-${two(String(m))}-${two(day)}`);
+    else short.push(`${m >= 7 ? 0 : 1}-${two(String(m))}-${two(day)}`);
+  };
+  rest = rest.replace(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?[ -]${name},?(?:[ -](\\d{4}))?\\b`, "gi"), (_, d: string, m: string, y?: string) => { add(d, m, y); return " "; });
+  rest.replace(new RegExp(`\\b${name} (\\d{1,2})(?:st|nd|rd|th)?\\b(?:,? (\\d{4}))?`, "gi"), (_, m: string, d: string, y?: string) => { add(d, m, y); return " "; });
+  const list = full.length > 0 ? full : short;
+  return list.length > 0 ? { value: list.sort().at(-1)!, hasYear: full.length > 0 } : null;
+}
+
 /** The date a notice says it starts applying, or null if it gives none. */
 export function findEffectiveDate(text: string): string | null {
   const start = new RegExp(
