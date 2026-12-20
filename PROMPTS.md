@@ -340,3 +340,26 @@ Asking GPT-OSS directly for the answer scored 67.8. It was faster, at 1.4 second
 **Result:** 456 saved readings were replayed with every follow-up call failing. Wrong decisions fell from 6 to 1, and the one left came from a model the app doesn't use.
 
 **What went wrong:** an existing test expected the old behaviour, where a failed check left the record "missing". The bug had been written into the tests, so that test was corrected.
+
+---
+
+## 18 · Backup, deploy and a private repo · 20 Dec, about 3:10 AM
+
+**Goal:** put a tested commit live and on GitHub without exposing my email or any keys.
+
+**Prompt:**
+> 2. Commit the current changes. Keep my name in the history, but replace my email on every commit with my GitHub no-reply email. Keep the original commit dates. Search the whole history again for my email and any keys.
+> 3. Run all the tests and the build, then deploy that commit. Check the official sample and one saved case on the live site.
+>
+> [...]
+>
+> 5. Create the GitHub repo as private and push the cleaned branch as main. Don't push any old branches or the backup. Don't connect the repo to Vercel, so a push can't change the live site.
+>
+> [...]
+>
+> After this, only change the judged endpoint if we find a real bug.
+
+**Result:**
+- The project was backed up outside the repo before the history was rewritten.
+- `97ecb5d` went live at 3:11 AM. The official sample and DEV-13, the case that had failed under load, were both correct there.
+- The GitHub repo was created as private. Every commit uses the no-reply email.

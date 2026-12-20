@@ -1,12 +1,12 @@
 # Project state
 
-Updated 20 Dec 2026, 3:15 AM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.**
+Updated 20 Dec 2026, 3:30 PM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.**
 
 ## Start here in a new session
 1. Read [PLAN.md](PLAN.md). It has the approved plan, rules, open questions, test results and step checklist.
 2. Read the official wording in `problem-statements/`: `problem-1-context-war.md` and `organizer-clarifications.md`.
 3. Check that the newest entry in `.prompt-log/raw.md` is the first message of the new session.
-4. When the user asks to continue, start at the first unchecked step in `PLAN.md`.
+4. Then follow "Waiting for the user" and "What to do next" below. Some unchecked steps in `PLAN.md` are out of date; this file wins.
 
 ## Where things stand
 - **Problem:** Problem 1, Context War. The user is in a team and wants Vercel.
@@ -23,11 +23,21 @@ Updated 20 Dec 2026, 3:15 AM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.*
 - **Waiting on:** the organizers' answers. The full list is in `PLAN.md` under "Needed from the user".
 
 ## Waiting for the user
-1. Say when to make the GitHub repo public.
-2. Add the links under "Your entry" before 8:45 PM IST.
+1. Say when to make the GitHub repo public. Never do it without their word. Private repos aren't judged.
+2. Add the repo and live links under "Your entry" before 8:45 PM IST.
+3. Confirm one entry per person and a team of three at most.
+4. Any organizer answers to the open questions in `PLAN.md`. Each one is a setting in `lib/rules-config.ts`, but a change means a new deployment, so ask first.
+
+## What to do next
+1. Show the user the open items above and in `SUBMISSION.md`.
+2. Follow the 20 Dec afternoon schedule at the top of `PLAN.md`. Ask before any deploy or rule change.
+3. "Flip the verdict" (the smallest change that reverses the answer) is the next feature, only if the user still wants it. It belongs on the product page; leave the judged endpoint alone. A new deployment means updating the commit in `README.md`, `SUBMISSION.md` and this file.
+4. Before 8:45 PM IST, check that the live site answers the sample and that the README names the live commit. After submitting, make no deployments until 27 Dec.
 
 ## Notes for the next session
 **Commands**
+- Helper scripts are in `eval/.cache/tools/` (gitignored, this machine only): `deploy.sh` deploys HEAD from a clean copy, `scan.py` searches files and full history for keys and emails, `shots.cjs` tests the page in a browser (makes one GPT-OSS call; set `BASE` for the live site), `case.cjs` tests one saved case with no model call, `balance.mjs` shows the credit used, `ipv4.cjs` is the IPv4 preload.
+- A backup of the repo from before the last commits is in `~/Hackathons/kylibAiHackathon-backup-20dec`. It holds no keys. Never push it.
 - Unit tests, types, build: `npx vitest run`, `npx tsc --noEmit`, `npx next build`. All tests and the build pass.
 - Live comparison: `npx tsx --env-file=.env.local eval/bench.ts compare <models> <rounds> <ten|rest|fresh-5000>`. `a,b` compares models; `"a>b>c"` runs them as main and backups at full speed, and `CROSS_CHECK=1` lets another model do the second check. Run it alone so the times are reliable.
 - IPv6 lookups hang on this network and broke a deploy. Force IPv4 with a small preload script in `NODE_OPTIONS` that sets `family: 4` in `dns.lookup`.
@@ -43,5 +53,5 @@ Updated 20 Dec 2026, 3:15 AM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.*
 ## Keeping the files current
 - **`PLAN.md`:** tick steps as they finish. Change rules or design there, not here.
 - **`STATE.md`:** update "Where things stand" after each milestone.
-- **`PROMPTS.md`:** add a curated entry after each milestone; next is **18**. Quote prompts verbatim, mark cuts with `[...]`, label AI ideas as AI ideas, and never invent prompts, failures or scores.
+- **`PROMPTS.md`:** add a curated entry after each milestone; next is **19**. Quote prompts verbatim, mark cuts with `[...]`, label AI ideas as AI ideas, and never invent prompts, failures or scores.
 - **`.prompt-log/raw.md`** (gitignored): a hook saves each prompt here. It misses messages the user types when rejecting a plan or tool call, so add those by hand, word for word.
