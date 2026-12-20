@@ -17,7 +17,7 @@ export interface RulesConfig {
 }
 
 export const RULES: RulesConfig = {
-  bothPass: "insufficient_info",
+  bothPass: "pass",
   bothFail: "ineligible",
   missingPlusConflict: "cite_conflict",
   draftOnly: "insufficient_info",

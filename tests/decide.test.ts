@@ -139,8 +139,9 @@ describe("corrections and conflicts", () => {
     expect(run(pair(7.2, 7.2))).toEqual(["eligible", "A", "P"]);
   });
   it("both pass follows its switch", () => {
-    expect(run(pair(7.2, 7.4))).toEqual(["insufficient_info", "A", "B", "P"]);
-    expect(run(pair(7.2, 7.4), { bothPass: "pass" })).toEqual(["eligible", "A", "P"]);
+    // The organizers confirmed on 20 Dec: both pass means the requirement is met, citing either record.
+    expect(run(pair(7.2, 7.4))).toEqual(["eligible", "A", "P"]);
+    expect(run(pair(7.2, 7.4), { bothPass: "insufficient_info" })).toEqual(["insufficient_info", "A", "B", "P"]);
   });
   it("both fail follows its switch", () => {
     expect(run(pair(6.2, 6.4))).toEqual(["ineligible", "A", "P"]);
