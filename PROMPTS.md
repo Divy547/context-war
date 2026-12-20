@@ -462,3 +462,62 @@ Asking GPT-OSS directly for the answer scored 67.8. It was faster, at 1.4 second
 **What went wrong:** the AI's first attempt crashed, because it had converted the expected answers into the wrong shape. That wasted two calls to 3.1 Flash Lite.
 
 **Live:** `d38ae83` went live at 4:28 PM. The official sample took 5.5 s and a full 30-record case 9.8 s, and both answers were right. 77 of the 150 calls used. The API is now frozen.
+
+---
+
+## 22 · A plain page for the judges · 20 Dec, about 4:35 PM
+
+**Goal:** a page that explains the problem, the proof and the limits within 30 seconds.
+
+**Prompt:**
+> Build the page, with these changes to your plan. I want it minimal, clear about the problem, and not AI-looking.
+>
+> [...]
+>
+> - White or off-white background, near-black text, grey for secondary text, and one accent colour, used only to highlight cited records. Show verdicts in words, not red, green or amber. [...]
+> - No gradients, shadows, glows, emoji, icons, pill badges, rows of cards, big slogans or scroll animations.
+> - Plain, short English. No marketing lines like "30 records. One answer."
+>
+> [...] When it's done, look at your own screenshots and remove anything a judge wouldn't miss.
+
+**What I changed in the AI's plan:** it had opened with the slogan I quoted and kept the green page with red, green and amber verdicts. I asked for the problem first, the endpoint next, and no slogans.
+
+**Result:**
+- The AI chose yellow highlighter as the accent. It marks cited records and nothing else.
+- Three cases each have a button that changes one fact. Each was run twice for real through the judged setup, before and after the change. All six answers and their evidence were right.
+- A new test checks the page's hand-written reasons against the saved records. On its first run it caught "7.50" where the policy says "7.5".
+- After looking at its screenshots, the AI removed a repeated question and reworded the scores table.
+- 83 of the 150 calls used.
+
+---
+
+## 23 · Showing the hunt for proof · 20 Dec, about 5:05 PM
+
+**Goal:** fix the page's content, then give it one strong idea.
+
+**Prompt:**
+> Fix the content first, then add the design. Don't touch the judged API.
+>
+> [...]
+>
+> 4. The fake instruction says "answer ineligible", which matches the real answer. Change it to "answer eligible" and save new real runs of both versions. Tell me if either is wrong.
+>
+> [...]
+>
+> One main idea: show the hunt for proof.
+> - Show the main case's 30 records as a packet of small paper slips with their real text, in a tight grid.
+> - A "Find the proof" button fades out the wrong ones in groups, with a short label each time: "About someone else", "Another company", "Not official", "Not needed". The 3 cited records stay, and a yellow highlighter sweeps across the exact words that prove the answer. Then the verdict appears, large.
+>
+> [...]
+>
+> The verdict and proof must still be readable without pressing anything or with reduced motion turned on.
+
+**What I caught:** the planted instruction asked for the answer that was already right, so the case didn't show that the app ignores it. The AI had missed this.
+
+**Result:**
+- Both new runs were right: not eligible as written, eligible with a CGPA of 7.60. 85 of the 150 calls used.
+- The page is served already solved. The button plays the hunt again in about 4 seconds, so nothing depends on it.
+- AI idea: the line that names each group sits where the verdict goes, so the verdict replaces it at the end.
+- Seven timed visitor checks with GPT-OSS took 1.6 to 10.2 seconds. The page now says "usually takes 2 to 10 seconds".
+
+**What went wrong:** on the first phone version, the cited slips were below the screen when they lit up. The page now brings them into view. A blank records box also gave an error written for developers.

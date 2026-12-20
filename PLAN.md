@@ -23,8 +23,8 @@ Set by the user at 3:27 PM. This wins over everything below it, including the ol
 - [ ] **3. 7:15 to 7:45 PM:** deploy, do one live check, update the commit ID in the docs, then ask the user to make the repo public.
 
 **Limits for today**
-- At most **150 calls to 3.1 Flash Lite** (77 used by 4:30 PM; `eval/bench.ts` logs each call in `eval/.cache/gemini-calls.log`), because judging could start before tomorrow's reset at 1:30 PM. This replaces "no Gemini tests after 1:30 PM".
-- Total credit spending stays under **$1** ($0.729 used by 4:30 PM). Show the user the count.
+- At most **150 calls to 3.1 Flash Lite** (83 used by 4:45 PM; `eval/bench.ts` logs each call in `eval/.cache/gemini-calls.log`), because judging could start before tomorrow's reset at 1:30 PM. This replaces "no Gemini tests after 1:30 PM".
+- Total credit spending stays under **$1** ($0.731 used by 4:45 PM). Show the user the count.
 - The five open rules stay as they are unless the user brings answers from the organizers.
 - Ask the user before any deploy or rule change. Add their decisions to `PROMPTS.md` along the way.
 

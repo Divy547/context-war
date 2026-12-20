@@ -1,139 +1,54 @@
-import type { ReactNode } from "react";
-import type { Proof, ProofCheck, ProofRecord, SetAside } from "@/lib/proof";
+import type { Proof } from "@/lib/proof";
+import { RecordText } from "./text";
 
-const VERDICT = { eligible: "Eligible", ineligible: "Not eligible", insufficient_info: "Not enough information" };
-const STATUS = { pass: "Met", fail: "Not met", unknown: "Open" };
-const GROUPS: [SetAside, string][] = [
-  ["unofficial", "Not official"],
-  ["replaced", "Corrected, expired or not yet in effect"],
-  ["drive", "About another drive"],
-  ["student", "About someone else"],
-  ["unneeded", "Official, but not needed"],
-  ["unrelated", "Nothing about a requirement"],
-];
-const READERS: Record<string, string> = {
-  "gemini-3.1-flash-lite": "Gemini 3.1 Flash Lite",
-  "gemini-3.5-flash-lite": "Gemini 3.5 Flash Lite",
-  "gemini-3.8-flash": "Gemini 3.8 Flash",
-  "openai/gpt-oss-120b": "GPT-OSS 120B",
-  rules: "simple pattern matching, because no model answered,",
-};
-const anchor = (id: string) => `record-${id}`;
+export const VERDICT = { eligible: "Eligible", ineligible: "Not eligible", insufficient_info: "Not enough information" };
 
-/** Marks the wording the reader relied on, wherever it appears word for word. */
-function marked(text: string, quotes: string[]): ReactNode[] {
-  const spans = quotes
-    .map((q) => q.trim().replace(/[.;,]+$/, ""))
-    .filter(Boolean)
-    .flatMap((q): [number, number][] => {
-      const found = new RegExp(`(?<![\\p{L}\\p{N}])${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "iu").exec(text);
-      return found ? [[found.index, found.index + found[0].length]] : [];
-    })
-    .sort((a, b) => a[0] - b[0]);
-  const merged: [number, number][] = [];
-  for (const span of spans) {
-    const last = merged.at(-1);
-    if (last && span[0] <= last[1]) last[1] = Math.max(last[1], span[1]);
-    else merged.push(span);
-  }
-  const out: ReactNode[] = [];
-  let at = 0;
-  for (const [from, to] of merged) {
-    out.push(text.slice(at, from), <mark key={from}>{text.slice(from, to)}</mark>);
-    at = to;
-  }
-  return [...out, text.slice(at)];
+/** The wording to highlight in a cited record. Requirements that didn't decide the answer are left plain. */
+export function marksFor(proof: Proof, id: string): string[] {
+  const record = proof.records.find((r) => r.id === id);
+  if (record?.group !== "cited") return [];
+  const beside = proof.decision === "eligible" ? [] : proof.checks.filter((c) => c.status === "pass").map((c) => c.clause);
+  return record.quotes.filter((q) => !beside.includes(q));
 }
 
-function explainOpen(check: ProofCheck) {
-  if (check.gap === "conflict") return "Official records disagree";
-  return check.records.length === 0 ? "No record in the packet settles this" : "Nothing final yet";
+/** The reason for the verdict, for visitors' own cases. */
+function reasonFor({ decision, checks }: Proof): string {
+  const list = (status: string) => checks.filter((c) => c.status === status).map((c) => `“${c.clause}”`).join(" and ");
+  if (checks.length === 0) return "No final policy for this drive could be read from the records.";
+  if (decision === "eligible") return `The records show every requirement is met: ${list("pass")}.`;
+  if (decision === "ineligible") return `The records show this requirement is not met: ${list("fail")}.`;
+  const conflict = checks.find((c) => c.gap === "conflict");
+  return conflict ? `Official records disagree on “${conflict.clause}”.` : `No record settles ${list("unknown")}.`;
 }
 
-function Row({ record }: { record: ProofRecord }) {
-  return (
-    <li id={anchor(record.id)} className="row">
-      <span className="id">{record.id}</span>
-      <p>{record.text}</p>
-      <p className="why">{record.reason}</p>
-    </li>
-  );
-}
-
-export function ProofView({ proof, saved }: { proof: Proof; saved: boolean }) {
-  const { records, evidence, checks, decision } = proof;
-  const cited = evidence.map((id) => records.find((r) => r.id === id)!).filter(Boolean);
-  const aside = records.filter((r) => r.group !== "cited");
-
+export function ProofView({ proof }: { proof: Proof }) {
+  const { records, evidence, decision } = proof;
+  const cited = evidence.flatMap((id) => records.find((r) => r.id === id) ?? []);
   return (
     <>
-      <div className="answer">
-        <p className="question">{proof.question}</p>
-        <h2 className={`verdict ${decision}`}>{VERDICT[decision]}</h2>
-      </div>
-
-      <div className="packet">
-        <ol className="slips" aria-label="The packet, in order">
+      <p>{proof.question}</p>
+      <p className="verdict">{VERDICT[decision]}</p>
+      <p>{reasonFor(proof)}</p>
+      <h3>Cited records</h3>
+      <ul className="records">
+        {cited.map((r) => (
+          <li key={r.id}>
+            <mark><code>{r.id}</code></mark>
+            <p><RecordText text={r.text} marks={marksFor(proof, r.id)} /></p>
+          </li>
+        ))}
+      </ul>
+      <details>
+        <summary>Show all {records.length} {records.length === 1 ? "record" : "records"}</summary>
+        <ul className="records">
           {records.map((r) => (
-            <li key={r.id} className={r.group === "cited" ? "slip used" : "slip"}>
-              <a href={`#${anchor(r.id)}`} title={r.reason} aria-label={`${r.id}: ${r.reason}`} />
+            <li key={r.id}>
+              {r.group === "cited" ? <mark><code>{r.id}</code></mark> : <code>{r.id}</code>}
+              <p>{r.text} <span className="why">{r.group === "cited" ? "Cited." : r.reason}</span></p>
             </li>
           ))}
-        </ol>
-        <p>
-          {records.length} records in the packet, {cited.length} in the proof. Read by {READERS[proof.reader] ?? "a fallback rule"} in{" "}
-          {(proof.ms / 1000).toFixed(1)} seconds{saved ? " (a saved run)" : ""}; plain code made the decision.
-        </p>
-      </div>
-
-      <div className="columns">
-        <div className="checks">
-          <h3>What the drive requires</h3>
-          {checks.length === 0 && <p>No final criteria for this drive could be read from the packet.</p>}
-          <ul>
-            {checks.map((c, i) => (
-              <li key={i} className={c.status}>
-                <strong>{STATUS[c.status]}</strong>
-                <p>{c.clause.charAt(0).toUpperCase() + c.clause.slice(1)}</p>
-                <p className="why">
-                  {c.status === "unknown" && explainOpen(c)}
-                  {c.status === "unknown" && c.records.length > 0 && ": "}
-                  {c.records.map((id, j) => (
-                    <span key={id}>{j > 0 && ", "}<a href={`#${anchor(id)}`}>{id}</a></span>
-                  ))}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="proof">
-          <h3>The proof</h3>
-          <ol>
-            {cited.map((r) => (
-              <li key={r.id} id={anchor(r.id)} className="sheet">
-                <span className="id">{r.id}</span>
-                <p>{marked(r.text, r.quotes)}</p>
-                <p className="why">{r.reason}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-
-      <div className="aside">
-        <h3>Set aside, and why</h3>
-        {GROUPS.map(([group, title]) => {
-          const list = aside.filter((r) => r.group === group);
-          if (list.length === 0) return null;
-          return (
-            <section key={group}>
-              <h4>{title} <span>{list.length}</span></h4>
-              <ul>{list.map((r) => <Row key={r.id} record={r} />)}</ul>
-            </section>
-          );
-        })}
-      </div>
+        </ul>
+      </details>
     </>
   );
 }

@@ -126,6 +126,9 @@ function explainer(request: CaseRequest, facts: Facts | null, verdict: Verdict |
     }
     const mine = [...of(facts?.records, id), ...of(facts?.exemptions, id)];
     if (mine.length > 0 && !mine.some((r) => r.is_target)) return otherPerson(text);
+    if (/\bSGPA\b/i.test(text) && !/\bCGPA\b/i.test(text) && !asked.has("sgpa") && !isInformal(text) && facts?.target.student && isPerson(who, text)) {
+      return aside("unneeded", "One semester’s SGPA, not the overall CGPA.");
+    }
     const item = mine.find((r) => r.is_target);
     if (item) {
       if (!item.official) return aside("unofficial", "Not an official record.");

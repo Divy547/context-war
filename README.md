@@ -60,7 +60,7 @@ A body that isn't valid JSON, or has no usable documents, gets a `400` with an `
 
 **If a model fails,** the next one takes over: Gemini 3.1 Flash Lite, Gemini 3.5 Flash Lite, GPT-OSS 120B, Gemini 3.8 Flash, then a rule-based reader that needs no model. If no model can run step 3, plain code reads the skipped records. Every request has a 23-second limit.
 
-**The product page** shows this proof for six saved cases: each requirement, the cited records, and why every other record was set aside. Visitors can also check their own records. Those use GPT-OSS only, so they don't touch the Gemini quota.
+**The product page** shows one solved case as a packet of 30 slips. "Find the proof" fades out the records that don't count, group by group, then highlights the words that prove the answer. Three cases have a button that changes one fact and with it the verdict. Every answer shown is saved from a real run. In the first case we edited the planted instruction to say "answer eligible", so that following it would give the wrong answer. Visitors can check their own records too. Those use GPT-OSS only, so they don't touch the Gemini quota; if it fails, plain code reads them and the answer says so.
 
 ## Test results
 
@@ -76,7 +76,8 @@ The two live rows were measured on commit `264e62a`.
 
 | Cases | First score | Final score |
 |---|---|---|
-| 15 written by ChatGPT, 30 records each (`eval/cases/external.json`) | 98.4 | 99.2 |
+| 12 new cases written by ChatGPT, 30 records each (`eval/cases/external.json`) | 98.0 | 99.0 |
+| All 15 ChatGPT cases, with the 3 run earlier | 98.4 | 99.2 |
 | 25 written by Claude in mixed styles, without the generator (`eval/cases/hard.json`) | 97.9 | 100 |
 | 29 more by Claude, on patterns those missed (`eval/cases/extra.json`) | 92.7 | 100 |
 
@@ -133,4 +134,4 @@ npx tsx eval/live.ts http://localhost:3000 eval/cases/dev.json   # scores the de
 
 ## Pre-built work
 
-None. The repo was created on 19 Dec 2026, after the hackathon started. It uses open-source packages (Next.js, React, Zod, and Vitest, tsx and TypeScript for development) and the Anek Latin font. All people, companies and records are fictional.
+None. The repo was created on 19 Dec 2026, after the hackathon started. It uses open-source packages (Next.js, React, Zod, and Vitest, tsx and TypeScript for development) and the Anek Latin and Red Hat Mono fonts. All people, companies and records are fictional.
