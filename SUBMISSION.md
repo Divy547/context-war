@@ -3,8 +3,8 @@
 Deadline: **20 Dec 2026, 8:45 PM IST**. Source: [submission and judging rules](problem-statements/submission-and-judging.md).
 
 ## What we submit
-- [ ] **Public GitHub repo,** cloneable. It exists and is private. *The user says when to make it public.*
-  - [x] Names the deployed commit, `710266e` (README). Update it if we deploy again.
+- [x] **Public GitHub repo,** cloneable. Made public on 20 Dec after the user said yes.
+  - [x] Names the deployed commit, `dd19b98` (README). Update it if we deploy again.
   - [x] Documents inputs and outputs (README)
   - [x] Discloses anything pre-built: none (README)
 - [x] **Live URL:** https://context-war-theta.vercel.app
@@ -25,5 +25,5 @@ Deadline: **20 Dec 2026, 8:45 PM IST**. Source: [submission and judging rules](p
 - [x] No personal details in the current files
 
 ## After submitting
-- [ ] Keep the live URL on the submitted commit until results on 27 Dec. No deployments.
+- [ ] Keep the live URL on the submitted commit (`dd19b98`) until results on 27 Dec. No deployments.
 - [ ] At most 150 calls to Gemini 3.1 Flash Lite after 1:30 PM IST on 20 Dec, to keep the quota for judging.

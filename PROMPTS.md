@@ -640,3 +640,20 @@ Asking GPT-OSS directly for the answer scored 67.8. It was faster, at 1.4 second
 - Blur and speed: with the browser drawing in software, "Show all 30" ran at about 30 frames a second with blur and 60 without. That is not a real graphics chip, so I can't say what a phone does. Panels are therefore solid white below 46rem wide, on touch screens, and when the browser reports no blur support or reduced transparency.
 
 **What went wrong:** my browser checks still looked for the old yellow marker around record IDs, so four failed until I updated the checks. The page was right.
+
+---
+
+## 28 · Deploy, publish and freeze · 20 Dec, about 6:35 PM
+
+**Goal:** put the glass theme live, check it there, and make the repo public.
+
+**Prompt:**
+> Yes
+
+I had asked for one yes to cover: scanning the files and full git history for keys and my email, committing and deploying, testing the form, the official sample and a 30-record case on the live site, writing the deployed commit into the docs, pushing, and making the repo public.
+
+**Result:**
+- The scan found no key values in the files or in any of the 248 git objects. My email isn't in the repo; commits use my GitHub no-reply address. The other email-shaped strings are made-up test data and the hackathon's own contact address.
+- Live as `dd19b98`, only the page changed. The official sample gave eligible with D1, D3 and D5 in 3.0 seconds. A 30-record development case was right. All 89 browser checks passed on the live site at 1440 px and 360 px, including a real visitor check through the form.
+- 88 of the 150 requests to 3.1 Flash Lite were used.
+- After I submit, nothing is deployed, pushed or changed until results on 27 Dec. The freeze note, the live commit, the rollback deployment and how to turn off visitors' cases are at the top of `STATE.md`.

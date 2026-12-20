@@ -1,6 +1,13 @@
 # Project state
 
-Updated 20 Dec 2026, 6:35 PM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.**
+Updated 20 Dec 2026, 6:33 PM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.**
+
+## FROZEN after submission (until results on 27 Dec 2026)
+Once the user has submitted: **no deployments, pushes, key or setting changes, and no model calls** until results on 27 Dec. If the live site breaks, tell the user first; they decide.
+- **Live commit:** `dd19b98`, deployment `context-h8c29ml41`, at https://context-war-theta.vercel.app
+- **Rollback deployment:** `context-o21x9njcj` (`710266e`), promoted in the Vercel dashboard. This is a change to the live site, so only with the user's word.
+- **Turn off visitors' own cases:** add `VISITOR_CASES=off` in the Vercel project settings, then redeploy the same commit (the page reads it when it is built). The judged endpoint isn't affected. Again, only with the user's word.
+- **Gemini 3.1 Flash Lite:** 88 of the 150 calls allowed on 20 Dec were used; none after submitting.
 
 ## Start here in a new session
 1. Read [PLAN.md](PLAN.md). It has the approved plan, rules, open questions, test results and step checklist.
@@ -11,29 +18,24 @@ Updated 20 Dec 2026, 6:35 PM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.*
 ## Where things stand
 - **Problem:** Problem 1, Context War. The user is in a team and wants Vercel.
 - **Plan:** approved on 19 Dec, changed by the user on 20 Dec. Read "Changes approved on 20 Dec" at the top of `PLAN.md` first; it holds the new limits, checklist and results.
-- **Live site:** https://context-war-theta.vercel.app runs `710266e`, deployed at 5:18 PM: the new page with the packet of slips, and the same judged API as `d38ae83`. The official sample was right (3.3 s), and the full browser check passed there. **This is the version to roll back to:** promote `context-o21x9njcj` in the Vercel dashboard. The one before it is `context-mut900iec` (`d38ae83`).
-- **GitHub:** private repo `context-war`; `build-agent` is pushed there as `main`. It is not connected to Vercel, so a push can't change the live site. The user decides when it becomes public.
+- **Live site:** https://context-war-theta.vercel.app runs `dd19b98` (deployment `context-h8c29ml41`): the glass-theme page, with the same judged API as `d38ae83`. Checked live after the deploy: the official sample (eligible, D1, D3, D5, 3.0 s), one 30-record case (right), and 89 browser checks at 1440 px and 360 px, including the real form. **Rollback:** promote `context-o21x9njcj` (`710266e`, the page before the theme) in the Vercel dashboard. The one before it is `context-mut900iec` (`d38ae83`).
+- **GitHub:** public repo `Divy547/context-war`; `build-agent` is pushed there as `main`. It is not connected to Vercel, so a push can't change the live site.
 - **Judged endpoint:** change it only to fix a real bug (set by the user).
 - **Accuracy:** 100 on the 40 held-out cases, run once on the live site (average 4.7 s, slowest 10.5 s). 20 development cases at once: all valid, 97.0, slowest 7.9 s. Details: "Live results" in `PLAN.md`.
 - **Test set:** `eval/generate.ts` writes 40 development, 40 held-out and 20 variation cases. Never look at held-out failures; half of the variation cases use held-out wording, so don't tune on them either. The held-out run is used up; don't run them again.
 - **Budgets:** about $0.745 of the $1 testing limit used. 3.1 Flash Lite: 86 of the 150 calls allowed on the afternoon of 20 Dec. Don't test Gemini 3.8 Flash any more.
-- **Next step:** the 20 Dec afternoon schedule at the top of `PLAN.md`.
-- **API frozen at `d38ae83`.** Change the judged route or the `lib/` files it uses only for a serious bug, and ask the user first. Part 2 of the page (final glass theme: white page, three flat circles, frosted panels, 8-second hunt; the dark, pale and light ink versions with their shader are in `eval/.cache/saved/`, gitignored) is a preview: not committed or deployed until the user says yes.
+- **API frozen at `d38ae83`.** Change the judged route or the `lib/` files it uses only for a serious bug, and ask the user first.
 - **Keys:** valid in `.env.local` and in Vercel, where the Gateway key is named `AI_GATEWAY_API_KEY`.
 - **Confirmed by the user:** if a notice changes a cutoff and the student has no record for it, cite the policy alone (`amendedButMissing`).
 - **Waiting on:** the organizers' answers. The full list is in `PLAN.md` under "Needed from the user".
 
 ## Waiting for the user
-1. Say when to make the GitHub repo public. Never do it without their word. Private repos aren't judged.
-2. Add the repo and live links under "Your entry" before 8:45 PM IST.
-3. Confirm one entry per person and a team of three at most.
-4. Any organizer answers to the open questions in `PLAN.md`. Each one is a setting in `lib/rules-config.ts`, but a change means a new deployment, so ask first.
+1. Add the repo and live links under "Your entry" before 8:45 PM IST (the user does this).
+2. Confirm one entry per person and a team of three at most.
+3. Any organizer answers to the open questions in `PLAN.md`. Each one is a setting in `lib/rules-config.ts`, but a change means a new deployment, which the freeze at the top forbids unless the user decides otherwise.
 
 ## What to do next
-1. Show the user the open items above and in `SUBMISSION.md`.
-2. Follow the 20 Dec afternoon schedule at the top of `PLAN.md`. Ask before any deploy or rule change.
-3. "Flip the verdict" (the smallest change that reverses the answer) is the next feature, only if the user still wants it. It belongs on the product page; leave the judged endpoint alone. A new deployment means updating the commit in `README.md`, `SUBMISSION.md` and this file.
-4. Before 8:45 PM IST, check that the live site answers the sample and that the README names the live commit. After submitting, make no deployments until 27 Dec.
+Nothing, once the user has submitted: see the freeze at the top. Before that, check that the live site answers the sample and that the README names the live commit (both done at the last deploy).
 
 ## Notes for the next session
 **Commands**

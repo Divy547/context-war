@@ -19,7 +19,7 @@ Set by the user at 3:27 PM. This wins over everything below it, including the ol
   - [x] Add a test for each of the 14 fixes where it must not apply. 13 examples misfired and were corrected.
   - [x] Second held-out run, read by 3.5 Flash Lite, totals only: 94.3. The earlier code scores 97.2 on the same readings. The rule for companies with similar names caused 2.5 of the 2.9 points. With it corrected, the same readings score 96.8.
   - [x] The user approved that correction and the API deploy. After the deploy the API is frozen: change it only for a serious bug, and ask first.
-- [x] **2. 5:15 to 7:15 PM: redesign the page.** Built, with "flip the verdict" (the two smaller cases). Part 1 is live as `710266e`; the final theme is a preview until the user says yes. Don't touch the API after 5:15. Show the user a short design plan before building it. Include "flip the verdict", using saved results.
+- [x] **2. 5:15 to 7:15 PM: redesign the page.** Built, with "flip the verdict" (the two smaller cases). Live as `dd19b98` (glass theme). Don't touch the API after 5:15. Show the user a short design plan before building it. Include "flip the verdict", using saved results.
 - [ ] **3. 7:15 to 7:45 PM:** deploy, do one live check, update the commit ID in the docs, then ask the user to make the repo public.
 
 **Limits for today**

@@ -6,7 +6,7 @@ Built for Problem 1 of the [Klymb Vibe Code Hackathon](https://www.klymb.ai/hack
 
 - **Live site:** https://context-war-theta.vercel.app
 - **Endpoint:** `POST https://context-war-theta.vercel.app/api/context-war` (no sign-in)
-- **Deployed commit:** `710266e`. Later commits change documents only.
+- **Deployed commit:** `dd19b98`. Later commits change documents only.
 - **AI-usage log:** [PROMPTS.md](PROMPTS.md)
 
 ## Input and output
