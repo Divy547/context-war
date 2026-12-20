@@ -2,7 +2,10 @@
 
 How this project was steered, tested and revised with AI. All times are IST.
 
-**Tool so far:** Claude Code. Claude Opus 5.5 until the glass theme (entry 27), which Claude Sonnet 5.5 built.
+**Tools used:**
+- Claude Code built and tested the project. It used Claude Opus 5.5 until the glass theme (entry 27), which Claude Sonnet 5.5 built.
+- From the plan review on 19 Dec (entry 08), I also used a separate Claude chat to review plans and results, check the live page and draft many of the prompts quoted here. I decided what to use, change or reject.
+- ChatGPT wrote the 15 outside test cases (entry 21).
 
 **How this log is kept:** a [Claude Code hook](.claude/hooks/log_prompt.py) saves every prompt to a private raw log. Key steps are curated here. Quoted prompts are verbatim; `[...]` marks a cut. Ideas that came from the AI are labelled as such. Failures stay in.
 
@@ -38,7 +41,7 @@ I listed five hardest parts, from document authority to strict JSON output.
 - Drafts and corrections are not conflicts. The brief already says which one wins.
 - Five citations is a validity limit, not a target.
 - Evidence is 60% of a case score, about 42 of the 100 total points.
-- I had not listed two rules: a proven disqualifier wins even when other information is missing, and the records to cite depend on the outcome.
+- Two rules had not been listed: a proven disqualifier wins even when other information is missing, and the records to cite depend on the outcome.
 
 **Result:** a revised difficulty order, with reading each record correctly first and JSON formatting last, plus a list of cases the brief leaves unclear.
 
