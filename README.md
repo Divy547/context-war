@@ -6,7 +6,7 @@ Built for Problem 1 of the [Klymb Vibe Code Hackathon](https://www.klymb.ai/hack
 
 - **Live site:** https://context-war-theta.vercel.app
 - **Endpoint:** `POST https://context-war-theta.vercel.app/api/context-war` (no sign-in)
-- **Deployed commit:** `dd19b98`. Later commits change documents only.
+- **Deployed commit:** `eb7e738`. Later commits change documents only.
 - **AI-usage log:** [PROMPTS.md](PROMPTS.md)
 
 ## Input and output
@@ -93,7 +93,7 @@ All 15 ChatGPT decisions were right the first time; two answers lost points on e
 - In the 20-at-once test, one answer was wrong (DEV-13). Replaying it with fake errors showed that the app could miss a cutoff change if every follow-up call failed. That gives the same wrong answer and score, though we can't prove it was the cause.
 - Replaying 456 saved readings with every follow-up call failing gave 6 wrong decisions before the fix and 1 after. That one came from a model the app doesn't use.
 
-**Choices the brief leaves open.** If two official values conflict but both pass, or only a draft policy exists, the app answers `insufficient_info`. Each of these is one setting in `lib/rules-config.ts`. A percentage is compared with a CGPA cutoff only if the policy or an official record gives the conversion rule.
+**Choices the brief leaves open.** If only a draft policy exists, the app answers `insufficient_info`. If two official values conflict but both pass, the requirement counts as met (the organizers confirmed this on 20 Dec), and the proof cites either one of the two records. Each of these is one setting in `lib/rules-config.ts`. A percentage is compared with a CGPA cutoff only if the policy or an official record gives the conversion rule.
 
 ## Run it yourself
 

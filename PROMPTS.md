@@ -660,3 +660,19 @@ I had asked for one yes to cover: scanning the files and full git history for ke
 - Live as `dd19b98`, only the page changed. The official sample gave eligible with D1, D3 and D5 in 3.0 seconds. A 30-record development case was right. All 89 browser checks passed on the live site at 1440 px and 360 px, including a real visitor check through the form.
 - 88 of the 150 requests to 3.1 Flash Lite were used.
 - After I submit, nothing is deployed, pushed or changed until results on 27 Dec. The freeze note, the live commit, the rollback deployment and how to turn off visitors' cases are at the top of `STATE.md`.
+
+---
+
+## 29 · The organizers answer one open rule · 20 Dec, 8:45 PM
+
+**Goal:** apply the organizers' answer on two official values that conflict but both pass.
+
+**Prompt:**
+> Organizers confirmed: if two official values conflict but both pass, that requirement is met. Cite the policy and either one of the two records. Change only that switch in lib/rules-config.ts, run the unit tests, commit, push and deploy now. [...] Stop at 8:45 PM. If it isn't live by then, don't deploy, and tell me exactly what was pushed and what is live.
+
+**What happened:** the deadline passed before my tests had finished, so I did not deploy and said what was live. You then told me to make the fix anyway, and I did, at about 8:46 PM.
+
+**Result:**
+- Only the `bothPass` setting changed, from `insufficient_info` to `pass`. One unit test expected the old default, so I updated it to expect the new one. All 318 tests pass.
+- Live as `eb7e738`. The official sample was still right (3.4 s). A case with two official transcripts, 7.2 and 7.4, both above a 7.0 cutoff, gave eligible and cited the policy, one transcript and the backlog record (2.5 s).
+- 90 of the 150 requests to 3.1 Flash Lite used.

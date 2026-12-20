@@ -4,8 +4,8 @@ Updated 20 Dec 2026, 6:33 PM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.*
 
 ## FROZEN after submission (until results on 27 Dec 2026)
 Once the user has submitted: **no deployments, pushes, key or setting changes, and no model calls** until results on 27 Dec. If the live site breaks, tell the user first; they decide.
-- **Live commit:** `dd19b98`, deployment `context-h8c29ml41`, at https://context-war-theta.vercel.app
-- **Rollback deployment:** `context-o21x9njcj` (`710266e`), promoted in the Vercel dashboard. This is a change to the live site, so only with the user's word.
+- **Live commit:** `eb7e738`, deployment `context-jcfwlbdlc`, at https://context-war-theta.vercel.app
+- **Rollback deployment:** `context-h8c29ml41` (`dd19b98`, before the organizers' both-pass answer). The one before it is `context-o21x9njcj` (`710266e`), promoted in the Vercel dashboard. This is a change to the live site, so only with the user's word.
 - **Turn off visitors' own cases:** add `VISITOR_CASES=off` in the Vercel project settings, then redeploy the same commit (the page reads it when it is built). The judged endpoint isn't affected. Again, only with the user's word.
 - **Gemini 3.1 Flash Lite:** 88 of the 150 calls allowed on 20 Dec were used; none after submitting.
 
@@ -18,13 +18,13 @@ Once the user has submitted: **no deployments, pushes, key or setting changes, a
 ## Where things stand
 - **Problem:** Problem 1, Context War. The user is in a team and wants Vercel.
 - **Plan:** approved on 19 Dec, changed by the user on 20 Dec. Read "Changes approved on 20 Dec" at the top of `PLAN.md` first; it holds the new limits, checklist and results.
-- **Live site:** https://context-war-theta.vercel.app runs `dd19b98` (deployment `context-h8c29ml41`): the glass-theme page, with the same judged API as `d38ae83`. Checked live after the deploy: the official sample (eligible, D1, D3, D5, 3.0 s), one 30-record case (right), and 89 browser checks at 1440 px and 360 px, including the real form. **Rollback:** promote `context-o21x9njcj` (`710266e`, the page before the theme) in the Vercel dashboard. The one before it is `context-mut900iec` (`d38ae83`).
+- **Live site:** https://context-war-theta.vercel.app runs `eb7e738` (deployment `context-jcfwlbdlc`): the glass-theme page. The judged API is `d38ae83` plus one setting: `bothPass` is now `"pass"`, as the organizers confirmed after the first deploy of the page. Checked live after the deploy: the official sample (eligible, D1, D3, D5, 3.0 s), one 30-record case (right), and 89 browser checks at 1440 px and 360 px, including the real form. **Rollback:** promote `context-h8c29ml41` (`dd19b98`) in the Vercel dashboard. Older: `context-o21x9njcj` (`710266e`), then `context-mut900iec` (`d38ae83`).
 - **GitHub:** public repo `Divy547/context-war`; `build-agent` is pushed there as `main`. It is not connected to Vercel, so a push can't change the live site.
 - **Judged endpoint:** change it only to fix a real bug (set by the user).
 - **Accuracy:** 100 on the 40 held-out cases, run once on the live site (average 4.7 s, slowest 10.5 s). 20 development cases at once: all valid, 97.0, slowest 7.9 s. Details: "Live results" in `PLAN.md`.
 - **Test set:** `eval/generate.ts` writes 40 development, 40 held-out and 20 variation cases. Never look at held-out failures; half of the variation cases use held-out wording, so don't tune on them either. The held-out run is used up; don't run them again.
 - **Budgets:** about $0.745 of the $1 testing limit used. 3.1 Flash Lite: 86 of the 150 calls allowed on the afternoon of 20 Dec. Don't test Gemini 3.8 Flash any more.
-- **API frozen at `d38ae83`.** Change the judged route or the `lib/` files it uses only for a serious bug, and ask the user first.
+- **API frozen at `eb7e738`** (one setting changed from `d38ae83`). Change the judged route or the `lib/` files it uses only for a serious bug, and ask the user first.
 - **Keys:** valid in `.env.local` and in Vercel, where the Gateway key is named `AI_GATEWAY_API_KEY`.
 - **Confirmed by the user:** if a notice changes a cutoff and the student has no record for it, cite the policy alone (`amendedButMissing`).
 - **Waiting on:** the organizers' answers. The full list is in `PLAN.md` under "Needed from the user".

@@ -240,7 +240,7 @@ Build each one as a one-line switch in `lib/rules-config.ts`, so an organizer an
 
 | Case | Use this until confirmed | Waiting on |
 |---|---|---|
-| Two official values conflict, but both pass | `insufficient_info`, citing the final policy and both records | Organizers, in the WhatsApp group |
+| Two official values conflict, but both pass | **Confirmed by the organizers on 20 Dec:** the requirement is met; cite the final policy and either one of the two records (`bothPass: "pass"`, live as `eb7e738`) | Done |
 | One requirement is missing and another is in conflict | `insufficient_info`, citing the final policy and both conflicting records (chosen by the user) | Organizers, to confirm the records |
 | Only a draft policy exists | `insufficient_info`, citing the draft | Organizers, in the WhatsApp group |
 | The student fails a requirement, the policy allows an exemption, and no record mentions one for them | `ineligible`. If a record says the exemption is pending, `insufficient_info` | Not asked yet |
