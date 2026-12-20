@@ -158,9 +158,13 @@ export function isDrive(drive: string, text: string): boolean {
 export function isForAnotherDrive(drive: string, text: string): boolean {
   const first = tokens(drive).find((t) => !/^(?:the|drive|campus|placement)$/i.test(t));
   if (!first || tokens(text).some((t) => t.toLowerCase() === first.toLowerCase())) return false;
-  return [...text.matchAll(/\b(\p{Lu}[\p{L}\p{N}&'-]+)(?:'s)? (?:(?:campus|placement|recruitment|hiring) )?drive\b/gu)].some((m) => !ORDINARY.test(m[1]!));
+  // "TCG" is Tri Coast Grid.
+  const initials = tokens(drive).filter((t) => /^\p{Lu}/u.test(t) && !/^(?:drive|campus|placement)$/i.test(t)).map((t) => t[0]).join("");
+  if (initials.length > 1 && tokens(text).includes(initials)) return false;
+  return [...text.matchAll(/\b(\p{Lu}[\p{L}\p{N}&'-]+)(?:'s)? (?:(?:campus|placement|recruitment|hiring) )?drive\b/gu)].some((m) => !ORDINARY.test(m[1]!) && !TIME_OF_YEAR.test(m[1]!));
 }
 
+const TIME_OF_YEAR = /^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*$|day$|^(?:summer|winter|spring|autumn|monsoon)$/i;
 const ORDINARY = /^(?:new|next|need|near|note|notice|notes|now|no|not|nil|none|non|zero|final|first|all|any|open|order|official|office|old|online|one|only|our|other|current|common|campus|college|central|cell|general|institute|placement|policy|student|students|semester|senior|the|this|that|these|then|there|to|two|three|for|from|and|an|as|at|is|in|it|if|on|or|of|by|be|with|will|we|minimum|maximum|marks|must|may|department|dean|draft|drive|dear|date|exam|examination|every|each|eligibility|effective|engineering|transcript|training|registrar|record|records|revised|roll|result|results|requirement|criteria|criterion|cutoff|correction|circular|certificate|candidate|candidates|computer|civil|academic|active|applicants|attendance|amendment|announcement|approved|backlog|backlogs|batch|branch|board|bring|both|version|venue|valid|update|updated|undergraduate|university)$/i;
 const COMPANY_CONTEXT = /^(?:'s)?(?:\s+\p{Lu}[\p{L}]+)?\s+(?:(?:campus|placement|recruitment|hiring|drive|policy|notice|circular|update|internship|interview|pre-placement|offers?|requires?|wants?|criteria|eligibility)\b)/u;
 

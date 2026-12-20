@@ -33,3 +33,25 @@ export function fitScale(number: number, text: string, cutoff: Condition): numbe
   if (!percent && /\bc?gpa\b/i.test(text) && number <= 10 && cutoff.number! > 10) return null;
   return number;
 }
+
+/**
+ * A conversion rule written in a policy or an official record, such as "percentage = CGPA x 9.5"
+ * or "percentage = (CGPA - 0.75) x 10", as functions in both directions.
+ */
+export function conversionRule(text: string): { toPercent: (gpa: number) => number; toGpa: (percent: number) => number } | null {
+  if (/\b(?:no|not|never|cannot|won't)\b[^.;]{0,30}\bconver(?:t|sion)/i.test(text)) return null;
+  const n = "(\\d+(?:\\.\\d+)?)";
+  const times = "\\s*(?:\u00d7|x|\\*|times|multiplied by)\\s*";
+  const pct = "(?:(?:equivalent |aggregate )?percent(?:age)?|%)(?: marks| equivalent)?";
+  const gpa = "(?:the )?c?gpa";
+  const is = "\\s*(?:=|is|equals)\\s*(?:the )?";
+  const find = (pattern: string) => new RegExp(pattern, "i").exec(text);
+  const minus = find(`${pct}${is}\\(\\s*${gpa}\\s*[-\u2212\u2013]\\s*${n}\\s*\\)${times}${n}`);
+  const plain = minus ? null
+    : find(`${pct}${is}${gpa}${times}${n}`) ?? find(`multipl(?:y|ying) ${gpa} by ${n}`) ??
+      find(`${gpa}${is}${pct}\\s*(?:\u00f7|/|divided by)\\s*${n}`) ?? find(`divid(?:e|ing) (?:the )?${pct} by ${n}`);
+  const [less, factor] = minus ? [Number(minus[1]), Number(minus[2])] : [0, Number(plain?.[1] ?? 0)];
+  if (!factor) return null;
+  const round = (v: number) => Math.round(v * 1e4) / 1e4;
+  return { toPercent: (v) => round((v - less) * factor), toGpa: (v) => round(v / factor + less) };
+}

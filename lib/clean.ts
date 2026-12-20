@@ -2,8 +2,8 @@ import { branchLists, findBranches, isOpenEnded } from "./branches";
 import { findEffectiveDate, latestDate } from "./dates";
 import { isDrive, isForAnotherDrive, isOtherDrive, isOtherEdition, isPerson, person } from "./names";
 import { findField, parseTarget } from "./readers/rules";
-import type { CaseRequest, Condition, Facts, Rule } from "./schema";
-import { fitScale } from "./scales";
+import type { CaseRequest, Condition, Facts, Rule, StudentRecord } from "./schema";
+import { conversionRule, fitScale } from "./scales";
 import { allCleared, correctsCorrection, exemptionStatus, isCorrection, isFromOffice, isOfficialRecord, mayCorrect, refusesCorrection, replacesPolicy, saysPending } from "./sources";
 
 const isBranchField = (field: string) =>
@@ -129,10 +129,12 @@ export function cleanFacts(original: Facts, { question, documents }: CaseRequest
 
   // --- The same thing under different names
   const conditionList = [...facts.policies.flatMap((p) => p.rules), ...facts.notices.flatMap((n) => n.changes.flatMap((c) => c.rule ?? []))].flatMap((r) => r.any_of.flat());
+  // "A history of cleared backlogs is fine" bans nothing.
+  const harmless = /\b(?:fine|okay|ok|ignored|allowed|acceptable|don't (?:count|matter)|(?:do|does|will) not (?:count|matter))\b/i;
   const past = /\b(?:no|any|without|zero|nil)\s+(?:\w+\s+)?(?:history|past|previous)\b|\bcleared or (?:otherwise|not|uncleared|active)\b|\b(?:entire|whole) (?:degree|course|programme)\b|\bnever (?:had|failed)\b/i;
   const kindOf = (field: string) => findField(field.replace(/_/g, " "))?.name;
   for (const c of conditionList) {
-    if (c.op === "text" || kindOf(c.field) !== "active_backlogs" || !past.test(c.quote)) continue;
+    if (c.op === "text" || kindOf(c.field) !== "active_backlogs" || !past.test(c.quote) || harmless.test(c.quote)) continue;
     c.field = facts.records.find((r) => kindOf(r.field) === "backlog_history")?.field ?? "backlog_history";
     notes.push(`"${c.quote}" counts past backlogs, not only active ones.`);
   }
@@ -206,9 +208,32 @@ export function cleanFacts(original: Facts, { question, documents }: CaseRequest
   }
 
   // --- Marks on a different scale from the cutoff
+  const converted = new Set<object>();
   const cutoffs = [...facts.policies.flatMap((p) => p.rules), ...facts.notices.flatMap((n) => n.changes.flatMap((c) => c.rule ?? []))]
     .flatMap((r) => r.any_of.flat()).filter((c) => c.op !== "text" && c.number !== null);
+  // --- A conversion rule in the policy or an official record. Without one, the two scales are never compared.
+  const ruleDoc = [...facts.policies.filter((p) => p.is_target && p.status === "final").map((p) => p.doc), ...documents.filter((d) => isOfficialRecord(d.text)).map((d) => d.id)]
+    .find((id) => conversionRule(text(id)) !== null);
+  const convert = ruleDoc === undefined ? null : conversionRule(text(ruleDoc));
+  const gpaField = (field: string) => /^c?gpa\b/i.test(field.replace(/_/g, " "));
+  const percentField = (field: string) => /^(?:(?:aggregate|overall|degree|graduation|ug|btech|academic)[ _])*(?:percentage|percent|aggregate|marks)(?:[ _](?:marks|percentage|percent))?$/i.test(field);
+  for (const r of facts.records as StudentRecord[]) {
+    if (!convert || !r.is_target || r.kind !== "value" || r.number === null) continue;
+    const gpaCut = cutoffs.find((c) => gpaField(c.field));
+    const percentCut = cutoffs.find((c) => percentField(c.field));
+    const isPercent = r.number > 10 && (gpaField(r.field) || percentField(r.field)) && /%|per ?cent|aggregate/i.test(text(r.doc));
+    const isGpa = r.number <= 10 && gpaField(r.field);
+    const to = isPercent && gpaCut && !percentCut ? { field: gpaCut.field, number: convert.toGpa(r.number) }
+      : isGpa && percentCut && !gpaCut ? { field: percentCut.field, number: convert.toPercent(r.number) } : null;
+    // A value stated on the cutoff's own scale needs no conversion.
+    if (!to || facts.records.some((o) => o !== r && o.is_target && o.official && o.kind === "value" && (isPercent ? gpaField(o.field) && o.number !== null && o.number <= 10 : percentField(o.field)))) continue;
+    notes.push(`${r.doc} converts to ${to.number} by the rule in ${ruleDoc}.`);
+    Object.assign(r, to);
+    if (ruleDoc !== r.doc && !facts.policies.some((p) => p.doc === ruleDoc)) r.uses = ruleDoc;
+    converted.add(r);
+  }
   for (const r of facts.records) {
+    if (converted.has(r)) continue;
     const same = cutoffs.filter((c) => c.field.toLowerCase() === r.field.toLowerCase());
     if (r.kind !== "value" || r.number === null || same.length === 0) continue;
     const fits = same.map((c) => fitScale(r.number!, text(r.doc), c));
@@ -252,7 +277,10 @@ export function cleanFacts(original: Facts, { question, documents }: CaseRequest
       change.replaces = old.id;
       const listed = change.rule.any_of.flat().flatMap((c) => allowedBranches(c)!);
       const kept = old.any_of.flat().flatMap((c) => allowedBranches(c)!).some((b) => listed.includes(b));
-      if (kept || !/\b(?:also|additional(?:ly)?|in addition|as well|too|extend(?:s|ed)?|widen(?:s|ed)?|add(?:s|ed)?|includ(?:e|es|ed|ing))\b/i.test(text(n.doc))) continue;
+      const said = text(n.doc);
+      const widens = /\b(?:also|additional(?:ly)?|in addition|as well|too)\b/i.test(said)
+        || (/\b(?:extended to|widened to|add(?:s|ed)|to include|now includes?)\b/i.test(said) && !/\b(?:only|instead)\b/i.test(said));
+      if (kept || !widens || /\bno longer\b/i.test(said)) continue;
       change.rule.any_of = [...structuredClone(old.any_of), ...change.rule.any_of];
       notes.push(`${n.doc} adds to the branches the policy accepts.`);
     }

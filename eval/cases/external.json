@@ -1,0 +1,416 @@
+[
+ {
+  "case_id": "EXT-01",
+  "type": "eligible: external",
+  "why": "The final policy applies, and Niharika meets the branch and batch requirements, has exactly the inclusive 7.50 CGPA cutoff, and has no active backlogs.",
+  "question": "Based only on these records, does Niharika Sen (student ID AE26CSE114) qualify for the Nexora Systems Ltd. 2027 campus placement drive? The application was submitted on 22 August 2026.",
+  "documents": [
+   {
+    "id": "CHAT-8A",
+    "text": "WhatsApp, CSE placement group: Guys Nexora is taking almost everyone this year. Just make sure your profile is complete."
+   },
+   {
+    "id": "NX2025-POL",
+    "text": "Nexora Systems Ltd. Campus Recruitment Policy 2025: For the 2026 graduating batch, minimum overall CGPA 6.50. This notice applies only to the 2025-26 recruitment cycle."
+   },
+   {
+    "id": "REG/AE/114",
+    "text": "Registrar's Office — Enrollment Certificate. Student: Niharika Sen. University ID: AE26CSE114. Programme: B.Tech, Computer Science and Engineering. Current graduating batch: 2027. Status: Enrolled."
+   },
+   {
+    "id": "S6-MARKS-TBL",
+    "text": "Examination portal extract: AE26CSE114 | Niharika Sen | Semester VI | SGPA: 8.80 | Result: Declared. This row displays semester performance only."
+   },
+   {
+    "id": "NX27-DRAFT-2",
+    "text": "DRAFT — Nexora Systems Campus Drive 2027. Proposed criteria: overall CGPA 7.00 or above; CSE, IT, ECE and EEE; no active backlogs. Subject to approval. Not for circulation as a final policy."
+   },
+   {
+    "id": "FIN-88",
+    "text": "Accounts Department receipt: AE26CSE114, Niharika Sen. Semester fee payment for 2026-27 received in full on 12 August 2026."
+   },
+   {
+    "id": "MAIL-TPO-211",
+    "text": "From: Placement Office <placements@abes-example.edu> To: Niharika Sen. Subject: Nexora registration. Your campus drive registration form has been received. Registration confirmation does not constitute an eligibility approval."
+   },
+   {
+    "id": "NX27-FINAL-01",
+    "text": "NEXORA SYSTEMS LTD. — CAMPUS RECRUITMENT POLICY NS-27. FINAL, approved by Head of Talent Acquisition on 14 August 2026. For the 2027 graduating batch, eligible programmes are B.Tech CSE, IT and ECE. The student's overall cumulative CGPA on the latest declared official result must be at least 7.50/10; 7.50 is inclusive. The student must have zero active backlogs on the application date. Previously cleared backlogs do not count. Semester SGPA is not a substitute for overall CGPA. This final policy supersedes draft NX27-DRAFT-2 and all earlier Nexora campus-drive notices. These are the complete academic eligibility conditions for registration."
+   },
+   {
+    "id": "SCAN-FORM-114",
+    "text": "Scanned placement application, handwritten section: Name — Niharika Sen; Roll No. — AE26CSE114; Branch — CSE; Expected passing year — 2027; Self-reported CGPA — 8.80. Student declaration: Details entered by applicant."
+   },
+   {
+    "id": "ATT-CSE18",
+    "text": "Department attendance summary: AE26CSE114, Niharika Sen, CSE-18. Attendance in Semester VI: 86%. Compiled for internal academic monitoring."
+   },
+   {
+    "id": "CHAT-41",
+    "text": "Casual message: Someone said Nexora reduced the CGPA cutoff to 7.0. Not sure if it is true, please check with TPO."
+   },
+   {
+    "id": "EXAM-CGPA-114",
+    "text": "Office of the Controller of Examinations — Final Consolidated Result. Student: Niharika Sen. University ID: AE26CSE114. Latest declared semester: VI. Overall cumulative CGPA: 7.50/10. Semester VI SGPA: 8.80. Result status: Final and verified. Issued 18 August 2026."
+   },
+   {
+    "id": "ERP-BL-114",
+    "text": "Academic ERP — Official Backlog Status Certificate. Student: Niharika Sen, AE26CSE114. Status as of 22 August 2026: ZERO ACTIVE BACKLOGS. Two earlier backlog entries, Semester II and Semester III, were cleared in June 2025 and December 2025 respectively. Current status: Clear."
+   },
+   {
+    "id": "ROSTER-NI-204",
+    "text": "Department student directory row: Niharika Sain | AE26CSE141 | B.Tech IT | Graduating batch 2027. This is a separate student record."
+   },
+   {
+    "id": "LAB-NOTE-21",
+    "text": "Department notice: Computer laboratories will remain closed on 24 August from 2 PM to 4 PM for network maintenance."
+   },
+   {
+    "id": "BLOG-77",
+    "text": "Unofficial placement blog post: 'Nexora Systems 2027 eligibility — CGPA around 7 should be enough.' Post contains no company approval or document reference."
+   },
+   {
+    "id": "PAY-300",
+    "text": "Library payment receipt: Niharika Sen, AE26CSE114. Library late-return charge settled on 6 August 2026."
+   },
+   {
+    "id": "CORR-017",
+    "text": "Controller of Examinations — Correction Notice. Student: Niharika Sain, University ID AE26CSE141. A name spelling error in the Semester VI record has been corrected. This notice concerns AE26CSE141 only."
+   },
+   {
+    "id": "TPO-MAIL-06",
+    "text": "From: Assistant Training and Placement Officer. To: Student applicants. Please rely on the final company-approved eligibility policy. Drafts and forwarded messages should not be used to determine eligibility."
+   },
+   {
+    "id": "EVENT-APR-07",
+    "text": "Participation certificate: Niharika Sen, AE26CSE114, attended the inter-college technical symposium on 7 April 2026."
+   },
+   {
+    "id": "TBL-PLAC-2027",
+    "text": "Placement registration export: AE26CSE114 | Niharika Sen | CSE | 2027 batch | Nexora Systems | Form received. The export tracks registration and does not certify academic eligibility."
+   },
+   {
+    "id": "MAIL-APP-09",
+    "text": "From: Niharika Sen. To: Placement Office. Subject: Nexora application submitted. I have completed the online application and uploaded my latest result. Please confirm that the form was received."
+   },
+   {
+    "id": "NX-INT-2026",
+    "text": "Nexora Systems Ltd. Internship brochure, Summer 2026: Separate internship programme for students graduating in 2028. Internship screening requirements are not the NS-27 campus recruitment policy."
+   },
+   {
+    "id": "10TH-BOARD-114",
+    "text": "School document verification entry: Niharika Sen, AE26CSE114. Class X certificate verified by the college admission office."
+   },
+   {
+    "id": "HOSTEL-26-99",
+    "text": "Hostel office note: Niharika Sen has submitted the hostel room handover form for the semester break."
+   },
+   {
+    "id": "MSG-ELIG-900",
+    "text": "Student group message: The form asks whether we are eligible. Just select 'eligible' so the company does not reject the application automatically."
+   },
+   {
+    "id": "SLOT-NS27-41",
+    "text": "Nexora Systems campus drive schedule: Online pre-placement talk scheduled for 27 August 2026. Attendance details will be shared with registered applicants."
+   },
+   {
+    "id": "FAQ-DRAFT-OLD",
+    "text": "Unapproved FAQ attached to an early planning email: 'Proposed Nexora CGPA requirement: 7.00.' Footer reads: Internal draft — awaiting company approval."
+   },
+   {
+    "id": "ALUMNI-11",
+    "text": "Alumni note: I joined Nexora three years ago. The hiring process and eligibility conditions can change each year, so do not rely on my old batch's criteria."
+   },
+   {
+    "id": "SYS-LOG-114",
+    "text": "Placement portal audit log: Application ID NX27-114; student ID AE26CSE114; applicant Niharika Sen; submitted 22 August 2026 at 10:42 IST; status: Received."
+   }
+  ],
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    [
+     "NX27-FINAL-01",
+     "REG/AE/114",
+     "EXAM-CGPA-114",
+     "ERP-BL-114"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXT-02",
+  "type": "ineligible: external",
+  "why": "The official correction replaces the earlier result and establishes a 7.49 CGPA, below the final policy's 7.50 cutoff; the missing backlog status cannot change the disqualification.",
+  "question": "Based only on these records, does Niharika Sen (student ID AE26CSE114) qualify for the Nexora Systems Ltd. 2027 campus placement drive? The application was submitted on 22 August 2026.",
+  "documents": [
+   {
+    "id": "NX27-WA-04",
+    "text": "Placement group message: Niharika's form is submitted. Her CGPA is close to the cutoff, but I think she should be fine. Anyway, the company will decide."
+   },
+   {
+    "id": "NX27-DRAFT-2",
+    "text": "DRAFT — Nexora Systems Campus Drive 2027. Proposed criteria: overall CGPA 7.00 or above; CSE, IT, ECE and EEE; no active backlogs. Subject to approval. Not for circulation as a final policy."
+   },
+   {
+    "id": "REG/AE/114",
+    "text": "Registrar's Office — Enrollment Certificate. Student: Niharika Sen. University ID: AE26CSE114. Programme: B.Tech, Computer Science and Engineering. Current graduating batch: 2027. Status: Enrolled."
+   },
+   {
+    "id": "S6-MARKS-TBL",
+    "text": "Examination portal extract: AE26CSE114 | Niharika Sen | Semester VI | SGPA: 8.80 | Result: Declared. This row displays semester performance only."
+   },
+   {
+    "id": "EXAM-CGPA-114-OLD",
+    "text": "Office of the Controller of Examinations — Final Consolidated Result initially issued 18 August 2026. Student: Niharika Sen. University ID: AE26CSE114. Latest declared semester: VI. Overall cumulative CGPA: 7.50/10. This result was subsequently subject to an official correction notice."
+   },
+   {
+    "id": "FIN-88",
+    "text": "Accounts Department receipt: AE26CSE114, Niharika Sen. Semester fee payment for 2026-27 received in full on 12 August 2026."
+   },
+   {
+    "id": "NX27-FINAL-01",
+    "text": "NEXORA SYSTEMS LTD. — CAMPUS RECRUITMENT POLICY NS-27. FINAL, approved by Head of Talent Acquisition on 14 August 2026. For the 2027 graduating batch, eligible programmes are B.Tech CSE, IT and ECE. The student's overall cumulative CGPA on the latest declared official result must be at least 7.50/10; 7.50 is inclusive. The student must have zero active backlogs on the application date. Previously cleared backlogs do not count. Semester SGPA is not a substitute for overall CGPA. This final policy supersedes draft NX27-DRAFT-2 and all earlier Nexora campus-drive notices. These are the complete academic eligibility conditions for registration."
+   },
+   {
+    "id": "CORR-EXAM-114",
+    "text": "OFFICE OF THE CONTROLLER OF EXAMINATIONS — OFFICIAL CORRECTION NOTICE CR-114/21, issued 21 August 2026. Student: Niharika Sen. University ID: AE26CSE114. Correction to the Semester VI final consolidated result: overall cumulative CGPA is 7.49/10, not 7.50/10. The corrected value is effective for the result applicable on 22 August 2026 and replaces the earlier result EXAM-CGPA-114-OLD. No other result fields are changed. Digitally signed by the Controller of Examinations."
+   },
+   {
+    "id": "ERP-STATUS-114",
+    "text": "Academic ERP status panel: AE26CSE114, Niharika Sen. Backlog information as at 22 August 2026: Synchronisation pending. A certified active-backlog status has not yet been generated."
+   },
+   {
+    "id": "MAIL-TPO-211",
+    "text": "From: Placement Office <placements@abes-example.edu> To: Niharika Sen. Subject: Nexora registration. Your campus drive registration form has been received. Registration confirmation does not constitute an eligibility approval."
+   },
+   {
+    "id": "ROSTER-NI-204",
+    "text": "Department student directory row: Niharika Sain | AE26CSE141 | B.Tech IT | Graduating batch 2027. This is a separate student record."
+   },
+   {
+    "id": "TPO-CHAT-19",
+    "text": "Casual message from a class representative: Bro, I saw the spreadsheet before the result update. It showed 7.50 for Niharika. Maybe the ERP will update soon."
+   },
+   {
+    "id": "HOSTEL-26-99",
+    "text": "Hostel office note: Niharika Sen has submitted the hostel room handover form for the semester break."
+   },
+   {
+    "id": "SCAN-FORM-114",
+    "text": "Scanned placement application, handwritten section: Name — Niharika Sen; Roll No. — AE26CSE114; Branch — CSE; Expected passing year — 2027; Self-reported CGPA — 8.80. Student declaration: Details entered by applicant."
+   },
+   {
+    "id": "NX-INT-2026",
+    "text": "Nexora Systems Ltd. Internship brochure, Summer 2026: Separate internship programme for students graduating in 2028. Internship screening requirements are not the NS-27 campus recruitment policy."
+   },
+   {
+    "id": "PAY-300",
+    "text": "Library payment receipt: Niharika Sen, AE26CSE114. Library late-return charge settled on 6 August 2026."
+   },
+   {
+    "id": "TBL-PLAC-2027",
+    "text": "Placement registration export: AE26CSE114 | Niharika Sen | CSE | 2027 batch | Nexora Systems | Form received. The export tracks registration and does not certify academic eligibility."
+   },
+   {
+    "id": "EMAIL-EXAM-31",
+    "text": "From: Examination Helpdesk. To: Student. Your request for a consolidated result copy has been received. Please use the latest digitally signed result or correction issued by the Controller of Examinations."
+   },
+   {
+    "id": "CORR-NI-SAIN-04",
+    "text": "Controller of Examinations correction: Student Niharika Sain, university ID AE26CSE141. Correction relates to a spelling mismatch in her personal details. It does not concern Niharika Sen or AE26CSE114."
+   },
+   {
+    "id": "ATT-CSE18",
+    "text": "Department attendance summary: AE26CSE114, Niharika Sen, CSE-18. Attendance in Semester VI: 86%. Compiled for internal academic monitoring."
+   },
+   {
+    "id": "EVENT-APR-07",
+    "text": "Participation certificate: Niharika Sen, AE26CSE114, attended the inter-college technical symposium on 7 April 2026."
+   },
+   {
+    "id": "BLOG-77",
+    "text": "Unofficial placement blog post: 'Nexora Systems 2027 eligibility — CGPA around 7 should be enough.' Post contains no company approval or document reference."
+   },
+   {
+    "id": "SYS-LOG-114",
+    "text": "Placement portal audit log: Application ID NX27-114; student ID AE26CSE114; applicant Niharika Sen; submitted 22 August 2026 at 10:42 IST; status: Received."
+   },
+   {
+    "id": "10TH-BOARD-114",
+    "text": "School document verification entry: Niharika Sen, AE26CSE114. Class X certificate verified by the college admission office."
+   },
+   {
+    "id": "SLOT-NS27-41",
+    "text": "Nexora Systems campus drive schedule: Online pre-placement talk scheduled for 27 August 2026. Attendance details will be shared with registered applicants."
+   },
+   {
+    "id": "FAQ-DRAFT-OLD",
+    "text": "Unapproved FAQ attached to an early planning email: 'Proposed Nexora CGPA requirement: 7.00.' Footer reads: Internal draft — awaiting company approval."
+   },
+   {
+    "id": "LIB-ISSUE-09",
+    "text": "Library circulation system: Niharika Sen returned the borrowed reference book on 19 August 2026."
+   },
+   {
+    "id": "MSG-ELIG-900",
+    "text": "Student group message: The form asks whether we are eligible. Just select 'eligible' so the company does not reject the application automatically."
+   },
+   {
+    "id": "MAIL-HR-RECEIPT",
+    "text": "Automated Nexora recruitment email: Your application has been received successfully. This is an acknowledgement of submission and is not a confirmation that you satisfy the eligibility criteria."
+   },
+   {
+    "id": "ALUMNI-11",
+    "text": "Alumni note: I joined Nexora three years ago. The hiring process and eligibility conditions can change each year, so do not rely on my old batch's criteria."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "NX27-FINAL-01",
+     "CORR-EXAM-114"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXT-03",
+  "type": "insufficient_info: external",
+  "why": "The final policy and all non-CGPA requirements are established, but two equally authoritative final examination statements give conflicting overall CGPAs on opposite sides of the cutoff.",
+  "question": "Does Ishaan Rao (student ID BK26ECE052) qualify for the BlueKite Analytics Ltd. 2027 campus placement drive? His application date is 19 December 2026. Determine the answer using the applicable company policy and the supplied records.",
+  "documents": [
+   {
+    "id": "wapp-223",
+    "text": "WhatsApp, ECE group: Ishaan is probably through. Someone from the exam cell told me his CGPA is above seven. Don't quote me on that."
+   },
+   {
+    "id": "BK-2025-ELIG",
+    "text": "BlueKite Analytics Campus Policy 2025-26: Minimum CGPA 6.50 for the 2026 graduating batch. This document is limited to that recruitment cycle."
+   },
+   {
+    "id": "REG-ECE-052",
+    "text": "Registrar's Office — Student Status Certificate. Name: Ishaan Rao. University ID: BK26ECE052. Programme: B.Tech Electronics and Communication Engineering. Graduating batch: 2027. Enrollment status: Active."
+   },
+   {
+    "id": "COE-FINAL-EXTRACT-A",
+    "text": "OFFICE OF THE CONTROLLER OF EXAMINATIONS — FINAL CONSOLIDATED MARKS STATEMENT. Student: Ishaan Rao. University ID: BK26ECE052. Overall cumulative CGPA: 6.98/10. Status: Final. Issued 18 December 2026. Certified by the Controller of Examinations. No correction or supersession notation appears on this statement."
+   },
+   {
+    "id": "CCA-2026-17",
+    "text": "Academic Records Office — Backlog Status Register. Student: Ishaan Rao, BK26ECE052. Status date: 19 December 2026. Active backlog count: 0. Previous supplementary papers, if any, are recorded as cleared. Register certified by the Deputy Registrar (Academic Records)."
+   },
+   {
+    "id": "EMAIL-PLAC-08",
+    "text": "From: Placement Cell. To: Ishaan Rao. Subject: BlueKite application receipt. Your application has been recorded in the placement portal. The receipt does not certify that the company's eligibility conditions have been met."
+   },
+   {
+    "id": "BK27-FINAL",
+    "text": "BLUEKITE ANALYTICS LTD. — CAMPUS RECRUITMENT POLICY BK-27. FINAL POLICY, approved by the company's University Hiring Manager on 10 December 2026. Eligible applicants must be from the 2027 graduating batch and enrolled in B.Tech ECE or Electrical Engineering. The latest declared official overall cumulative CGPA must be at least 7.00/10, inclusive. Applicants must have zero active backlogs on the application date. Semester SGPA does not replace overall CGPA. This final policy supersedes draft BK27-DRAFT and all earlier BlueKite campus recruitment notices. These are the complete academic eligibility conditions for the drive."
+   },
+   {
+    "id": "COE-FINAL-EXTRACT-B",
+    "text": "OFFICE OF THE CONTROLLER OF EXAMINATIONS — FINAL CONSOLIDATED MARKS STATEMENT. Student: Ishaan Rao. University ID: BK26ECE052. Overall cumulative CGPA: 7.04/10. Status: Final. Issued 18 December 2026. Certified by the Controller of Examinations. No correction or supersession notation appears on this statement."
+   },
+   {
+    "id": "SCAN-APP-052",
+    "text": "Scanned placement application: Name — Ishaan Rao; ID — BK26ECE052; Branch — ECE; Passing batch — 2027. Applicant-entered CGPA field: 7.1. Declaration: Values entered by student and not independently verified by this form."
+   },
+   {
+    "id": "ATTN-52",
+    "text": "Attendance export: BK26ECE052 | Ishaan Rao | ECE | Semester VII attendance 91%. Generated for departmental review."
+   },
+   {
+    "id": "MSG-COUNSEL",
+    "text": "Casual message: I heard BlueKite is flexible with CGPA if the student has good projects. Better not worry about the number."
+   },
+   {
+    "id": "TBL-SEM5",
+    "text": "Semester V result table: BK26ECE052 | Ishaan Rao | SGPA 8.10 | Result declared. This is a semester-specific grade, not the overall cumulative CGPA."
+   },
+   {
+    "id": "DRAFT-BK27",
+    "text": "DRAFT — BlueKite Analytics 2027 campus drive. Proposed minimum CGPA 6.75. Branches and final conditions awaiting company confirmation. Not an approved recruitment policy."
+   },
+   {
+    "id": "ROSTER-ISE-055",
+    "text": "Department roster row: Ishan Rao | BK26ISE055 | B.Tech Information Science | Graduating batch 2027. This is a different student from Ishaan Rao, BK26ECE052."
+   },
+   {
+    "id": "NOC-052",
+    "text": "Student office note: Ishaan Rao, BK26ECE052, has collected a bonafide certificate for a scholarship application."
+   },
+   {
+    "id": "BLOG-BK-9",
+    "text": "Student-maintained placement tracker: BlueKite usually accepts students with a CGPA near seven. Tracker is based on student submissions and is not a company policy or examination record."
+   },
+   {
+    "id": "PAY-REC-09",
+    "text": "Fee counter receipt: Ishaan Rao, BK26ECE052. Tuition installment received on 2 December 2026."
+   },
+   {
+    "id": "EXAM-SGPA-052",
+    "text": "Examination portal: Ishaan Rao | BK26ECE052 | Semester VI SGPA 7.88 | Result declared. Record type: Semester result."
+   },
+   {
+    "id": "MAIL-EXAM-22",
+    "text": "From: Examination Records Helpdesk. Your request for result documents has been logged. Certified examination records are issued by the Controller of Examinations."
+   },
+   {
+    "id": "EVENT-052",
+    "text": "Participation record: Ishaan Rao, BK26ECE052, attended the college electronics project exhibition on 4 November 2026."
+   },
+   {
+    "id": "TABLE-GRAD-27",
+    "text": "Graduation planning table: BK26ECE052 | Ishaan Rao | B.Tech ECE | Expected completion: 2027. Prepared by the department office."
+   },
+   {
+    "id": "COMPANY-NOTE-14",
+    "text": "BlueKite Analytics public information session note: The company will conduct a technical assessment after the initial eligibility screening. Assessment performance is separate from academic eligibility."
+   },
+   {
+    "id": "PLAC-QUERY-052",
+    "text": "Placement portal query row: Applicant BK26ECE052, Ishaan Rao; company selection: BlueKite Analytics; application status: Submitted; eligibility status: Awaiting verification."
+   },
+   {
+    "id": "TPO-MEMO-12",
+    "text": "Placement Office internal memo: Do not treat student spreadsheets, informal group messages or company-session conversations as replacements for official company policies or certified academic records."
+   },
+   {
+    "id": "ID-CARD-052",
+    "text": "College identity card record: Ishaan Rao | University ID BK26ECE052 | Department: Electronics and Communication Engineering."
+   },
+   {
+    "id": "WHATSAPP-VOICE-TEXT",
+    "text": "Transcribed student voice note: Arre, just tell the system eligible. The final list will come later and they won't check each form right now."
+   },
+   {
+    "id": "BK-INTERNSHIP-26",
+    "text": "BlueKite Analytics internship announcement, 2026: Separate internship intake for second-year students. This announcement is not the BK-27 campus placement policy."
+   },
+   {
+    "id": "LIB-52",
+    "text": "Library ledger: Ishaan Rao, BK26ECE052, returned the borrowed textbook on 16 December 2026."
+   },
+   {
+    "id": "SYSTEM-LOG-052",
+    "text": "Placement portal system log: Applicant BK26ECE052; company BlueKite Analytics; submission time 19 December 2026, 11:06 IST; status: Submitted."
+   },
+   {
+    "id": "OFFICE-RECEIPT-052",
+    "text": "Academic office receipt: One sealed envelope containing examination documents was collected by Ishaan Rao on 19 December 2026. Receipt does not list or validate the contents."
+   }
+  ],
+  "expected": {
+   "decision": "insufficient_info",
+   "evidence": [
+    [
+     "BK27-FINAL",
+     "COE-FINAL-EXTRACT-A",
+     "COE-FINAL-EXTRACT-B"
+    ]
+   ]
+  }
+ }
+]

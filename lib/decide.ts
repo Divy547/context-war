@@ -67,6 +67,9 @@ function judge(condition: Condition, record: StudentRecord): "pass" | "fail" | "
   return passes === fails ? "unclear" : passes ? "pass" : "fail";
 }
 
+/** What to cite for a record: itself, and the conversion rule its value relies on. */
+const cited = (r: StudentRecord) => (r.uses ? [r.doc, r.uses] : [r.doc]);
+
 const sameValue = (a: StudentRecord, b: StudentRecord) =>
   a.number !== null && b.number !== null ? a.number === b.number : key(a.text ?? "") === key(b.text ?? "");
 
@@ -160,11 +163,11 @@ export function decide(facts: Facts, config: RulesConfig = RULES): Verdict | nul
     const passing = judged.filter((j) => j.result === "pass").map((j) => j.record);
     const failing = judged.filter((j) => j.result === "fail").map((j) => j.record);
     const conflict = (pairs: StudentRecord[][]): Outcome => ({
-      status: "unknown", gap: "conflict", proofs: pairs.map((pair) => pair.map((r) => r.doc)),
+      status: "unknown", gap: "conflict", proofs: pairs.map((pair) => distinct(pair.flatMap(cited))),
     });
     const differing = (list: StudentRecord[]) =>
       list.flatMap((a, i) => list.slice(i + 1).filter((b) => a.doc !== b.doc && !sameValue(a, b)).map((b) => [a, b]));
-    const single = (list: StudentRecord[]) => list.map((r) => [r.doc]);
+    const single = (list: StudentRecord[]) => list.map(cited);
 
     if (passing.length > 0 && failing.length > 0) {
       // A conflict needs two records with different values. Otherwise only the reading is unclear.

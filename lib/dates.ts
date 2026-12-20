@@ -18,6 +18,9 @@ export function findDate(text: string): string | null {
  * academic year runs from July to June.
  */
 export function latestDate(text: string): { value: string; hasYear: boolean } | null {
+  // The day of the drive says nothing about when a record was issued.
+  const issued = text.replace(new RegExp(`\\b(?:drive(?: (?:day|date))?|held|scheduled|visit\\w*|deadline|before|by|until|till|effective|with effect)\\b[\\s:,-]*(?:(?:is|on|for|from|will be|to be)\\s+)*(?:${DATE})`, "gi"), " ");
+  if (issued !== text && latestDate(issued)) return latestDate(issued);
   const full: string[] = [];
   const short: string[] = [];
   const two = (n: string) => n.padStart(2, "0");

@@ -49,7 +49,7 @@ const file = `eval/.cache/bench-${mode}-${Date.now()}.json`;
 mkdirSync("eval/.cache", { recursive: true });
 
 const [groupFile, picked] = group.split(":");
-const FRESH = /^(?:fresh|hard|extra)/.test(group)
+const FRESH = /^(?:fresh|hard|extra|external)/.test(group)
   ? (JSON.parse(readFileSync(`eval/cases/${groupFile}.json`, "utf8")) as Case[]).filter((c, i) => !picked || picked.split(",").includes(String(i + 1)))
   : [];
 /** One line per Gemini call, to keep within the day's limit for testing. */

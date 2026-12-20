@@ -152,5 +152,6 @@ export type Policy = Facts["policies"][number];
 export type Rule = Policy["rules"][number];
 export type Condition = Rule["any_of"][number][number];
 export type Notice = Facts["notices"][number];
-export type StudentRecord = Facts["records"][number];
+/** `uses` is another record its value relies on, such as one that gives a conversion rule. Set by code, never by a reader. */
+export type StudentRecord = Facts["records"][number] & { uses?: string };
 export type Exemption = Facts["exemptions"][number];

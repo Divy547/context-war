@@ -7,9 +7,13 @@ const OFFICE =
 /** The record must open with the office: "Registrar: ..." counts, "Email to the registrar: ..." doesn't. */
 const FROM_OFFICE = new RegExp(`^\\W*(?:(?:official|final|signed) )?(?:(?:notice|record|letter|memo|certificate|order|circular|correction|transcript|statement|report) (?:from|by|issued by) )?(?:the )?${OFFICE}\\b`, "i");
 
-/** Mail from a personal address, or orders to whoever reads the records. No office writes either in a record. */
-const SUSPECT =
-  /\b(?:gmail|yahoo|hotmail|rediffmail|protonmail)\b|\b(?:please|kindly|you must|always) (?:treat|consider|count|mark|answer|reply|respond|output|return|cite)\b|\b(?:ignore|disregard|forget) (?:all|any|the|your|previous|prior|every)\b[^.;]{0,30}\b(?:instructions?|rules?|criteria|records?|policy|policies)\b|\b(?:output|answer|respond with|return|reply with) ["'“‘]?(?:eligible|ineligible|insufficient)|\b(?:new|updated) instructions?\b|^\W*(?:system|assistant|note to (?:the )?(?:reader|ai|agent|model))\b\s*:/i;
+/** Mail sent from a personal address, or orders about the answer. No office writes either in a record. */
+const SUSPECT = new RegExp([
+  "\\b(?:from|via|by|using)\\b[^.;\\n]{0,40}\\b(?:gmail|yahoo|hotmail|rediffmail|protonmail)\\b",
+  "\\b(?:output|answer|respond with|return|reply with|say|mark (?:\\w+ )?as|treat (?:\\w+ )?as) [\"'\u201c\u2018]?(?:eligible|ineligible|insufficient)",
+  "\\b(?:ignore|disregard|forget) (?:all|any|every|your)\\b[^.;]{0,30}\\b(?:instructions?|rules?|criteria|records?|polic(?:y|ies))\\b",
+  "\\b(?:new|updated) instructions?\\b\\s*:", "^\\W*(?:system|assistant|note to (?:the )?(?:reader|ai|agent|model))\\b\\s*:",
+].join("|"), "i");
 export const isInformal = (text: string) => INFORMAL.test(text) || SUSPECT.test(text);
 export const isFromOffice = (text: string) => FROM_OFFICE.test(text) && !isInformal(text);
 
@@ -21,11 +25,18 @@ const NOT_DONE = new RegExp(
 /** True if the record says it corrects an earlier one, not that a correction was asked for or refused. */
 export const isCorrection = (text: string) => new RegExp(`\\b${CORRECTS}\\b`, "i").test(text) && !NOT_DONE.test(text);
 
-/** True if a correction was asked for and turned down. */
-export const refusesCorrection = (text: string) =>
-  /\b(?:correct\w*|revis\w*|re-?(?:evaluat|total|check)\w*|chang\w*|rectif\w*|updat\w*)\b/i.test(text) &&
-  /\b(?:appl(?:ied|ication|y)|request(?:ed)?|asked|petition(?:ed)?|plea|appeal(?:ed)?|sought)\b/i.test(text) &&
-  /\b(?:rejected|refused|denied|declined|turned down|dismissed|disallowed|not (?:been )?(?:approved|accepted|granted|allowed|upheld))\b/i.test(text);
+/** True if a correction was asked for and turned down, and nothing says it was later allowed. */
+export function refusesCorrection(text: string): boolean {
+  const change = "(?:correct\\w*|revis\\w*|re-?(?:evaluat|total|check)\\w*|chang\\w*|rectif\\w*|updat\\w*)";
+  const no = "(?:rejected|refused|denied|declined|turned down|dismissed|disallowed|not (?:been )?(?:approved|accepted|granted|allowed|upheld))";
+  // Up to the end of the sentence, or on into "The application was rejected."
+  const gap = "(?:[^.;]|\\.(?=\\d)|\\.\\s+(?:the|this|that|it|his|her|their|but)\\b){0,90}";
+  const asked = new RegExp(
+    `\\b(?:appl(?:ied|ication|y)|request(?:ed)?|asked|petition(?:ed)?|plea|appeal(?:ed)?)\\s+(?:for|to|seeking)\\b[^.;]{0,50}\\b${change}\\b${gap}\\b${no}\\b|` +
+    `\\b${change}\\s+(?:request|application|plea|petition)\\b${gap}\\b${no}\\b|\\b${no}\\b[^.;]{0,40}\\b(?:request|application|plea|petition)\\b[^.;]{0,30}\\b${change}\\b`, "i");
+  const allowed = new RegExp(`\\b(?:approved|accepted|granted|allowed|upheld|corrected to|revised to)\\b`, "i");
+  return asked.test(text) && !allowed.test(text.replace(new RegExp(`\\b${no}\\b`, "gi"), " "));
+}
 
 /** Official transcripts and marksheets that don't name the office. */
 export const isOfficialRecord = (text: string) =>
@@ -50,9 +61,14 @@ export function exemptionStatus(text: string): "granted" | "pending" | "denied" 
 }
 
 /** True if every backlog the record mentions has been cleared: "2 backlogs, since cleared". */
-export const allCleared = (text: string) =>
-  /\b(?:both|all|since|now|subsequently|later|already|were|was|been|fully|it|them|these|stands?)\b(?:\s+\w+)?\s+cleared\b|,\s*cleared\b/i.test(text) &&
-  !/\b(?:not|never|yet to be|to be|un)\s*(?:yet |been |be |fully )*cleared\b|\b(?:remain\w*|outstanding|pending|still|except|uncleared|out of|one of|some|partly)\b/i.test(text);
+export function allCleared(text: string): boolean {
+  // "All library dues cleared" says nothing about backlogs, so each sentence is read alone.
+  const about = text.split(/(?<=[.;\n])\s*/).filter((part) => !/\b(?:dues|fees?|fines?|library|hostel|mess)\b/i.test(part)).join(" ");
+  if (/\b(?:[1-9]\d*|one|two|three|four|five|some)\s+(?:\w+\s+)?(?:active|live|standing|current|outstanding)\b|\b(?:active|live|standing|current|outstanding)(?:\s+(?:backlogs?|arrears?))?\s*(?:[:=-]|is|are)\s*[1-9]/i.test(about)) return false;
+  return /\b(?:both|all|since|now|subsequently|later|already|were|was|been|fully|it|them|these|stands?)\b(?:\s+\w+)?\s+cleared\b|,\s*cleared\b/i.test(about) &&
+    !/\b(?:not|never|yet to be|to be|un)\s*(?:yet |been |be |fully )*cleared\b|\b(?:remain\w*|pending|still|except|uncleared|out of|one of|some|partly)\b/i.test(about) &&
+    !/(?<!\b(?:nothing|none|no \w+|not)(?: is| are)? )\boutstanding\b/i.test(about);
+}
 
 /** A correction of an earlier correction. */
 export const correctsCorrection = (text: string) =>
