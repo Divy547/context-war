@@ -77,3 +77,12 @@ export const correctsCorrection = (text: string) =>
 /** A policy that says it takes the place of earlier ones, not only of a draft. */
 export const replacesPolicy = (text: string) =>
   /\b(?:replaces|supersedes|superseding|replacing|cancels|in place of|overrides)\b(?![^.;]{0,20}\bdrafts?\b)/i.test(text) && !/\b(?:superseded|replaced) by\b/i.test(text);
+
+const heading = (text: string) => text.split(":")[0]!.slice(0, 120);
+/** Records that mention a student's branch only in passing: ID cards, attendance rows, directories. */
+export const mentionsInPassing = (text: string) =>
+  /\b(?:identity[- ]cards?|id[- ]cards?|attendance|directory|library|hostel)\b/i.test(heading(text)) && !isEnrolment(text);
+
+/** The registrar's own record of who is enrolled in what. */
+export const isEnrolment = (text: string) =>
+  /\bregistrar\b|\benroll?ment (?:register|certificate|record)\b/i.test(heading(text)) && !isInformal(text) && !saysPending(text);

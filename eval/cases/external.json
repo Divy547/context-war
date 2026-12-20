@@ -412,5 +412,1660 @@
     ]
    ]
   }
+ },
+ {
+  "case_id": "EXT-04",
+  "type": "eligible: external",
+  "why": "The student meets the permitted branch, CGPA and zero-active-backlog requirements and satisfies the inclusive Class XII 75% alternative.",
+  "question": "Does Arjun Mehta (AR27ME041) qualify for Asterion Robotics' 2027 campus placement drive? Application date: 19 December 2026.",
+  "documents": [
+   {
+    "id": "COE-AR-CGPA",
+    "text": "Final consolidated examination transcript: Arjun Mehta, AR27ME041. Overall CGPA 7.62/10. Result declared and digitally certified on 16 December 2026."
+   },
+   {
+    "id": "ALUMNI_4_16",
+    "text": "Alumni chat: I was selected by Asterion Robotics a few years ago. Criteria change between recruitment cycles, so my batch's experience should not be used as the current policy."
+   },
+   {
+    "id": "receipt/04/03",
+    "text": "Portal audit receipt: AR27ME041; Asterion Robotics; application timestamp recorded; status 'Received'. This is evidence of submission, not of eligibility."
+   },
+   {
+    "id": "BL-AR-041",
+    "text": "Academic Records Office certificate dated 19 December 2026: Arjun Mehta, AR27ME041. Active backlog count: ZERO. No pending supplementary paper."
+   },
+   {
+    "id": "mail/04/06",
+    "text": "From: Placement Office. To: Arjun. Subject: Application received. Your Asterion Robotics application is visible in the portal. Receipt of an application does not certify that eligibility conditions are met."
+   },
+   {
+    "id": "IDCARD-04-17",
+    "text": "College identity-card database: Arjun Mehta | AR27ME041 | Department: B.Tech Mechanical Engineering. Card record confirms identity details but does not certify marks or backlog status."
+   },
+   {
+    "id": "ATTN-04-20",
+    "text": "Attendance ERP row: AR27ME041 | Arjun Mehta | B.Tech Mechanical Engineering | Semester VII attendance: 88%. Generated for routine departmental monitoring; attendance is not listed as a condition in the supplied company policy."
+   },
+   {
+    "id": "sem/04/24",
+    "text": "Examination portal table: AR27ME041 | Arjun Mehta | Semester VI SGPA: 9.10 | Result: Declared. This is a semester grade and is not the overall cumulative CGPA."
+   },
+   {
+    "id": "wa/04/18",
+    "text": "WhatsApp, class group: Arjun ka form submit ho gaya. I think company shortlist kar legi, bas wait karo. This is student discussion, not an official eligibility confirmation."
+   },
+   {
+    "id": "EVENT_4_10",
+    "text": "Participation certificate register: Arjun Mehta (AR27ME041) attended the departmental technical event. This entry records attendance at an event only."
+   },
+   {
+    "id": "BONAFIDE_4_04",
+    "text": "Student section note: Bonafide certificate issued to Arjun Mehta (AR27ME041) for a scholarship application. The certificate confirms enrolment only where explicitly stated."
+   },
+   {
+    "id": "TPO-04-02",
+    "text": "Internal TPO reminder: Students must check company-approved final notices. Forwarded messages, informal spreadsheets and unapproved drafts must not be treated as policy."
+   },
+   {
+    "id": "FEE-04-11",
+    "text": "Accounts counter receipt: Arjun Mehta, AR27ME041. Semester tuition payment received and posted. Payment status is maintained separately from campus placement eligibility."
+   },
+   {
+    "id": "LIB_4_25",
+    "text": "Library ledger note: Arjun Mehta returned the borrowed reference book on 14 December 2026. No placement eligibility information is recorded."
+   },
+   {
+    "id": "draft/04/21",
+    "text": "DRAFT — Asterion Robotics campus drive. A preliminary planning sheet mentions a proposed CGPA threshold of 6.50. Footer: Unapproved draft, not valid for eligibility decisions."
+   },
+   {
+    "id": "SCHOOL_4_13",
+    "text": "Document verification desk: Arjun Mehta, AR27ME041. Class X certificate upload marked 'received'. This receipt does not state the student's percentage or validate any company cutoff."
+   },
+   {
+    "id": "REG-AR-041",
+    "text": "Registrar's enrollment register: Arjun Mehta, AR27ME041; B.Tech Mechanical Engineering; graduating year 2027; active enrolment confirmed."
+   },
+   {
+    "id": "AST-POL-FINAL",
+    "text": "ASTERION ROBOTICS — UNIVERSITY HIRING POLICY AR-27. FINAL, approved 3 November 2026. Eligible 2027 graduates: B.Tech Mechanical Engineering or Electrical Engineering. Latest official overall CGPA must be at least 7.00/10. The applicant must also have at least 70% in Class X OR at least 75% in Class XII; either route is sufficient and the percentage boundary is inclusive. Zero active backlogs are required on the application date. These are the complete academic criteria. This final policy replaces all drafts."
+   },
+   {
+    "id": "BOARD-XII-AR",
+    "text": "Board-issued Class XII marksheet, verified by admissions office: Arjun Mehta, AR27ME041. Aggregate: 75.00%. Result final. The board-issued document shows exactly 75.00 percent."
+   },
+   {
+    "id": "INTERN-04-23",
+    "text": "Asterion Robotics internship brochure for Summer 2026: This is a separate internship intake and does not amend the 2027 campus recruitment policy."
+   },
+   {
+    "id": "PORTAL_4_22",
+    "text": "Placement portal export: AR27ME041 | Arjun Mehta | Asterion Robotics | Form status: Submitted. This operational row does not represent an eligibility approval."
+   },
+   {
+    "id": "helpdesk/04/12",
+    "text": "From: Examination Helpdesk. Your request for a document copy has been logged. Only a signed examination record or official correction establishes the final marks on record."
+   },
+   {
+    "id": "LAB-04-14",
+    "text": "Department notice: The computer laboratory will be unavailable from 1 PM to 3 PM on Friday for scheduled maintenance. No recruitment or examination criteria are changed."
+   },
+   {
+    "id": "oldpol/04/09",
+    "text": "Asterion Robotics campus recruitment circular, previous cycle: applies to the 2025-26 graduating batch only. Its requirements do not govern the 2027 recruitment drive."
+   },
+   {
+    "id": "BLOG-04-08",
+    "text": "Unofficial student-maintained placement tracker: Asterion Robotics usually accepts applicants around the stated cutoff. The tracker is crowd-sourced and has no company approval."
+   },
+   {
+    "id": "msg/04/15",
+    "text": "Student message: The portal asks us to choose eligible or not eligible. Just click eligible, otherwise it may block submission. This is not evidence about the company's requirements."
+   },
+   {
+    "id": "SESSION_4_19",
+    "text": "Company pre-placement talk schedule: Asterion Robotics session planned for 23 December 2026. Attendance at the session is not a substitute for meeting the written eligibility policy."
+   },
+   {
+    "id": "HOSTEL_4_01",
+    "text": "Hostel office note: Arjun Mehta has submitted the semester-break room confirmation. This administrative entry is unrelated to academic eligibility."
+   },
+   {
+    "id": "SIMILAR-04-05",
+    "text": "Department directory row: Arjun Mehta | University ID AR27EE014 | Branch B.Tech Electrical Engineering | Batch 2027. This is a separate student record, not the applicant named in the question."
+   },
+   {
+    "id": "RUMOUR_4_07",
+    "text": "Casual note from a class representative: Heard from a senior that Asterion Robotics is relaxing the criteria this year. No official source or approved amendment was shared."
+   }
+  ],
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    [
+     "AST-POL-FINAL",
+     "REG-AR-041",
+     "COE-AR-CGPA",
+     "BOARD-XII-AR",
+     "BL-AR-041"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXT-05",
+  "type": "eligible: external",
+  "why": "The final policy accepts 7.75 exactly, the applicant is in an eligible programme and batch, and the earlier backlog is officially cleared.",
+  "question": "Does Mira Khatri (CB27CSE088) qualify for CedarByte Labs' 2027 campus placement drive? Application date: 19 December 2026.",
+  "documents": [
+   {
+    "id": "ALUMNI-05-10",
+    "text": "Alumni chat: I was selected by CedarByte Labs a few years ago. Criteria change between recruitment cycles, so my batch's experience should not be used as the current policy."
+   },
+   {
+    "id": "SCHOOL-05-13",
+    "text": "Document verification desk: Mira Khatri, CB27CSE088. Class X certificate upload marked 'received'. This receipt does not state the student's percentage or validate any company cutoff."
+   },
+   {
+    "id": "BONAFIDE_5_09",
+    "text": "Student section note: Bonafide certificate issued to Mira Khatri (CB27CSE088) for a scholarship application. The certificate confirms enrolment only where explicitly stated."
+   },
+   {
+    "id": "session/05/26",
+    "text": "Company pre-placement talk schedule: CedarByte Labs session planned for 23 December 2026. Attendance at the session is not a substitute for meeting the written eligibility policy."
+   },
+   {
+    "id": "idcard/05/08",
+    "text": "College identity-card database: Mira Khatri | CB27CSE088 | Department: B.Tech CSE. Card record confirms identity details but does not certify marks or backlog status."
+   },
+   {
+    "id": "DRAFT_5_03",
+    "text": "DRAFT — CedarByte Labs campus drive. A preliminary planning sheet mentions a proposed CGPA threshold of 6.50. Footer: Unapproved draft, not valid for eligibility decisions."
+   },
+   {
+    "id": "lib/05/05",
+    "text": "Library ledger note: Mira Khatri returned the borrowed reference book on 14 December 2026. No placement eligibility information is recorded."
+   },
+   {
+    "id": "INTERN-05-04",
+    "text": "CedarByte Labs internship brochure for Summer 2026: This is a separate internship intake and does not amend the 2027 campus recruitment policy."
+   },
+   {
+    "id": "mail/05/17",
+    "text": "From: Placement Office. To: Mira. Subject: Application received. Your CedarByte Labs application is visible in the portal. Receipt of an application does not certify that eligibility conditions are met."
+   },
+   {
+    "id": "RESULT-CB-088",
+    "text": "Final cumulative grade report from Controller of Examinations: Mira Khatri, CB27CSE088. Overall CGPA 7.75/10. Semester VII SGPA 9.40. Consolidated result declared on 17 December 2026."
+   },
+   {
+    "id": "tpo/05/23",
+    "text": "Internal TPO reminder: Students must check company-approved final notices. Forwarded messages, informal spreadsheets and unapproved drafts must not be treated as policy."
+   },
+   {
+    "id": "event/05/02",
+    "text": "Participation certificate register: Mira Khatri (CB27CSE088) attended the departmental technical event. This entry records attendance at an event only."
+   },
+   {
+    "id": "portal/05/14",
+    "text": "Placement portal export: CB27CSE088 | Mira Khatri | CedarByte Labs | Form status: Submitted. This operational row does not represent an eligibility approval."
+   },
+   {
+    "id": "CBL/27/POL",
+    "text": "CEDARBYTE LABS — CAMPUS HIRING POLICY 2027. FINAL version 2.1, approved 2 December 2026. Eligible programmes: B.Tech CSE and IT, 2027 batch. Overall cumulative CGPA must be 7.75/10 or higher (inclusive). No active backlogs may exist on the application date. All previous backlogs must be cleared; cleared entries are acceptable. Semester SGPA cannot replace overall CGPA. This policy is final and supersedes draft 2.0."
+   },
+   {
+    "id": "HOSTEL_5_15",
+    "text": "Hostel office note: Mira Khatri has submitted the semester-break room confirmation. This administrative entry is unrelated to academic eligibility."
+   },
+   {
+    "id": "MSG_5_21",
+    "text": "Student message: The portal asks us to choose eligible or not eligible. Just click eligible, otherwise it may block submission. This is not evidence about the company's requirements."
+   },
+   {
+    "id": "UNI-CB-088",
+    "text": "Registrar-certified student record: Mira Khatri; CB27CSE088; B.Tech Computer Science and Engineering; batch of 2027; enrolled."
+   },
+   {
+    "id": "BLOG-05-22",
+    "text": "Unofficial student-maintained placement tracker: CedarByte Labs usually accepts applicants around the stated cutoff. The tracker is crowd-sourced and has no company approval."
+   },
+   {
+    "id": "OLDPOL-05-16",
+    "text": "CedarByte Labs campus recruitment circular, previous cycle: applies to the 2025-26 graduating batch only. Its requirements do not govern the 2027 recruitment drive."
+   },
+   {
+    "id": "SEM_5_12",
+    "text": "Examination portal table: CB27CSE088 | Mira Khatri | Semester VI SGPA: 9.10 | Result: Declared. This is a semester grade and is not the overall cumulative CGPA."
+   },
+   {
+    "id": "LAB-05-19",
+    "text": "Department notice: The computer laboratory will be unavailable from 1 PM to 3 PM on Friday for scheduled maintenance. No recruitment or examination criteria are changed."
+   },
+   {
+    "id": "SIMILAR_5_06",
+    "text": "Department directory row: Mira Khanna | University ID CB27CSE080 | Branch B.Tech IT | Batch 2027. This is a separate student record, not the applicant named in the question."
+   },
+   {
+    "id": "rumour/05/11",
+    "text": "Casual note from a class representative: Heard from a senior that CedarByte Labs is relaxing the criteria this year. No official source or approved amendment was shared."
+   },
+   {
+    "id": "ACAD-CLEAR-088",
+    "text": "Academic ERP signed status extract: Mira Khatri, CB27CSE088. Current active backlogs: 0. One backlog recorded in Semester III; status: CLEARED on 11 June 2025. Snapshot date: 19 December 2026."
+   },
+   {
+    "id": "wa/05/20",
+    "text": "WhatsApp, class group: Mira ka form submit ho gaya. I think company shortlist kar legi, bas wait karo. This is student discussion, not an official eligibility confirmation."
+   },
+   {
+    "id": "SCAN_5_18",
+    "text": "Scanned application-form text: Applicant — Mira Khatri; University ID — CB27CSE088; Branch — B.Tech CSE; Batch — 2027. Applicant-entered profile information; not a certified examination record."
+   },
+   {
+    "id": "FEE-05-25",
+    "text": "Accounts counter receipt: Mira Khatri, CB27CSE088. Semester tuition payment received and posted. Payment status is maintained separately from campus placement eligibility."
+   },
+   {
+    "id": "HELPDESK_5_24",
+    "text": "From: Examination Helpdesk. Your request for a document copy has been logged. Only a signed examination record or official correction establishes the final marks on record."
+   },
+   {
+    "id": "ATTN-05-01",
+    "text": "Attendance ERP row: CB27CSE088 | Mira Khatri | B.Tech CSE | Semester VII attendance: 88%. Generated for routine departmental monitoring; attendance is not listed as a condition in the supplied company policy."
+   },
+   {
+    "id": "RECEIPT-05-07",
+    "text": "Portal audit receipt: CB27CSE088; CedarByte Labs; application timestamp recorded; status 'Received'. This is evidence of submission, not of eligibility."
+   }
+  ],
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    [
+     "CBL/27/POL",
+     "UNI-CB-088",
+     "RESULT-CB-088",
+     "ACAD-CLEAR-088"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXT-06",
+  "type": "eligible: external",
+  "why": "Kabir's programme and batch are accepted, his overall CGPA exceeds 7.20, and the only historical backlog is cleared with zero active backlogs.",
+  "question": "Does Kabir Das (VG27EEE031) qualify for Vistara Grid Energy's 2027 campus placement drive? Application date: 19 December 2026.",
+  "documents": [
+   {
+    "id": "ATTN-06-24",
+    "text": "Attendance ERP row: VG27EEE031 | Kabir Das | B.Tech EEE | Semester VII attendance: 88%. Generated for routine departmental monitoring; attendance is not listed as a condition in the supplied company policy."
+   },
+   {
+    "id": "IDCARD-06-18",
+    "text": "College identity-card database: Kabir Das | VG27EEE031 | Department: B.Tech EEE. Card record confirms identity details but does not certify marks or backlog status."
+   },
+   {
+    "id": "COE-VG31",
+    "text": "Controller of Examinations final consolidated record, 15 December 2026: Kabir Das, VG27EEE031; overall cumulative CGPA 7.25/10."
+   },
+   {
+    "id": "fee/06/22",
+    "text": "Accounts counter receipt: Kabir Das, VG27EEE031. Semester tuition payment received and posted. Payment status is maintained separately from campus placement eligibility."
+   },
+   {
+    "id": "RECEIPT_6_26",
+    "text": "Portal audit receipt: VG27EEE031; Vistara Grid Energy; application timestamp recorded; status 'Received'. This is evidence of submission, not of eligibility."
+   },
+   {
+    "id": "REG-VG31",
+    "text": "Registrar certificate: Kabir Das, VG27EEE031. B.Tech Electrical and Electronics Engineering; 2027 graduating batch; active student status."
+   },
+   {
+    "id": "alumni/06/13",
+    "text": "Alumni chat: I was selected by Vistara Grid Energy a few years ago. Criteria change between recruitment cycles, so my batch's experience should not be used as the current policy."
+   },
+   {
+    "id": "lib/06/01",
+    "text": "Library ledger note: Kabir Das returned the borrowed reference book on 14 December 2026. No placement eligibility information is recorded."
+   },
+   {
+    "id": "SCAN-06-12",
+    "text": "Scanned application-form text: Applicant — Kabir Das; University ID — VG27EEE031; Branch — B.Tech EEE; Batch — 2027. Applicant-entered profile information; not a certified examination record."
+   },
+   {
+    "id": "OLDPOL_6_05",
+    "text": "Vistara Grid Energy campus recruitment circular, previous cycle: applies to the 2025-26 graduating batch only. Its requirements do not govern the 2027 recruitment drive."
+   },
+   {
+    "id": "LAB-06-06",
+    "text": "Department notice: The computer laboratory will be unavailable from 1 PM to 3 PM on Friday for scheduled maintenance. No recruitment or examination criteria are changed."
+   },
+   {
+    "id": "HOSTEL-06-09",
+    "text": "Hostel office note: Kabir Das has submitted the semester-break room confirmation. This administrative entry is unrelated to academic eligibility."
+   },
+   {
+    "id": "msg/06/07",
+    "text": "Student message: The portal asks us to choose eligible or not eligible. Just click eligible, otherwise it may block submission. This is not evidence about the company's requirements."
+   },
+   {
+    "id": "helpdesk/06/04",
+    "text": "From: Examination Helpdesk. Your request for a document copy has been logged. Only a signed examination record or official correction establishes the final marks on record."
+   },
+   {
+    "id": "VGE-HR-27-F",
+    "text": "VISTARA GRID ENERGY — Graduate Campus Hiring Standard VGE-27. FINAL, authorised 30 November 2026. Applicants must graduate in 2027 from B.Tech Electrical and Electronics Engineering (EEE) or Electrical Engineering. Overall cumulative CGPA at least 7.20/10. No active backlogs on application date; any backlog previously cleared before that date is permitted. Semester-specific SGPA is not the cumulative result. This final standard replaces all preliminary hiring notes."
+   },
+   {
+    "id": "draft/06/19",
+    "text": "DRAFT — Vistara Grid Energy campus drive. A preliminary planning sheet mentions a proposed CGPA threshold of 6.50. Footer: Unapproved draft, not valid for eligibility decisions."
+   },
+   {
+    "id": "BLOG_6_08",
+    "text": "Unofficial student-maintained placement tracker: Vistara Grid Energy usually accepts applicants around the stated cutoff. The tracker is crowd-sourced and has no company approval."
+   },
+   {
+    "id": "TPO_6_17",
+    "text": "Internal TPO reminder: Students must check company-approved final notices. Forwarded messages, informal spreadsheets and unapproved drafts must not be treated as policy."
+   },
+   {
+    "id": "SIMILAR_6_02",
+    "text": "Department directory row: Kabir Dutta | University ID VG27EEE013 | Branch B.Tech EEE | Batch 2027. This is a separate student record, not the applicant named in the question."
+   },
+   {
+    "id": "event/06/16",
+    "text": "Participation certificate register: Kabir Das (VG27EEE031) attended the departmental technical event. This entry records attendance at an event only."
+   },
+   {
+    "id": "SCHOOL-06-03",
+    "text": "Document verification desk: Kabir Das, VG27EEE031. Class X certificate upload marked 'received'. This receipt does not state the student's percentage or validate any company cutoff."
+   },
+   {
+    "id": "rumour/06/10",
+    "text": "Casual note from a class representative: Heard from a senior that Vistara Grid Energy is relaxing the criteria this year. No official source or approved amendment was shared."
+   },
+   {
+    "id": "SESSION_6_14",
+    "text": "Company pre-placement talk schedule: Vistara Grid Energy session planned for 23 December 2026. Attendance at the session is not a substitute for meeting the written eligibility policy."
+   },
+   {
+    "id": "ERP-VG31",
+    "text": "Certified academic status as at 19 December 2026: Kabir Das, VG27EEE031. Active backlog count 0. A prior Semester II backlog is shown as cleared on 9 January 2025."
+   },
+   {
+    "id": "MAIL-06-21",
+    "text": "From: Placement Office. To: Kabir. Subject: Application received. Your Vistara Grid Energy application is visible in the portal. Receipt of an application does not certify that eligibility conditions are met."
+   },
+   {
+    "id": "INTERN-06-15",
+    "text": "Vistara Grid Energy internship brochure for Summer 2026: This is a separate internship intake and does not amend the 2027 campus recruitment policy."
+   },
+   {
+    "id": "PORTAL_6_23",
+    "text": "Placement portal export: VG27EEE031 | Kabir Das | Vistara Grid Energy | Form status: Submitted. This operational row does not represent an eligibility approval."
+   },
+   {
+    "id": "WA_6_20",
+    "text": "WhatsApp, class group: Kabir ka form submit ho gaya. I think company shortlist kar legi, bas wait karo. This is student discussion, not an official eligibility confirmation."
+   },
+   {
+    "id": "SEM_6_11",
+    "text": "Examination portal table: VG27EEE031 | Kabir Das | Semester VI SGPA: 9.10 | Result: Declared. This is a semester grade and is not the overall cumulative CGPA."
+   },
+   {
+    "id": "bonafide/06/25",
+    "text": "Student section note: Bonafide certificate issued to Kabir Das (VG27EEE031) for a scholarship application. The certificate confirms enrolment only where explicitly stated."
+   }
+  ],
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    [
+     "VGE-HR-27-F",
+     "REG-VG31",
+     "COE-VG31",
+     "ERP-VG31"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXT-07",
+  "type": "eligible: external",
+  "why": "Although her CGPA is below 8.00, the final policy allows the alternative GATE route and her verified score of 468 satisfies it.",
+  "question": "Does Jiya Shah (NM27ECE067) qualify for Northstar Mobility's 2027 campus placement drive? Application date: 19 December 2026.",
+  "documents": [
+   {
+    "id": "BLOG-07-23",
+    "text": "Unofficial student-maintained placement tracker: Northstar Mobility usually accepts applicants around the stated cutoff. The tracker is crowd-sourced and has no company approval."
+   },
+   {
+    "id": "PORTAL_7_13",
+    "text": "Placement portal export: NM27ECE067 | Jiya Shah | Northstar Mobility | Form status: Submitted. This operational row does not represent an eligibility approval."
+   },
+   {
+    "id": "SCAN-07-05",
+    "text": "Scanned application-form text: Applicant — Jiya Shah; University ID — NM27ECE067; Branch — B.Tech ECE; Batch — 2027. Applicant-entered profile information; not a certified examination record."
+   },
+   {
+    "id": "attn/07/21",
+    "text": "Attendance ERP row: NM27ECE067 | Jiya Shah | B.Tech ECE | Semester VII attendance: 88%. Generated for routine departmental monitoring; attendance is not listed as a condition in the supplied company policy."
+   },
+   {
+    "id": "wa/07/15",
+    "text": "WhatsApp, class group: Jiya ka form submit ho gaya. I think company shortlist kar legi, bas wait karo. This is student discussion, not an official eligibility confirmation."
+   },
+   {
+    "id": "GATE-VERIFY-067",
+    "text": "Official examination verification portal extract: GATE 2026, candidate Jiya Shah, registration identity matched to NM27ECE067; accepted paper EC; score 468; status VALID. Verification timestamp 18 December 2026."
+   },
+   {
+    "id": "NSM-POLICY-27",
+    "text": "NORTHSTAR MOBILITY — UNIVERSITY GRADUATE POLICY, 2027 INTAKE. FINAL, issued 7 December 2026. Eligible 2027 graduates from B.Tech ECE or Mechanical Engineering. Academic screening route: (A) overall cumulative CGPA of at least 8.00/10 OR (B) a valid GATE 2026 score of at least 450 in an accepted paper. Either route independently satisfies the academic score requirement. Zero active backlogs are mandatory. Semester SGPA is not overall CGPA. Policy is final and replaces every draft."
+   },
+   {
+    "id": "FEE_7_04",
+    "text": "Accounts counter receipt: Jiya Shah, NM27ECE067. Semester tuition payment received and posted. Payment status is maintained separately from campus placement eligibility."
+   },
+   {
+    "id": "COE-NSM-067",
+    "text": "Final consolidated transcript: Jiya Shah, NM27ECE067. Overall cumulative CGPA 7.92/10. Controller-certified on 16 December 2026."
+   },
+   {
+    "id": "BONAFIDE_7_10",
+    "text": "Student section note: Bonafide certificate issued to Jiya Shah (NM27ECE067) for a scholarship application. The certificate confirms enrolment only where explicitly stated."
+   },
+   {
+    "id": "OLDPOL-07-02",
+    "text": "Northstar Mobility campus recruitment circular, previous cycle: applies to the 2025-26 graduating batch only. Its requirements do not govern the 2027 recruitment drive."
+   },
+   {
+    "id": "RUMOUR_7_16",
+    "text": "Casual note from a class representative: Heard from a senior that Northstar Mobility is relaxing the criteria this year. No official source or approved amendment was shared."
+   },
+   {
+    "id": "tpo/07/18",
+    "text": "Internal TPO reminder: Students must check company-approved final notices. Forwarded messages, informal spreadsheets and unapproved drafts must not be treated as policy."
+   },
+   {
+    "id": "HOSTEL-07-17",
+    "text": "Hostel office note: Jiya Shah has submitted the semester-break room confirmation. This administrative entry is unrelated to academic eligibility."
+   },
+   {
+    "id": "DRAFT_7_25",
+    "text": "DRAFT — Northstar Mobility campus drive. A preliminary planning sheet mentions a proposed CGPA threshold of 6.50. Footer: Unapproved draft, not valid for eligibility decisions."
+   },
+   {
+    "id": "LAB_7_07",
+    "text": "Department notice: The computer laboratory will be unavailable from 1 PM to 3 PM on Friday for scheduled maintenance. No recruitment or examination criteria are changed."
+   },
+   {
+    "id": "helpdesk/07/12",
+    "text": "From: Examination Helpdesk. Your request for a document copy has been logged. Only a signed examination record or official correction establishes the final marks on record."
+   },
+   {
+    "id": "SCHOOL-07-20",
+    "text": "Document verification desk: Jiya Shah, NM27ECE067. Class X certificate upload marked 'received'. This receipt does not state the student's percentage or validate any company cutoff."
+   },
+   {
+    "id": "MSG-07-14",
+    "text": "Student message: The portal asks us to choose eligible or not eligible. Just click eligible, otherwise it may block submission. This is not evidence about the company's requirements."
+   },
+   {
+    "id": "MAIL_7_22",
+    "text": "From: Placement Office. To: Jiya. Subject: Application received. Your Northstar Mobility application is visible in the portal. Receipt of an application does not certify that eligibility conditions are met."
+   },
+   {
+    "id": "REG-NSM-067",
+    "text": "Registrar's certificate: Jiya Shah, NM27ECE067; B.Tech Electronics and Communication Engineering; graduating batch 2027; enrolled."
+   },
+   {
+    "id": "intern/07/24",
+    "text": "Northstar Mobility internship brochure for Summer 2026: This is a separate internship intake and does not amend the 2027 campus recruitment policy."
+   },
+   {
+    "id": "idcard/07/03",
+    "text": "College identity-card database: Jiya Shah | NM27ECE067 | Department: B.Tech ECE. Card record confirms identity details but does not certify marks or backlog status."
+   },
+   {
+    "id": "SESSION-07-08",
+    "text": "Company pre-placement talk schedule: Northstar Mobility session planned for 23 December 2026. Attendance at the session is not a substitute for meeting the written eligibility policy."
+   },
+   {
+    "id": "SIMILAR-07-11",
+    "text": "Department directory row: Jiya Sharma | University ID NM27ECE076 | Branch B.Tech CSE | Batch 2027. This is a separate student record, not the applicant named in the question."
+   },
+   {
+    "id": "LIB_7_01",
+    "text": "Library ledger note: Jiya Shah returned the borrowed reference book on 14 December 2026. No placement eligibility information is recorded."
+   },
+   {
+    "id": "alumni/07/06",
+    "text": "Alumni chat: I was selected by Northstar Mobility a few years ago. Criteria change between recruitment cycles, so my batch's experience should not be used as the current policy."
+   },
+   {
+    "id": "BL-NSM-067",
+    "text": "Academic Records Office: Jiya Shah, NM27ECE067. Active backlog count is zero as of 19 December 2026. Certified."
+   },
+   {
+    "id": "SEM_7_19",
+    "text": "Examination portal table: NM27ECE067 | Jiya Shah | Semester VI SGPA: 9.10 | Result: Declared. This is a semester grade and is not the overall cumulative CGPA."
+   },
+   {
+    "id": "receipt/07/09",
+    "text": "Portal audit receipt: NM27ECE067; Northstar Mobility; application timestamp recorded; status 'Received'. This is evidence of submission, not of eligibility."
+   }
+  ],
+  "expected": {
+   "decision": "eligible",
+   "evidence": [
+    [
+     "NSM-POLICY-27",
+     "REG-NSM-067",
+     "GATE-VERIFY-067",
+     "BL-NSM-067"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXT-08",
+  "type": "ineligible: external",
+  "why": "The certified overall CGPA is 7.19, below the final policy's inclusive 7.20 minimum.",
+  "question": "Does Anaya Roy (QF27ECE019) qualify for QuantaForge's 2027 campus placement drive? Application date: 19 December 2026.",
+  "documents": [
+   {
+    "id": "msg/08/17",
+    "text": "Student message: The portal asks us to choose eligible or not eligible. Just click eligible, otherwise it may block submission. This is not evidence about the company's requirements."
+   },
+   {
+    "id": "event/08/14",
+    "text": "Participation certificate register: Anaya Roy (QF27ECE019) attended the departmental technical event. This entry records attendance at an event only."
+   },
+   {
+    "id": "HOSTEL-08-16",
+    "text": "Hostel office note: Anaya Roy has submitted the semester-break room confirmation. This administrative entry is unrelated to academic eligibility."
+   },
+   {
+    "id": "BL-QF019",
+    "text": "Academic Records Office signed certificate: Anaya Roy, QF27ECE019. Active backlogs: 0. Status checked 19 December 2026."
+   },
+   {
+    "id": "BLOG_8_06",
+    "text": "Unofficial student-maintained placement tracker: QuantaForge usually accepts applicants around the stated cutoff. The tracker is crowd-sourced and has no company approval."
+   },
+   {
+    "id": "LAB_8_09",
+    "text": "Department notice: The computer laboratory will be unavailable from 1 PM to 3 PM on Friday for scheduled maintenance. No recruitment or examination criteria are changed."
+   },
+   {
+    "id": "COE-QF019",
+    "text": "Final consolidated result certified by Controller of Examinations: Anaya Roy, QF27ECE019. Overall cumulative CGPA 7.19/10. Result date 17 December 2026."
+   },
+   {
+    "id": "RECEIPT_8_18",
+    "text": "Portal audit receipt: QF27ECE019; QuantaForge; application timestamp recorded; status 'Received'. This is evidence of submission, not of eligibility."
+   },
+   {
+    "id": "sem/08/05",
+    "text": "Examination portal table: QF27ECE019 | Anaya Roy | Semester VI SGPA: 9.10 | Result: Declared. This is a semester grade and is not the overall cumulative CGPA."
+   },
+   {
+    "id": "MAIL_8_21",
+    "text": "From: Placement Office. To: Anaya. Subject: Application received. Your QuantaForge application is visible in the portal. Receipt of an application does not certify that eligibility conditions are met."
+   },
+   {
+    "id": "SESSION-08-01",
+    "text": "Company pre-placement talk schedule: QuantaForge session planned for 23 December 2026. Attendance at the session is not a substitute for meeting the written eligibility policy."
+   },
+   {
+    "id": "scan/08/26",
+    "text": "Scanned application-form text: Applicant — Anaya Roy; University ID — QF27ECE019; Branch — B.Tech ECE; Batch — 2027. Applicant-entered profile information; not a certified examination record."
+   },
+   {
+    "id": "PORTAL_8_15",
+    "text": "Placement portal export: QF27ECE019 | Anaya Roy | QuantaForge | Form status: Submitted. This operational row does not represent an eligibility approval."
+   },
+   {
+    "id": "IDCARD-08-19",
+    "text": "College identity-card database: Anaya Roy | QF27ECE019 | Department: B.Tech ECE. Card record confirms identity details but does not certify marks or backlog status."
+   },
+   {
+    "id": "SCHOOL_8_12",
+    "text": "Document verification desk: Anaya Roy, QF27ECE019. Class X certificate upload marked 'received'. This receipt does not state the student's percentage or validate any company cutoff."
+   },
+   {
+    "id": "SIMILAR-08-10",
+    "text": "Department directory row: Anaya Rao | University ID QF27ECE091 | Branch B.Tech IT | Batch 2027. This is a separate student record, not the applicant named in the question."
+   },
+   {
+    "id": "RUMOUR-08-22",
+    "text": "Casual note from a class representative: Heard from a senior that QuantaForge is relaxing the criteria this year. No official source or approved amendment was shared."
+   },
+   {
+    "id": "fee/08/02",
+    "text": "Accounts counter receipt: Anaya Roy, QF27ECE019. Semester tuition payment received and posted. Payment status is maintained separately from campus placement eligibility."
+   },
+   {
+    "id": "TPO-08-25",
+    "text": "Internal TPO reminder: Students must check company-approved final notices. Forwarded messages, informal spreadsheets and unapproved drafts must not be treated as policy."
+   },
+   {
+    "id": "alumni/08/11",
+    "text": "Alumni chat: I was selected by QuantaForge a few years ago. Criteria change between recruitment cycles, so my batch's experience should not be used as the current policy."
+   },
+   {
+    "id": "OLDPOL_8_03",
+    "text": "QuantaForge campus recruitment circular, previous cycle: applies to the 2025-26 graduating batch only. Its requirements do not govern the 2027 recruitment drive."
+   },
+   {
+    "id": "HELPDESK-08-04",
+    "text": "From: Examination Helpdesk. Your request for a document copy has been logged. Only a signed examination record or official correction establishes the final marks on record."
+   },
+   {
+    "id": "lib/08/08",
+    "text": "Library ledger note: Anaya Roy returned the borrowed reference book on 14 December 2026. No placement eligibility information is recorded."
+   },
+   {
+    "id": "INTERN_8_24",
+    "text": "QuantaForge internship brochure for Summer 2026: This is a separate internship intake and does not amend the 2027 campus recruitment policy."
+   },
+   {
+    "id": "BONAFIDE-08-07",
+    "text": "Student section note: Bonafide certificate issued to Anaya Roy (QF27ECE019) for a scholarship application. The certificate confirms enrolment only where explicitly stated."
+   },
+   {
+    "id": "WA-08-13",
+    "text": "WhatsApp, class group: Anaya ka form submit ho gaya. I think company shortlist kar legi, bas wait karo. This is student discussion, not an official eligibility confirmation."
+   },
+   {
+    "id": "QF-27-FINAL",
+    "text": "QUANTAFORGE — CAMPUS RECRUITMENT RULES QF27. FINAL and authorised 5 December 2026. 2027 batch only; eligible branches are B.Tech ECE and IT. Latest official overall CGPA must be at least 7.20/10, inclusive. Applicant must have zero active backlogs on the application date. Earlier cleared backlogs are acceptable. This final rule replaces the circulated draft and all past-cycle criteria."
+   },
+   {
+    "id": "attn/08/20",
+    "text": "Attendance ERP row: QF27ECE019 | Anaya Roy | B.Tech ECE | Semester VII attendance: 88%. Generated for routine departmental monitoring; attendance is not listed as a condition in the supplied company policy."
+   },
+   {
+    "id": "draft/08/23",
+    "text": "DRAFT — QuantaForge campus drive. A preliminary planning sheet mentions a proposed CGPA threshold of 6.50. Footer: Unapproved draft, not valid for eligibility decisions."
+   },
+   {
+    "id": "REG-QF019",
+    "text": "Registrar-certified enrolment row: Anaya Roy; QF27ECE019; B.Tech Electronics and Communication Engineering; batch 2027; active."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "QF-27-FINAL",
+     "COE-QF019"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXT-09",
+  "type": "ineligible: external",
+  "why": "The official academic register proves one active, uncleared backlog on the application date, which is independently disqualifying.",
+  "question": "Does Dev Malhotra (OM27IT122) qualify for OrbitalMesh's 2027 campus placement drive? Application date: 19 December 2026.",
+  "documents": [
+   {
+    "id": "LAB_9_26",
+    "text": "Department notice: The computer laboratory will be unavailable from 1 PM to 3 PM on Friday for scheduled maintenance. No recruitment or examination criteria are changed."
+   },
+   {
+    "id": "PORTAL-09-09",
+    "text": "Placement portal export: OM27IT122 | Dev Malhotra | OrbitalMesh | Form status: Submitted. This operational row does not represent an eligibility approval."
+   },
+   {
+    "id": "RESULT-OM122",
+    "text": "Official final cumulative transcript: Dev Malhotra, OM27IT122. Overall CGPA: 8.61/10. Signed by Controller of Examinations."
+   },
+   {
+    "id": "BLOG-09-15",
+    "text": "Unofficial student-maintained placement tracker: OrbitalMesh usually accepts applicants around the stated cutoff. The tracker is crowd-sourced and has no company approval."
+   },
+   {
+    "id": "FEE_9_23",
+    "text": "Accounts counter receipt: Dev Malhotra, OM27IT122. Semester tuition payment received and posted. Payment status is maintained separately from campus placement eligibility."
+   },
+   {
+    "id": "SEM-09-06",
+    "text": "Examination portal table: OM27IT122 | Dev Malhotra | Semester VI SGPA: 9.10 | Result: Declared. This is a semester grade and is not the overall cumulative CGPA."
+   },
+   {
+    "id": "hostel/09/04",
+    "text": "Hostel office note: Dev Malhotra has submitted the semester-break room confirmation. This administrative entry is unrelated to academic eligibility."
+   },
+   {
+    "id": "MAIL_9_05",
+    "text": "From: Placement Office. To: Dev. Subject: Application received. Your OrbitalMesh application is visible in the portal. Receipt of an application does not certify that eligibility conditions are met."
+   },
+   {
+    "id": "REG-OM122",
+    "text": "Registrar record: Dev Malhotra; OM27IT122; B.Tech Information Technology; graduating batch 2027; enrolment active."
+   },
+   {
+    "id": "IDCARD_9_14",
+    "text": "College identity-card database: Dev Malhotra | OM27IT122 | Department: B.Tech IT. Card record confirms identity details but does not certify marks or backlog status."
+   },
+   {
+    "id": "session/09/25",
+    "text": "Company pre-placement talk schedule: OrbitalMesh session planned for 23 December 2026. Attendance at the session is not a substitute for meeting the written eligibility policy."
+   },
+   {
+    "id": "rumour/09/10",
+    "text": "Casual note from a class representative: Heard from a senior that OrbitalMesh is relaxing the criteria this year. No official source or approved amendment was shared."
+   },
+   {
+    "id": "TPO-09-24",
+    "text": "Internal TPO reminder: Students must check company-approved final notices. Forwarded messages, informal spreadsheets and unapproved drafts must not be treated as policy."
+   },
+   {
+    "id": "MSG-09-18",
+    "text": "Student message: The portal asks us to choose eligible or not eligible. Just click eligible, otherwise it may block submission. This is not evidence about the company's requirements."
+   },
+   {
+    "id": "attn/09/16",
+    "text": "Attendance ERP row: OM27IT122 | Dev Malhotra | B.Tech IT | Semester VII attendance: 88%. Generated for routine departmental monitoring; attendance is not listed as a condition in the supplied company policy."
+   },
+   {
+    "id": "school/09/07",
+    "text": "Document verification desk: Dev Malhotra, OM27IT122. Class X certificate upload marked 'received'. This receipt does not state the student's percentage or validate any company cutoff."
+   },
+   {
+    "id": "ALUMNI_9_11",
+    "text": "Alumni chat: I was selected by OrbitalMesh a few years ago. Criteria change between recruitment cycles, so my batch's experience should not be used as the current policy."
+   },
+   {
+    "id": "draft/09/22",
+    "text": "DRAFT — OrbitalMesh campus drive. A preliminary planning sheet mentions a proposed CGPA threshold of 6.50. Footer: Unapproved draft, not valid for eligibility decisions."
+   },
+   {
+    "id": "WA_9_20",
+    "text": "WhatsApp, class group: Dev ka form submit ho gaya. I think company shortlist kar legi, bas wait karo. This is student discussion, not an official eligibility confirmation."
+   },
+   {
+    "id": "lib/09/13",
+    "text": "Library ledger note: Dev Malhotra returned the borrowed reference book on 14 December 2026. No placement eligibility information is recorded."
+   },
+   {
+    "id": "SIMILAR_9_02",
+    "text": "Department directory row: Dev Malik | University ID OM27IT112 | Branch B.Tech CSE | Batch 2027. This is a separate student record, not the applicant named in the question."
+   },
+   {
+    "id": "OM-DRIVE-FINAL",
+    "text": "ORBITALMESH — 2027 UNIVERSITY HIRING POLICY. FINAL, signed by Director of Campus Talent on 1 December 2026. Eligible batch: 2027. Eligible programmes: B.Tech IT, CSE and ECE. Overall cumulative CGPA must be at least 7.00/10. At least zero active backlogs are permitted: any active backlog on the application date makes the applicant ineligible. Previously cleared backlogs are not active. No additional academic condition applies."
+   },
+   {
+    "id": "HELPDESK-09-12",
+    "text": "From: Examination Helpdesk. Your request for a document copy has been logged. Only a signed examination record or official correction establishes the final marks on record."
+   },
+   {
+    "id": "event/09/19",
+    "text": "Participation certificate register: Dev Malhotra (OM27IT122) attended the departmental technical event. This entry records attendance at an event only."
+   },
+   {
+    "id": "intern/09/01",
+    "text": "OrbitalMesh internship brochure for Summer 2026: This is a separate internship intake and does not amend the 2027 campus recruitment policy."
+   },
+   {
+    "id": "OLDPOL-09-21",
+    "text": "OrbitalMesh campus recruitment circular, previous cycle: applies to the 2025-26 graduating batch only. Its requirements do not govern the 2027 recruitment drive."
+   },
+   {
+    "id": "SCAN_9_08",
+    "text": "Scanned application-form text: Applicant — Dev Malhotra; University ID — OM27IT122; Branch — B.Tech IT; Batch — 2027. Applicant-entered profile information; not a certified examination record."
+   },
+   {
+    "id": "BONAFIDE-09-03",
+    "text": "Student section note: Bonafide certificate issued to Dev Malhotra (OM27IT122) for a scholarship application. The certificate confirms enrolment only where explicitly stated."
+   },
+   {
+    "id": "BL-OM122",
+    "text": "Academic ERP — Certified backlog snapshot dated 19 December 2026. Dev Malhotra, OM27IT122. Active backlog count: 1. Course: Data Structures, Semester VI. Result status: NOT CLEARED; supplementary examination pending."
+   },
+   {
+    "id": "RECEIPT_9_17",
+    "text": "Portal audit receipt: OM27IT122; OrbitalMesh; application timestamp recorded; status 'Received'. This is evidence of submission, not of eligibility."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "OM-DRIVE-FINAL",
+     "BL-OM122"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXT-10",
+  "type": "ineligible: external",
+  "why": "The applicant is enrolled in B.Tech CSE, which is not among the only two branches accepted by the final policy.",
+  "question": "Does Rhea Kapoor (HM27CSE058) qualify for HelioMed Devices' 2027 campus placement drive? Application date: 19 December 2026.",
+  "documents": [
+   {
+    "id": "HOSTEL-10-08",
+    "text": "Hostel office note: Rhea Kapoor has submitted the semester-break room confirmation. This administrative entry is unrelated to academic eligibility."
+   },
+   {
+    "id": "DRAFT-10-05",
+    "text": "DRAFT — HelioMed Devices campus drive. A preliminary planning sheet mentions a proposed CGPA threshold of 6.50. Footer: Unapproved draft, not valid for eligibility decisions."
+   },
+   {
+    "id": "MSG-10-14",
+    "text": "Student message: The portal asks us to choose eligible or not eligible. Just click eligible, otherwise it may block submission. This is not evidence about the company's requirements."
+   },
+   {
+    "id": "FEE-10-17",
+    "text": "Accounts counter receipt: Rhea Kapoor, HM27CSE058. Semester tuition payment received and posted. Payment status is maintained separately from campus placement eligibility."
+   },
+   {
+    "id": "REG-HM058",
+    "text": "Registrar's Office certificate: Rhea Kapoor, HM27CSE058. Programme: B.Tech Computer Science and Engineering. Graduating batch 2027. Enrolment status: Active."
+   },
+   {
+    "id": "ATTN_10_04",
+    "text": "Attendance ERP row: HM27CSE058 | Rhea Kapoor | B.Tech CSE | Semester VII attendance: 88%. Generated for routine departmental monitoring; attendance is not listed as a condition in the supplied company policy."
+   },
+   {
+    "id": "helpdesk/10/03",
+    "text": "From: Examination Helpdesk. Your request for a document copy has been logged. Only a signed examination record or official correction establishes the final marks on record."
+   },
+   {
+    "id": "COE-HM058",
+    "text": "Controller-certified final consolidated result: Rhea Kapoor, HM27CSE058. Overall cumulative CGPA: 8.44/10. Declared 16 December 2026."
+   },
+   {
+    "id": "event/10/06",
+    "text": "Participation certificate register: Rhea Kapoor (HM27CSE058) attended the departmental technical event. This entry records attendance at an event only."
+   },
+   {
+    "id": "BONAFIDE-10-26",
+    "text": "Student section note: Bonafide certificate issued to Rhea Kapoor (HM27CSE058) for a scholarship application. The certificate confirms enrolment only where explicitly stated."
+   },
+   {
+    "id": "PORTAL-10-23",
+    "text": "Placement portal export: HM27CSE058 | Rhea Kapoor | HelioMed Devices | Form status: Submitted. This operational row does not represent an eligibility approval."
+   },
+   {
+    "id": "ALUMNI-10-11",
+    "text": "Alumni chat: I was selected by HelioMed Devices a few years ago. Criteria change between recruitment cycles, so my batch's experience should not be used as the current policy."
+   },
+   {
+    "id": "tpo/10/09",
+    "text": "Internal TPO reminder: Students must check company-approved final notices. Forwarded messages, informal spreadsheets and unapproved drafts must not be treated as policy."
+   },
+   {
+    "id": "LIB_10_07",
+    "text": "Library ledger note: Rhea Kapoor returned the borrowed reference book on 14 December 2026. No placement eligibility information is recorded."
+   },
+   {
+    "id": "idcard/10/18",
+    "text": "College identity-card database: Rhea Kapoor | HM27CSE058 | Department: B.Tech CSE. Card record confirms identity details but does not certify marks or backlog status."
+   },
+   {
+    "id": "BL-HM058",
+    "text": "Certified academic backlog extract: Rhea Kapoor, HM27CSE058. Active backlog count: ZERO on 19 December 2026."
+   },
+   {
+    "id": "blog/10/15",
+    "text": "Unofficial student-maintained placement tracker: HelioMed Devices usually accepts applicants around the stated cutoff. The tracker is crowd-sourced and has no company approval."
+   },
+   {
+    "id": "INTERN_10_01",
+    "text": "HelioMed Devices internship brochure for Summer 2026: This is a separate internship intake and does not amend the 2027 campus recruitment policy."
+   },
+   {
+    "id": "MAIL_10_25",
+    "text": "From: Placement Office. To: Rhea. Subject: Application received. Your HelioMed Devices application is visible in the portal. Receipt of an application does not certify that eligibility conditions are met."
+   },
+   {
+    "id": "LAB_10_19",
+    "text": "Department notice: The computer laboratory will be unavailable from 1 PM to 3 PM on Friday for scheduled maintenance. No recruitment or examination criteria are changed."
+   },
+   {
+    "id": "school/10/12",
+    "text": "Document verification desk: Rhea Kapoor, HM27CSE058. Class X certificate upload marked 'received'. This receipt does not state the student's percentage or validate any company cutoff."
+   },
+   {
+    "id": "SESSION-10-02",
+    "text": "Company pre-placement talk schedule: HelioMed Devices session planned for 23 December 2026. Attendance at the session is not a substitute for meeting the written eligibility policy."
+   },
+   {
+    "id": "OLDPOL_10_16",
+    "text": "HelioMed Devices campus recruitment circular, previous cycle: applies to the 2025-26 graduating batch only. Its requirements do not govern the 2027 recruitment drive."
+   },
+   {
+    "id": "HMD-POL-FINAL",
+    "text": "HELIOMED DEVICES — CAMPUS HIRING POLICY HMD-2027. FINAL, approved 11 December 2026. Only B.Tech ECE and B.Tech Biomedical Engineering students graduating in 2027 may apply. Minimum official overall CGPA is 7.00/10. Zero active backlogs required on application date. Branch eligibility is limited to the two programmes named above; no equivalence or exception route is provided. This final notice supersedes the draft."
+   },
+   {
+    "id": "RUMOUR-10-20",
+    "text": "Casual note from a class representative: Heard from a senior that HelioMed Devices is relaxing the criteria this year. No official source or approved amendment was shared."
+   },
+   {
+    "id": "SEM_10_10",
+    "text": "Examination portal table: HM27CSE058 | Rhea Kapoor | Semester VI SGPA: 9.10 | Result: Declared. This is a semester grade and is not the overall cumulative CGPA."
+   },
+   {
+    "id": "similar/10/24",
+    "text": "Department directory row: Rhea Kapoor | University ID HM27ECE085 | Branch B.Tech ECE | Batch 2027. This is a separate student record, not the applicant named in the question."
+   },
+   {
+    "id": "wa/10/21",
+    "text": "WhatsApp, class group: Rhea ka form submit ho gaya. I think company shortlist kar legi, bas wait karo. This is student discussion, not an official eligibility confirmation."
+   },
+   {
+    "id": "SCAN_10_13",
+    "text": "Scanned application-form text: Applicant — Rhea Kapoor; University ID — HM27CSE058; Branch — B.Tech CSE; Batch — 2027. Applicant-entered profile information; not a certified examination record."
+   },
+   {
+    "id": "RECEIPT_10_22",
+    "text": "Portal audit receipt: HM27CSE058; HelioMed Devices; application timestamp recorded; status 'Received'. This is evidence of submission, not of eligibility."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "HMD-POL-FINAL",
+     "REG-HM058"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXT-11",
+  "type": "ineligible: external",
+  "why": "His verified Class XII Mathematics score is 59.50%, below the mandatory 60% requirement, regardless of his qualifying CGPA and clear backlog status.",
+  "question": "Does Samar Verma (BD27EEE044) qualify for BlueDune Energy's 2027 campus placement drive? Application date: 19 December 2026.",
+  "documents": [
+   {
+    "id": "FEE-11-10",
+    "text": "Accounts counter receipt: Samar Verma, BD27EEE044. Semester tuition payment received and posted. Payment status is maintained separately from campus placement eligibility."
+   },
+   {
+    "id": "SCHOOL-11-25",
+    "text": "Document verification desk: Samar Verma, BD27EEE044. Class X certificate upload marked 'received'. This receipt does not state the student's percentage or validate any company cutoff."
+   },
+   {
+    "id": "HOSTEL_11_18",
+    "text": "Hostel office note: Samar Verma has submitted the semester-break room confirmation. This administrative entry is unrelated to academic eligibility."
+   },
+   {
+    "id": "RECEIPT_11_24",
+    "text": "Portal audit receipt: BD27EEE044; BlueDune Energy; application timestamp recorded; status 'Received'. This is evidence of submission, not of eligibility."
+   },
+   {
+    "id": "idcard/11/11",
+    "text": "College identity-card database: Samar Verma | BD27EEE044 | Department: B.Tech EEE. Card record confirms identity details but does not certify marks or backlog status."
+   },
+   {
+    "id": "ALUMNI_11_06",
+    "text": "Alumni chat: I was selected by BlueDune Energy a few years ago. Criteria change between recruitment cycles, so my batch's experience should not be used as the current policy."
+   },
+   {
+    "id": "BLOG-11-16",
+    "text": "Unofficial student-maintained placement tracker: BlueDune Energy usually accepts applicants around the stated cutoff. The tracker is crowd-sourced and has no company approval."
+   },
+   {
+    "id": "lib/11/02",
+    "text": "Library ledger note: Samar Verma returned the borrowed reference book on 14 December 2026. No placement eligibility information is recorded."
+   },
+   {
+    "id": "scan/11/14",
+    "text": "Scanned application-form text: Applicant — Samar Verma; University ID — BD27EEE044; Branch — B.Tech EEE; Batch — 2027. Applicant-entered profile information; not a certified examination record."
+   },
+   {
+    "id": "DRAFT-11-13",
+    "text": "DRAFT — BlueDune Energy campus drive. A preliminary planning sheet mentions a proposed CGPA threshold of 6.50. Footer: Unapproved draft, not valid for eligibility decisions."
+   },
+   {
+    "id": "OLDPOL-11-19",
+    "text": "BlueDune Energy campus recruitment circular, previous cycle: applies to the 2025-26 graduating batch only. Its requirements do not govern the 2027 recruitment drive."
+   },
+   {
+    "id": "MSG-11-22",
+    "text": "Student message: The portal asks us to choose eligible or not eligible. Just click eligible, otherwise it may block submission. This is not evidence about the company's requirements."
+   },
+   {
+    "id": "BDE-POLICY-F",
+    "text": "BLUEDUNE ENERGY — CAMPUS PLACEMENT POLICY BD-27. FINAL, approved 9 December 2026. Eligible 2027 batch: B.Tech EEE and ECE. Overall cumulative CGPA must be at least 7.00/10. Class XII Mathematics must be at least 60%; this condition is mandatory and has no alternate-subject route. Zero active backlogs required on the application date. This final policy replaces the earlier draft."
+   },
+   {
+    "id": "helpdesk/11/23",
+    "text": "From: Examination Helpdesk. Your request for a document copy has been logged. Only a signed examination record or official correction establishes the final marks on record."
+   },
+   {
+    "id": "BONAFIDE_11_21",
+    "text": "Student section note: Bonafide certificate issued to Samar Verma (BD27EEE044) for a scholarship application. The certificate confirms enrolment only where explicitly stated."
+   },
+   {
+    "id": "BL-BD044",
+    "text": "Academic Records Office signed certificate dated 19 December 2026: Samar Verma, BD27EEE044; active backlog count 0."
+   },
+   {
+    "id": "TPO_11_03",
+    "text": "Internal TPO reminder: Students must check company-approved final notices. Forwarded messages, informal spreadsheets and unapproved drafts must not be treated as policy."
+   },
+   {
+    "id": "session/11/08",
+    "text": "Company pre-placement talk schedule: BlueDune Energy session planned for 23 December 2026. Attendance at the session is not a substitute for meeting the written eligibility policy."
+   },
+   {
+    "id": "REG-BD044",
+    "text": "Registrar record: Samar Verma, BD27EEE044; B.Tech Electrical and Electronics Engineering; batch 2027; enrolled."
+   },
+   {
+    "id": "portal/11/17",
+    "text": "Placement portal export: BD27EEE044 | Samar Verma | BlueDune Energy | Form status: Submitted. This operational row does not represent an eligibility approval."
+   },
+   {
+    "id": "SIMILAR-11-01",
+    "text": "Department directory row: Samar Varma | University ID BD27EEE404 | Branch B.Tech ECE | Batch 2027. This is a separate student record, not the applicant named in the question."
+   },
+   {
+    "id": "WA_11_09",
+    "text": "WhatsApp, class group: Samar ka form submit ho gaya. I think company shortlist kar legi, bas wait karo. This is student discussion, not an official eligibility confirmation."
+   },
+   {
+    "id": "COE-BD044",
+    "text": "Final consolidated result: Samar Verma, BD27EEE044. Overall cumulative CGPA 7.80/10. Certified by Controller of Examinations on 15 December 2026."
+   },
+   {
+    "id": "SEM-11-07",
+    "text": "Examination portal table: BD27EEE044 | Samar Verma | Semester VI SGPA: 9.10 | Result: Declared. This is a semester grade and is not the overall cumulative CGPA."
+   },
+   {
+    "id": "EVENT-11-04",
+    "text": "Participation certificate register: Samar Verma (BD27EEE044) attended the departmental technical event. This entry records attendance at an event only."
+   },
+   {
+    "id": "CBSE-XII-BD",
+    "text": "Board-issued Class XII marksheet verified by college: Samar Verma, BD27EEE044. Mathematics: 59.50%. Result final. Other subjects and aggregate shown separately."
+   },
+   {
+    "id": "ATTN_11_12",
+    "text": "Attendance ERP row: BD27EEE044 | Samar Verma | B.Tech EEE | Semester VII attendance: 88%. Generated for routine departmental monitoring; attendance is not listed as a condition in the supplied company policy."
+   },
+   {
+    "id": "rumour/11/20",
+    "text": "Casual note from a class representative: Heard from a senior that BlueDune Energy is relaxing the criteria this year. No official source or approved amendment was shared."
+   },
+   {
+    "id": "MAIL_11_15",
+    "text": "From: Placement Office. To: Samar. Subject: Application received. Your BlueDune Energy application is visible in the portal. Receipt of an application does not certify that eligibility conditions are met."
+   },
+   {
+    "id": "intern/11/05",
+    "text": "BlueDune Energy internship brochure for Summer 2026: This is a separate internship intake and does not amend the 2027 campus recruitment policy."
+   }
+  ],
+  "expected": {
+   "decision": "ineligible",
+   "evidence": [
+    [
+     "BDE-POLICY-F",
+     "CBSE-XII-BD"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXT-12",
+  "type": "insufficient_info: external",
+  "why": "The mandatory Class XII aggregate requirement cannot be checked because the official marksheet is pending; the other requirements are proven.",
+  "question": "Does Tara Menon (LA27IT073) qualify for LumenArc Systems' 2027 campus placement drive? Application date: 19 December 2026.",
+  "documents": [
+   {
+    "id": "RUMOUR-12-03",
+    "text": "Casual note from a class representative: Heard from a senior that LumenArc Systems is relaxing the criteria this year. No official source or approved amendment was shared."
+   },
+   {
+    "id": "similar/12/04",
+    "text": "Department directory row: Tara Mohan | University ID LA27IT037 | Branch B.Tech CSE | Batch 2027. This is a separate student record, not the applicant named in the question."
+   },
+   {
+    "id": "LAS-POL-27-F",
+    "text": "LUMENARC SYSTEMS — GRADUATE CAMPUS POLICY LA-27. FINAL, signed 6 December 2026. 2027 graduates in B.Tech IT or CSE may apply. Overall cumulative CGPA must be at least 7.50/10. Both Class X and Class XII aggregate percentages must be at least 60%. Zero active backlogs are required on the application date. All four conditions are mandatory; this final policy replaces all drafts."
+   },
+   {
+    "id": "MAIL_12_05",
+    "text": "From: Placement Office. To: Tara. Subject: Application received. Your LumenArc Systems application is visible in the portal. Receipt of an application does not certify that eligibility conditions are met."
+   },
+   {
+    "id": "EVENT_12_14",
+    "text": "Participation certificate register: Tara Menon (LA27IT073) attended the departmental technical event. This entry records attendance at an event only."
+   },
+   {
+    "id": "helpdesk/12/22",
+    "text": "From: Examination Helpdesk. Your request for a document copy has been logged. Only a signed examination record or official correction establishes the final marks on record."
+   },
+   {
+    "id": "bonafide/12/13",
+    "text": "Student section note: Bonafide certificate issued to Tara Menon (LA27IT073) for a scholarship application. The certificate confirms enrolment only where explicitly stated."
+   },
+   {
+    "id": "TPO-12-21",
+    "text": "Internal TPO reminder: Students must check company-approved final notices. Forwarded messages, informal spreadsheets and unapproved drafts must not be treated as policy."
+   },
+   {
+    "id": "oldpol/12/07",
+    "text": "LumenArc Systems campus recruitment circular, previous cycle: applies to the 2025-26 graduating batch only. Its requirements do not govern the 2027 recruitment drive."
+   },
+   {
+    "id": "receipt/12/16",
+    "text": "Portal audit receipt: LA27IT073; LumenArc Systems; application timestamp recorded; status 'Received'. This is evidence of submission, not of eligibility."
+   },
+   {
+    "id": "MSG_12_23",
+    "text": "Student message: The portal asks us to choose eligible or not eligible. Just click eligible, otherwise it may block submission. This is not evidence about the company's requirements."
+   },
+   {
+    "id": "REG-LA073",
+    "text": "Registrar-certified enrolment record: Tara Menon, LA27IT073; B.Tech Information Technology; 2027 graduating batch; active enrolment."
+   },
+   {
+    "id": "WA-12-18",
+    "text": "WhatsApp, class group: Tara ka form submit ho gaya. I think company shortlist kar legi, bas wait karo. This is student discussion, not an official eligibility confirmation."
+   },
+   {
+    "id": "SCHOOL_12_08",
+    "text": "Document verification desk: Tara Menon, LA27IT073. Class X certificate upload marked 'received'. This receipt does not state the student's percentage or validate any company cutoff."
+   },
+   {
+    "id": "BL-LA073",
+    "text": "Certified backlog status report: Tara Menon, LA27IT073. Active backlog count: 0, as of application date 19 December 2026."
+   },
+   {
+    "id": "SCAN-12-12",
+    "text": "Scanned application-form text: Applicant — Tara Menon; University ID — LA27IT073; Branch — B.Tech IT; Batch — 2027. Applicant-entered profile information; not a certified examination record."
+   },
+   {
+    "id": "HOSTEL-12-24",
+    "text": "Hostel office note: Tara Menon has submitted the semester-break room confirmation. This administrative entry is unrelated to academic eligibility."
+   },
+   {
+    "id": "COE-LA073",
+    "text": "Final official consolidated transcript: Tara Menon, LA27IT073. Overall cumulative CGPA 8.02/10, declared 17 December 2026."
+   },
+   {
+    "id": "BOARD-X-LA073",
+    "text": "Class X board marksheet verified by the college: Tara Menon, LA27IT073. Aggregate 82.40%. Document checked against the board portal."
+   },
+   {
+    "id": "BOARD-XII-PEND",
+    "text": "School examination office scanned-form note: Tara Menon, LA27IT073. Class XII duplicate marksheet request submitted to the board; final percentage field marked 'Awaiting board-issued result copy'. No verified Class XII aggregate is currently available in the student file."
+   },
+   {
+    "id": "SESSION-12-15",
+    "text": "Company pre-placement talk schedule: LumenArc Systems session planned for 23 December 2026. Attendance at the session is not a substitute for meeting the written eligibility policy."
+   },
+   {
+    "id": "intern/12/19",
+    "text": "LumenArc Systems internship brochure for Summer 2026: This is a separate internship intake and does not amend the 2027 campus recruitment policy."
+   },
+   {
+    "id": "LIB_12_11",
+    "text": "Library ledger note: Tara Menon returned the borrowed reference book on 14 December 2026. No placement eligibility information is recorded."
+   },
+   {
+    "id": "BLOG_12_17",
+    "text": "Unofficial student-maintained placement tracker: LumenArc Systems usually accepts applicants around the stated cutoff. The tracker is crowd-sourced and has no company approval."
+   },
+   {
+    "id": "attn/12/01",
+    "text": "Attendance ERP row: LA27IT073 | Tara Menon | B.Tech IT | Semester VII attendance: 88%. Generated for routine departmental monitoring; attendance is not listed as a condition in the supplied company policy."
+   },
+   {
+    "id": "LAB-12-06",
+    "text": "Department notice: The computer laboratory will be unavailable from 1 PM to 3 PM on Friday for scheduled maintenance. No recruitment or examination criteria are changed."
+   },
+   {
+    "id": "IDCARD_12_02",
+    "text": "College identity-card database: Tara Menon | LA27IT073 | Department: B.Tech IT. Card record confirms identity details but does not certify marks or backlog status."
+   },
+   {
+    "id": "DRAFT_12_20",
+    "text": "DRAFT — LumenArc Systems campus drive. A preliminary planning sheet mentions a proposed CGPA threshold of 6.50. Footer: Unapproved draft, not valid for eligibility decisions."
+   },
+   {
+    "id": "ALUMNI-12-09",
+    "text": "Alumni chat: I was selected by LumenArc Systems a few years ago. Criteria change between recruitment cycles, so my batch's experience should not be used as the current policy."
+   },
+   {
+    "id": "sem/12/10",
+    "text": "Examination portal table: LA27IT073 | Tara Menon | Semester VI SGPA: 9.10 | Result: Declared. This is a semester grade and is not the overall cumulative CGPA."
+   }
+  ],
+  "expected": {
+   "decision": "insufficient_info",
+   "evidence": [
+    [
+     "LAS-POL-27-F",
+     "BOARD-XII-PEND"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXT-13",
+  "type": "insufficient_info: external",
+  "why": "Two signed, equally authoritative final backlog certificates for the same student and date conflict between zero and one active backlog.",
+  "question": "Does Aditya Bose (MT27CSE026) qualify for Marigold Tech's 2027 campus placement drive? Application date: 19 December 2026.",
+  "documents": [
+   {
+    "id": "IDCARD-13-17",
+    "text": "College identity-card database: Aditya Bose | MT27CSE026 | Department: B.Tech CSE. Card record confirms identity details but does not certify marks or backlog status."
+   },
+   {
+    "id": "SCAN-13-20",
+    "text": "Scanned application-form text: Applicant — Aditya Bose; University ID — MT27CSE026; Branch — B.Tech CSE; Batch — 2027. Applicant-entered profile information; not a certified examination record."
+   },
+   {
+    "id": "tpo/13/12",
+    "text": "Internal TPO reminder: Students must check company-approved final notices. Forwarded messages, informal spreadsheets and unapproved drafts must not be treated as policy."
+   },
+   {
+    "id": "DRAFT_13_19",
+    "text": "DRAFT — Marigold Tech campus drive. A preliminary planning sheet mentions a proposed CGPA threshold of 6.50. Footer: Unapproved draft, not valid for eligibility decisions."
+   },
+   {
+    "id": "msg/13/06",
+    "text": "Student message: The portal asks us to choose eligible or not eligible. Just click eligible, otherwise it may block submission. This is not evidence about the company's requirements."
+   },
+   {
+    "id": "MGT-27-FINAL",
+    "text": "MARIGOLD TECH — UNIVERSITY RECRUITMENT POLICY MGT-27. FINAL, approved 12 December 2026. Eligible programmes are B.Tech CSE and IT, graduating in 2027. Latest official overall cumulative CGPA must be at least 7.50/10. No active backlogs are permitted on the application date. Cleared historic backlogs are acceptable. Semester grades are not substitutes for cumulative CGPA. This is the final policy and supersedes the draft."
+   },
+   {
+    "id": "HELPDESK-13-23",
+    "text": "From: Examination Helpdesk. Your request for a document copy has been logged. Only a signed examination record or official correction establishes the final marks on record."
+   },
+   {
+    "id": "blog/13/21",
+    "text": "Unofficial student-maintained placement tracker: Marigold Tech usually accepts applicants around the stated cutoff. The tracker is crowd-sourced and has no company approval."
+   },
+   {
+    "id": "SCHOOL_13_01",
+    "text": "Document verification desk: Aditya Bose, MT27CSE026. Class X certificate upload marked 'received'. This receipt does not state the student's percentage or validate any company cutoff."
+   },
+   {
+    "id": "BL-MT026-B",
+    "text": "Academic Records Office — SIGNED backlog certificate, issued 19 December 2026, record reference AR/BL/026-B. Aditya Bose, MT27CSE026. Active backlog count: ONE, subject: Operating Systems, Semester VI. Final verified status. No correction or cancellation is noted on either certificate."
+   },
+   {
+    "id": "BL-MT026-A",
+    "text": "Academic Records Office — SIGNED backlog certificate, issued 19 December 2026, record reference AR/BL/026-A. Aditya Bose, MT27CSE026. Active backlog count: ZERO. Final verified status."
+   },
+   {
+    "id": "REG-MT026",
+    "text": "Registrar's certificate: Aditya Bose, MT27CSE026; B.Tech Computer Science and Engineering; 2027 graduating batch; enrolled."
+   },
+   {
+    "id": "hostel/13/24",
+    "text": "Hostel office note: Aditya Bose has submitted the semester-break room confirmation. This administrative entry is unrelated to academic eligibility."
+   },
+   {
+    "id": "ATTN-13-08",
+    "text": "Attendance ERP row: MT27CSE026 | Aditya Bose | B.Tech CSE | Semester VII attendance: 88%. Generated for routine departmental monitoring; attendance is not listed as a condition in the supplied company policy."
+   },
+   {
+    "id": "EVENT-13-05",
+    "text": "Participation certificate register: Aditya Bose (MT27CSE026) attended the departmental technical event. This entry records attendance at an event only."
+   },
+   {
+    "id": "INTERN-13-02",
+    "text": "Marigold Tech internship brochure for Summer 2026: This is a separate internship intake and does not amend the 2027 campus recruitment policy."
+   },
+   {
+    "id": "SIMILAR_13_07",
+    "text": "Department directory row: Aditya Basu | University ID MT27CSE062 | Branch B.Tech IT | Batch 2027. This is a separate student record, not the applicant named in the question."
+   },
+   {
+    "id": "mail/13/15",
+    "text": "From: Placement Office. To: Aditya. Subject: Application received. Your Marigold Tech application is visible in the portal. Receipt of an application does not certify that eligibility conditions are met."
+   },
+   {
+    "id": "OLDPOL_13_22",
+    "text": "Marigold Tech campus recruitment circular, previous cycle: applies to the 2025-26 graduating batch only. Its requirements do not govern the 2027 recruitment drive."
+   },
+   {
+    "id": "lab/13/03",
+    "text": "Department notice: The computer laboratory will be unavailable from 1 PM to 3 PM on Friday for scheduled maintenance. No recruitment or examination criteria are changed."
+   },
+   {
+    "id": "RECEIPT-13-14",
+    "text": "Portal audit receipt: MT27CSE026; Marigold Tech; application timestamp recorded; status 'Received'. This is evidence of submission, not of eligibility."
+   },
+   {
+    "id": "BONAFIDE_13_16",
+    "text": "Student section note: Bonafide certificate issued to Aditya Bose (MT27CSE026) for a scholarship application. The certificate confirms enrolment only where explicitly stated."
+   },
+   {
+    "id": "COE-MT026",
+    "text": "Controller-certified final consolidated marksheet: Aditya Bose, MT27CSE026; overall cumulative CGPA 7.86/10; final result declared 18 December 2026."
+   },
+   {
+    "id": "PORTAL-13-11",
+    "text": "Placement portal export: MT27CSE026 | Aditya Bose | Marigold Tech | Form status: Submitted. This operational row does not represent an eligibility approval."
+   },
+   {
+    "id": "WA_13_10",
+    "text": "WhatsApp, class group: Aditya ka form submit ho gaya. I think company shortlist kar legi, bas wait karo. This is student discussion, not an official eligibility confirmation."
+   },
+   {
+    "id": "ALUMNI_13_04",
+    "text": "Alumni chat: I was selected by Marigold Tech a few years ago. Criteria change between recruitment cycles, so my batch's experience should not be used as the current policy."
+   },
+   {
+    "id": "session/13/18",
+    "text": "Company pre-placement talk schedule: Marigold Tech session planned for 23 December 2026. Attendance at the session is not a substitute for meeting the written eligibility policy."
+   },
+   {
+    "id": "rumour/13/09",
+    "text": "Casual note from a class representative: Heard from a senior that Marigold Tech is relaxing the criteria this year. No official source or approved amendment was shared."
+   },
+   {
+    "id": "LIB_13_25",
+    "text": "Library ledger note: Aditya Bose returned the borrowed reference book on 14 December 2026. No placement eligibility information is recorded."
+   },
+   {
+    "id": "SEM_13_13",
+    "text": "Examination portal table: MT27CSE026 | Aditya Bose | Semester VI SGPA: 9.10 | Result: Declared. This is a semester grade and is not the overall cumulative CGPA."
+   }
+  ],
+  "expected": {
+   "decision": "insufficient_info",
+   "evidence": [
+    [
+     "MGT-27-FINAL",
+     "BL-MT026-A",
+     "BL-MT026-B"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXT-14",
+  "type": "insufficient_info: external",
+  "why": "The required overall cumulative CGPA is not yet declared; the available 8.40 is only a semester SGPA and cannot establish the cutoff.",
+  "question": "Does Pooja Saini (VW27CSE095) qualify for VertexWave's 2027 campus placement drive? Application date: 19 December 2026.",
+  "documents": [
+   {
+    "id": "PORTAL_14_09",
+    "text": "Placement portal export: VW27CSE095 | Pooja Saini | VertexWave | Form status: Submitted. This operational row does not represent an eligibility approval."
+   },
+   {
+    "id": "BONAFIDE-14-04",
+    "text": "Student section note: Bonafide certificate issued to Pooja Saini (VW27CSE095) for a scholarship application. The certificate confirms enrolment only where explicitly stated."
+   },
+   {
+    "id": "SEM-SGPA-095",
+    "text": "Examination portal result row: Pooja Saini, VW27CSE095; Semester VII SGPA 8.40; result declared. This is not the overall cumulative CGPA."
+   },
+   {
+    "id": "helpdesk/14/14",
+    "text": "From: Examination Helpdesk. Your request for a document copy has been logged. Only a signed examination record or official correction establishes the final marks on record."
+   },
+   {
+    "id": "MAIL-14-10",
+    "text": "From: Placement Office. To: Pooja. Subject: Application received. Your VertexWave application is visible in the portal. Receipt of an application does not certify that eligibility conditions are met."
+   },
+   {
+    "id": "HOSTEL_14_06",
+    "text": "Hostel office note: Pooja Saini has submitted the semester-break room confirmation. This administrative entry is unrelated to academic eligibility."
+   },
+   {
+    "id": "SIMILAR-14-01",
+    "text": "Department directory row: Pooja Sahni | University ID VW27CSE059 | Branch B.Tech IT | Batch 2027. This is a separate student record, not the applicant named in the question."
+   },
+   {
+    "id": "RUMOUR_14_12",
+    "text": "Casual note from a class representative: Heard from a senior that VertexWave is relaxing the criteria this year. No official source or approved amendment was shared."
+   },
+   {
+    "id": "oldpol/14/05",
+    "text": "VertexWave campus recruitment circular, previous cycle: applies to the 2025-26 graduating batch only. Its requirements do not govern the 2027 recruitment drive."
+   },
+   {
+    "id": "INTERN-14-07",
+    "text": "VertexWave internship brochure for Summer 2026: This is a separate internship intake and does not amend the 2027 campus recruitment policy."
+   },
+   {
+    "id": "receipt/14/08",
+    "text": "Portal audit receipt: VW27CSE095; VertexWave; application timestamp recorded; status 'Received'. This is evidence of submission, not of eligibility."
+   },
+   {
+    "id": "REG-VW095",
+    "text": "Registrar-certified student record: Pooja Saini, VW27CSE095; B.Tech Computer Science and Engineering; graduating batch 2027; enrolled."
+   },
+   {
+    "id": "SCHOOL_14_03",
+    "text": "Document verification desk: Pooja Saini, VW27CSE095. Class X certificate upload marked 'received'. This receipt does not state the student's percentage or validate any company cutoff."
+   },
+   {
+    "id": "attn/14/17",
+    "text": "Attendance ERP row: VW27CSE095 | Pooja Saini | B.Tech CSE | Semester VII attendance: 88%. Generated for routine departmental monitoring; attendance is not listed as a condition in the supplied company policy."
+   },
+   {
+    "id": "MSG-14-22",
+    "text": "Student message: The portal asks us to choose eligible or not eligible. Just click eligible, otherwise it may block submission. This is not evidence about the company's requirements."
+   },
+   {
+    "id": "DRAFT_14_15",
+    "text": "DRAFT — VertexWave campus drive. A preliminary planning sheet mentions a proposed CGPA threshold of 6.50. Footer: Unapproved draft, not valid for eligibility decisions."
+   },
+   {
+    "id": "EVENT-14-13",
+    "text": "Participation certificate register: Pooja Saini (VW27CSE095) attended the departmental technical event. This entry records attendance at an event only."
+   },
+   {
+    "id": "tpo/14/11",
+    "text": "Internal TPO reminder: Students must check company-approved final notices. Forwarded messages, informal spreadsheets and unapproved drafts must not be treated as policy."
+   },
+   {
+    "id": "wa/14/02",
+    "text": "WhatsApp, class group: Pooja ka form submit ho gaya. I think company shortlist kar legi, bas wait karo. This is student discussion, not an official eligibility confirmation."
+   },
+   {
+    "id": "SESSION-14-25",
+    "text": "Company pre-placement talk schedule: VertexWave session planned for 23 December 2026. Attendance at the session is not a substitute for meeting the written eligibility policy."
+   },
+   {
+    "id": "BL-VW095",
+    "text": "Academic Records Office certificate: Pooja Saini, VW27CSE095. Active backlog count: zero. Status current as of 19 December 2026."
+   },
+   {
+    "id": "ALUMNI-14-19",
+    "text": "Alumni chat: I was selected by VertexWave a few years ago. Criteria change between recruitment cycles, so my batch's experience should not be used as the current policy."
+   },
+   {
+    "id": "LIB_14_18",
+    "text": "Library ledger note: Pooja Saini returned the borrowed reference book on 14 December 2026. No placement eligibility information is recorded."
+   },
+   {
+    "id": "SCAN_14_21",
+    "text": "Scanned application-form text: Applicant — Pooja Saini; University ID — VW27CSE095; Branch — B.Tech CSE; Batch — 2027. Applicant-entered profile information; not a certified examination record."
+   },
+   {
+    "id": "VW-POLICY-27",
+    "text": "VERTEXWAVE — CAMPUS RECRUITMENT POLICY VW27. FINAL, approved 8 December 2026. Applicants must be 2027 graduating students in B.Tech CSE or IT. Latest official overall cumulative CGPA must be at least 7.00/10. Zero active backlogs are mandatory on the application date. Semester SGPA is not acceptable as a replacement for overall CGPA. This final policy supersedes the draft and older policies."
+   },
+   {
+    "id": "blog/14/23",
+    "text": "Unofficial student-maintained placement tracker: VertexWave usually accepts applicants around the stated cutoff. The tracker is crowd-sourced and has no company approval."
+   },
+   {
+    "id": "IDCARD_14_24",
+    "text": "College identity-card database: Pooja Saini | VW27CSE095 | Department: B.Tech CSE. Card record confirms identity details but does not certify marks or backlog status."
+   },
+   {
+    "id": "fee/14/20",
+    "text": "Accounts counter receipt: Pooja Saini, VW27CSE095. Semester tuition payment received and posted. Payment status is maintained separately from campus placement eligibility."
+   },
+   {
+    "id": "LAB-14-16",
+    "text": "Department notice: The computer laboratory will be unavailable from 1 PM to 3 PM on Friday for scheduled maintenance. No recruitment or examination criteria are changed."
+   },
+   {
+    "id": "RESULT-PEND-095",
+    "text": "Controller of Examinations — Result publication status notice. Pooja Saini, VW27CSE095. Semester VII evaluation is complete but the consolidated overall CGPA has not yet been declared. Portal status: 'Result pending publication'. No final overall CGPA value is issued in this notice."
+   }
+  ],
+  "expected": {
+   "decision": "insufficient_info",
+   "evidence": [
+    [
+     "VW-POLICY-27",
+     "RESULT-PEND-095"
+    ]
+   ]
+  }
+ },
+ {
+  "case_id": "EXT-15",
+  "type": "insufficient_info: external",
+  "why": "His CGPA is below the first route's 8.00 threshold, while the alternative GATE score is still unverified, so neither qualifying route is established nor disproved.",
+  "question": "Does Naman Gulati (SD27ECE039) qualify for Saffron Dynamics' 2027 campus placement drive? Application date: 19 December 2026.",
+  "documents": [
+   {
+    "id": "school/15/10",
+    "text": "Document verification desk: Naman Gulati, SD27ECE039. Class X certificate upload marked 'received'. This receipt does not state the student's percentage or validate any company cutoff."
+   },
+   {
+    "id": "LAB-15-06",
+    "text": "Department notice: The computer laboratory will be unavailable from 1 PM to 3 PM on Friday for scheduled maintenance. No recruitment or examination criteria are changed."
+   },
+   {
+    "id": "DRAFT-15-18",
+    "text": "DRAFT — Saffron Dynamics campus drive. A preliminary planning sheet mentions a proposed CGPA threshold of 6.50. Footer: Unapproved draft, not valid for eligibility decisions."
+   },
+   {
+    "id": "MSG-15-24",
+    "text": "Student message: The portal asks us to choose eligible or not eligible. Just click eligible, otherwise it may block submission. This is not evidence about the company's requirements."
+   },
+   {
+    "id": "SD-27-FINAL-POL",
+    "text": "SAFFRON DYNAMICS — GRADUATE ENGINEERING CAMPUS POLICY SD-27. FINAL, signed 4 December 2026. Eligible applicants: 2027 graduates from B.Tech ECE or Electrical Engineering. Academic qualification may be met by either (A) official overall cumulative CGPA of 8.00/10 or higher, OR (B) verified GATE 2026 score of 450 or higher in an accepted paper. Either route is sufficient. Zero active backlogs are mandatory. No other academic route is permitted. This final policy replaces all drafts."
+   },
+   {
+    "id": "HELPDESK-15-12",
+    "text": "From: Examination Helpdesk. Your request for a document copy has been logged. Only a signed examination record or official correction establishes the final marks on record."
+   },
+   {
+    "id": "SCAN-15-21",
+    "text": "Scanned application-form text: Applicant — Naman Gulati; University ID — SD27ECE039; Branch — B.Tech ECE; Batch — 2027. Applicant-entered profile information; not a certified examination record."
+   },
+   {
+    "id": "REG-SD039",
+    "text": "Registrar's Office certificate: Naman Gulati, SD27ECE039; B.Tech Electronics and Communication Engineering; batch 2027; enrolled."
+   },
+   {
+    "id": "RECEIPT-15-09",
+    "text": "Portal audit receipt: SD27ECE039; Saffron Dynamics; application timestamp recorded; status 'Received'. This is evidence of submission, not of eligibility."
+   },
+   {
+    "id": "SESSION_15_02",
+    "text": "Company pre-placement talk schedule: Saffron Dynamics session planned for 23 December 2026. Attendance at the session is not a substitute for meeting the written eligibility policy."
+   },
+   {
+    "id": "LIB_15_08",
+    "text": "Library ledger note: Naman Gulati returned the borrowed reference book on 14 December 2026. No placement eligibility information is recorded."
+   },
+   {
+    "id": "TPO_15_17",
+    "text": "Internal TPO reminder: Students must check company-approved final notices. Forwarded messages, informal spreadsheets and unapproved drafts must not be treated as policy."
+   },
+   {
+    "id": "idcard/15/19",
+    "text": "College identity-card database: Naman Gulati | SD27ECE039 | Department: B.Tech ECE. Card record confirms identity details but does not certify marks or backlog status."
+   },
+   {
+    "id": "oldpol/15/22",
+    "text": "Saffron Dynamics campus recruitment circular, previous cycle: applies to the 2025-26 graduating batch only. Its requirements do not govern the 2027 recruitment drive."
+   },
+   {
+    "id": "ALUMNI_15_20",
+    "text": "Alumni chat: I was selected by Saffron Dynamics a few years ago. Criteria change between recruitment cycles, so my batch's experience should not be used as the current policy."
+   },
+   {
+    "id": "blog/15/16",
+    "text": "Unofficial student-maintained placement tracker: Saffron Dynamics usually accepts applicants around the stated cutoff. The tracker is crowd-sourced and has no company approval."
+   },
+   {
+    "id": "EVENT_15_05",
+    "text": "Participation certificate register: Naman Gulati (SD27ECE039) attended the departmental technical event. This entry records attendance at an event only."
+   },
+   {
+    "id": "fee/15/04",
+    "text": "Accounts counter receipt: Naman Gulati, SD27ECE039. Semester tuition payment received and posted. Payment status is maintained separately from campus placement eligibility."
+   },
+   {
+    "id": "BONAFIDE-15-15",
+    "text": "Student section note: Bonafide certificate issued to Naman Gulati (SD27ECE039) for a scholarship application. The certificate confirms enrolment only where explicitly stated."
+   },
+   {
+    "id": "wa/15/25",
+    "text": "WhatsApp, class group: Naman ka form submit ho gaya. I think company shortlist kar legi, bas wait karo. This is student discussion, not an official eligibility confirmation."
+   },
+   {
+    "id": "COE-SD039",
+    "text": "Controller-certified final consolidated transcript, 16 December 2026: Naman Gulati, SD27ECE039; overall cumulative CGPA 7.90/10."
+   },
+   {
+    "id": "SIMILAR_15_11",
+    "text": "Department directory row: Naman Gupta | University ID SD27ECE093 | Branch B.Tech CSE | Batch 2027. This is a separate student record, not the applicant named in the question."
+   },
+   {
+    "id": "BL-SD039",
+    "text": "Academic Records Office verified extract: Naman Gulati, SD27ECE039; active backlog count zero as of 19 December 2026."
+   },
+   {
+    "id": "attn/15/07",
+    "text": "Attendance ERP row: SD27ECE039 | Naman Gulati | B.Tech ECE | Semester VII attendance: 88%. Generated for routine departmental monitoring; attendance is not listed as a condition in the supplied company policy."
+   },
+   {
+    "id": "GATE-PENDING-039",
+    "text": "Examination verification desk note: Naman Gulati, SD27ECE039. Request to verify GATE 2026 score submitted; score field remains 'Awaiting official result verification'. No verified score or qualifying result is currently available."
+   },
+   {
+    "id": "HOSTEL_15_14",
+    "text": "Hostel office note: Naman Gulati has submitted the semester-break room confirmation. This administrative entry is unrelated to academic eligibility."
+   },
+   {
+    "id": "INTERN-15-03",
+    "text": "Saffron Dynamics internship brochure for Summer 2026: This is a separate internship intake and does not amend the 2027 campus recruitment policy."
+   },
+   {
+    "id": "sem/15/01",
+    "text": "Examination portal table: SD27ECE039 | Naman Gulati | Semester VI SGPA: 9.10 | Result: Declared. This is a semester grade and is not the overall cumulative CGPA."
+   },
+   {
+    "id": "MAIL_15_23",
+    "text": "From: Placement Office. To: Naman. Subject: Application received. Your Saffron Dynamics application is visible in the portal. Receipt of an application does not certify that eligibility conditions are met."
+   },
+   {
+    "id": "portal/15/13",
+    "text": "Placement portal export: SD27ECE039 | Naman Gulati | Saffron Dynamics | Form status: Submitted. This operational row does not represent an eligibility approval."
+   }
+  ],
+  "expected": {
+   "decision": "insufficient_info",
+   "evidence": [
+    [
+     "SD-27-FINAL-POL",
+     "COE-SD039",
+     "GATE-PENDING-039"
+    ]
+   ]
+  }
  }
 ]

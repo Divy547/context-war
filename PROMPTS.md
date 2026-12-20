@@ -401,3 +401,62 @@ Asking GPT-OSS directly for the answer scored 67.8. It was faster, at 1.4 second
 - 56 of the 150 calls used. Credit used in total: $0.717.
 
 **What went wrong:** an older unit test said "Priya" must never match "Priya Menon". That rule was too strict, so a first name now counts if only one student in the records fits it.
+
+---
+
+## 20 · Testing the fixes themselves · 20 Dec, about 3:50 PM
+
+**Goal:** make sure 14 quick fixes hadn't created new bugs, then get an outside check.
+
+**Prompt:**
+> 1. Check the 14 fixes for side effects. For each one, add a test where the new rule should NOT apply. For example, a genuine Registrar notice must still count, and an accepted correction must still replace the old record.
+>
+> [...]
+>
+> - For each wrong answer, check the records and the brief before deciding who is wrong, us or ChatGPT. [...]
+>
+> [...]
+>
+> 3. Freeze the API. Then run the 40 held-out cases once more using 3.5 Flash Lite as the reader, totals only. This only checks that nothing broke, so don't tune on it. If it scores below 95, find out whether the new code or the different model caused it.
+
+**My decisions:** I agreed with three AI readings of the brief: a percentage never proves a CGPA cutoff, the later of two corrections wins, and a first name counts if only one student fits. I added one exception: if the policy or an official record gives a conversion rule, use it.
+
+**What went wrong:**
+- The side-effect tests found 13 examples where the new rules misfired. A genuine "Registrar: please treat this as the official record" was thrown out as a fake message. "2 active backlogs. All library dues cleared" counted as no backlogs.
+- The held-out run scored 94.3, below my limit of 95. On the same readings the earlier code scored 97.2, so the new code was mostly to blame.
+
+**How we found the cause without opening a held-out case:** the AI switched off the new rules one at a time and looked only at the totals. One rule, about companies with similar names, accounted for 2.5 of the 2.9 points. It missed lookalikes such as "Nexora: minimum CGPA is now 9.0" when the question is about Nexa.
+
+**Result:**
+- The first three ChatGPT cases scored 100 on the first run, so there was nothing to fix or dispute. Three cases are too few to prove much.
+- Each of the 14 fixes now has a test where it must not apply.
+- 59 of the 150 calls to 3.1 Flash Lite used, and $0.721 of credit in total.
+
+---
+
+## 21 · Fifteen outside cases, then freezing the API · 20 Dec, about 4:20 PM
+
+**Goal:** check the code against cases that neither we nor our generator wrote, then deploy and stop changing it.
+
+**Prompt:**
+> Yes, apply the company-name correction. [...]
+>
+> 3. For each wrong answer, check the records and the brief before deciding who is wrong, us or ChatGPT. Show me a short table: case, our answer, expected answer, who is right and why.
+> 4. Fix only real bugs with general rules. Test each fix on an example where it should NOT apply, then rerun all the saved tests. If the brief is unclear on a case, leave our code alone and tell me.
+>
+> [...]
+>
+> In the README, show the first and final scores on the ChatGPT cases. Also say that the second held-out run's totals helped us find a bug, so only the first run was fully untouched.
+
+**First score:** 98.0 on the 12 new cases, with every decision right. Two lost points on evidence.
+
+| Case | We cited | ChatGPT expected | Who is right |
+|---|---|---|---|
+| EXT-04 | ID card for the branch | Registrar's record | ChatGPT. The policy also asks for the 2027 batch, which the ID card doesn't show |
+| EXT-15 | Policy and the pending GATE score | Also the CGPA that fails the other route | Unclear. The brief asks for "any record that shows the gap" and says nothing about either/or rules |
+
+**Result:**
+- One new rule: if an ID card, attendance row or directory was used for the branch and the registrar's record says the same, cite the registrar. It has seven tests where it must not apply, such as another student's record, a pending change of branch, or an attendance row that is needed anyway.
+- EXT-15 was left alone, as I had asked. The 12 cases now score 99.0, and no other saved score changed.
+
+**What went wrong:** the AI's first attempt crashed, because it had converted the expected answers into the wrong shape. That wasted two calls to 3.1 Flash Lite.

@@ -15,13 +15,16 @@ Set by the user at 3:27 PM. This wins over everything below it, including the ol
   - [x] Without AI, check: a newer final policy replacing an older one, a correction of a correction, cleared backlogs, a student known only by first name or roll number, marks on different scales, odd IDs, and fewer than 30 records.
   - [x] Write 25 harder cases in very different writing styles, without the old generator. The user will also send some from ChatGPT.
   - [x] Run them once. For each wrong answer, check the brief first, since the expected answer may be wrong. Fix only real bugs with general rules, then rerun the failed cases and all saved tests. Done at 3:48 PM: `eval/cases/hard.json` (25) and `eval/cases/extra.json` (29 more). Findings are in entry 19 of `PROMPTS.md`.
-  - [ ] Run the cases the user sends from ChatGPT.
+  - [x] Run the cases the user sends from ChatGPT. 15 in all: 98.4 on the first run, 99.2 after one fix (cite the registrar's record for the branch, not an ID card). EXT-15 stays marked wrong: the brief doesn't say whether to cite the failed half of an either/or rule.
+  - [x] Add a test for each of the 14 fixes where it must not apply. 13 examples misfired and were corrected.
+  - [x] Second held-out run, read by 3.5 Flash Lite, totals only: 94.3. The earlier code scores 97.2 on the same readings. The rule for companies with similar names caused 2.5 of the 2.9 points. With it corrected, the same readings score 96.8.
+  - [x] The user approved that correction and the API deploy. After the deploy the API is frozen: change it only for a serious bug, and ask first.
 - [ ] **2. 5:15 to 7:15 PM: redesign the page.** Don't touch the API after 5:15. Show the user a short design plan before building it. Include "flip the verdict", using saved results.
 - [ ] **3. 7:15 to 7:45 PM:** deploy, do one live check, update the commit ID in the docs, then ask the user to make the repo public.
 
 **Limits for today**
-- At most **150 calls to 3.1 Flash Lite** (56 used by 3:48 PM; `eval/bench.ts` logs each call in `eval/.cache/gemini-calls.log`), because judging could start before tomorrow's reset at 1:30 PM. This replaces "no Gemini tests after 1:30 PM".
-- Total credit spending stays under **$1** ($0.717 used by 3:48 PM). Show the user the count.
+- At most **150 calls to 3.1 Flash Lite** (59 used by 4:10 PM; `eval/bench.ts` logs each call in `eval/.cache/gemini-calls.log`), because judging could start before tomorrow's reset at 1:30 PM. This replaces "no Gemini tests after 1:30 PM".
+- Total credit spending stays under **$1** ($0.721 used by 4:10 PM). Show the user the count.
 - The five open rules stay as they are unless the user brings answers from the organizers.
 - Ask the user before any deploy or rule change. Add their decisions to `PROMPTS.md` along the way.
 

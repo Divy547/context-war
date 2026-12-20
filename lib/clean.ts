@@ -4,7 +4,7 @@ import { isDrive, isForAnotherDrive, isOtherDrive, isOtherEdition, isPerson, per
 import { findField, parseTarget } from "./readers/rules";
 import type { CaseRequest, Condition, Facts, Rule, StudentRecord } from "./schema";
 import { conversionRule, fitScale } from "./scales";
-import { allCleared, correctsCorrection, exemptionStatus, isCorrection, isFromOffice, isOfficialRecord, mayCorrect, refusesCorrection, replacesPolicy, saysPending } from "./sources";
+import { allCleared, correctsCorrection, exemptionStatus, isCorrection, isEnrolment, isFromOffice, isOfficialRecord, mayCorrect, mentionsInPassing, refusesCorrection, replacesPolicy, saysPending } from "./sources";
 
 const isBranchField = (field: string) =>
   /branch|department|discipline|stream|program|speciali[sz]ation/i.test(field);
@@ -359,6 +359,22 @@ export function cleanFacts(original: Facts, { question, documents }: CaseRequest
     for (const [c, list] of barred) (list.includes(branch) ? r.fails : r.passes).push(c.id);
   }
   for (const c of [...allowed.keys(), ...barred.keys()]) c.field = "branch";
+
+  // --- A branch read from an ID card or attendance row, when the registrar's record states it too
+  for (const r of facts.records) {
+    if (r.field !== "branch" || !r.is_target || !r.official || r.kind !== "value" || !mentionsInPassing(text(r.doc))) continue;
+    // One that also proves another requirement keeps the proof smaller.
+    if (facts.records.some((o) => o.doc === r.doc && o !== r && conditions.some((c) => c.field === o.field))) continue;
+    const proof = documents.find((d) => {
+      const stated = findBranches(d.text);
+      return d.id !== r.doc && isEnrolment(d.text) && isPerson(student, d.text) && stated.length === 1 && stated[0] === r.text;
+    });
+    const known = proof && facts.records.find((o) => o.doc === proof.id && o.field === "branch");
+    if (!proof || (known && !(known.is_target && known.official && known.kind === "value"))) continue;
+    notes.push(`${proof.id} is the registrar's record of the branch, so it is used instead of ${r.doc}.`);
+    if (known) r.is_target = false;
+    else Object.assign(r, { doc: proof.id, quote: proof.text, effective_from: null });
+  }
 
   // --- An office's exemption record the model didn't report
   for (const { id, text: t } of documents) {

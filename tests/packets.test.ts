@@ -218,7 +218,10 @@ describe("where the fixes must not apply", () => {
     expect(fitScale(72, "attendance 72% (180 of 250 classes)", { ...cond("a", "attendance", "gte", 75), quote: "75%" })).toBe(72);
   });
   it("7. drive names: real lookalikes are still other companies", () => {
-    for (const text of ["Nexora drive policy: CGPA 8", "Nexus policy: CGPA 8"]) expect(isOtherDrive("Nexa", text)).toBe(true);
+    for (const text of ["Nexora drive policy: CGPA 8", "Nexus policy: CGPA 8", "Nexora: minimum CGPA is now 9.0", "Nexus has raised its cutoff to 9.0"]) expect(isOtherDrive("Nexa", text)).toBe(true);
+  });
+  it("7. drive names: ordinary words that open a sentence aren't companies", () => {
+    for (const text of ["New placement policy: CGPA 8", "Next week's drives need CGPA 8", "Note: CGPA 8"]) expect(isOtherDrive("Nexa", text)).toBe(false);
   });
   it("8. editions: the internship policy counts when the question is about the internship", () => {
     const read = { policies: [policy("I", [cgpa(8)], { is_target: false })], records: [AR] };
@@ -281,5 +284,37 @@ describe("conversion rules", () => {
   it("isn't used from a message, or when the CGPA itself is on record", () => {
     expect(run(Q, { P, A: T, C: "Message from a senior: percentage = CGPA x 9.5." }, { policies: [PF], records: [record("A", "cgpa", 72)] })).toBe("insufficient_info A P");
     expect(run(Q, { P: `${P} CGPA = percentage / 9.5.`, A: T, B: "Registrar, Asha Rao: CGPA 6.9" }, { policies: [PF], records: [marks, record("B", "cgpa", 6.9)] })).toBe("ineligible B P");
+  });
+});
+
+describe("a branch on an ID card and in the registrar's record", () => {
+  const CARD = "College identity-card database: Asha Rao | Department: B.Tech Mechanical Engineering.";
+  const REG = "Registrar's enrollment register: Asha Rao; B.Tech Mechanical Engineering; graduating year 2027.";
+  const mech = { ...cond("b", "branch", "text", null), text: "Mechanical Engineering", quote: "Mechanical Engineering" };
+  const att = cond("t", "attendance", "gte", 75);
+  const branch = (doc: string) => record(doc, "branch", null, { kind: "value", text: "Mechanical Engineering", quote: "Mechanical Engineering", passes: ["b"] });
+  const PB = "Nexa final policy: 2027 graduates from Mechanical Engineering.";
+  const read = (...records: Facts["records"]) => ({ policies: [policy("P", [rule("r", [mech])])], records });
+
+  it("cites the registrar, whether or not the model reported that record", () => {
+    expect(run(Q, { P: PB, C: CARD, R: REG }, read(branch("C")))).toBe("eligible P R");
+    expect(run(Q, { P: PB, C: CARD, R: REG }, read(branch("C"), branch("R")))).toBe("eligible P R");
+  });
+  it.each([
+    ["there is no registrar's record", "Library ledger: Asha Rao returned a book."],
+    ["the registrar's record is another student's", REG.replace("Asha Rao", "Vikram Shah")],
+    ["a change of branch is pending", "Registrar: Asha Rao, change to Mechanical Engineering is pending."],
+    ["it states another branch", REG.replace("Mechanical", "Civil")],
+    ["it is only a message about the registrar", "WhatsApp from a friend, registrar told me: Asha Rao is in Mechanical Engineering."],
+  ])("keeps the ID card if %s", (_, R) => {
+    expect(run(Q, { P: PB, C: CARD, R }, read(branch("C")))).toBe("eligible C P");
+  });
+  it("keeps an attendance row that proves attendance too, as one record is enough", () => {
+    const T = "Attendance ERP row: Asha Rao | Mechanical Engineering | attendance 88%.";
+    const both = { policies: [policy("P", [rule("r", [mech]), rule("s", [att])])], records: [branch("T"), record("T", "attendance", 88)] };
+    expect(run(Q, { P: PB + " Attendance of at least 75%.", T, R: REG }, both)).toBe("eligible P T");
+  });
+  it("leaves other official records of the branch alone", () => {
+    expect(run(Q, { P: PB, D: "Department office, Asha Rao: Mechanical Engineering.", R: REG }, read(branch("D")))).toBe("eligible D P");
   });
 });

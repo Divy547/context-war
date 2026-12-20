@@ -166,7 +166,6 @@ export function isForAnotherDrive(drive: string, text: string): boolean {
 
 const TIME_OF_YEAR = /^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*$|day$|^(?:summer|winter|spring|autumn|monsoon)$/i;
 const ORDINARY = /^(?:new|next|need|near|note|notice|notes|now|no|not|nil|none|non|zero|final|first|all|any|open|order|official|office|old|online|one|only|our|other|current|common|campus|college|central|cell|general|institute|placement|policy|student|students|semester|senior|the|this|that|these|then|there|to|two|three|for|from|and|an|as|at|is|in|it|if|on|or|of|by|be|with|will|we|minimum|maximum|marks|must|may|department|dean|draft|drive|dear|date|exam|examination|every|each|eligibility|effective|engineering|transcript|training|registrar|record|records|revised|roll|result|results|requirement|criteria|criterion|cutoff|correction|circular|certificate|candidate|candidates|computer|civil|academic|active|applicants|attendance|amendment|announcement|approved|backlog|backlogs|batch|branch|board|bring|both|version|venue|valid|update|updated|undergraduate|university)$/i;
-const COMPANY_CONTEXT = /^(?:'s)?(?:\s+\p{Lu}[\p{L}]+)?\s+(?:(?:campus|placement|recruitment|hiring|drive|policy|notice|circular|update|internship|interview|pre-placement|offers?|requires?|wants?|criteria|eligibility)\b)/u;
 
 function distance(a: string, b: string): number {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);
@@ -201,8 +200,7 @@ export function isOtherDrive(drive: string, text: string): boolean {
     const w = m[0].replace(/'s$/i, "");
     const word = w.toLowerCase();
     // "New policy" and "Zero backlogs" aren't companies that look like Nexa and Zeta.
-    const opensSentence = /(?:^|[.:;!?\n]\s*|^\W+)$/.test(text.slice(0, m.index));
-    if (ORDINARY.test(w) || (opensSentence && !COMPANY_CONTEXT.test(text.slice(m.index + m[0].length)))) return false;
+    if (ORDINARY.test(w)) return false;
     if (!/^\p{Lu}/u.test(w) || word[0] !== first[0]) return false;
     return first.length >= 4 && distance(word, first) <= Math.ceil(first.length * 0.4);
   });
