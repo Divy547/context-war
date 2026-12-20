@@ -460,3 +460,5 @@ Asking GPT-OSS directly for the answer scored 67.8. It was faster, at 1.4 second
 - EXT-15 was left alone, as I had asked. The 12 cases now score 99.0, and no other saved score changed.
 
 **What went wrong:** the AI's first attempt crashed, because it had converted the expected answers into the wrong shape. That wasted two calls to 3.1 Flash Lite.
+
+**Live:** `d38ae83` went live at 4:28 PM. The official sample took 5.5 s and a full 30-record case 9.8 s, and both answers were right. 77 of the 150 calls used. The API is now frozen.

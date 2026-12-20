@@ -1,6 +1,6 @@
 # Project state
 
-Updated 20 Dec 2026, 4:10 PM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.**
+Updated 20 Dec 2026, 4:30 PM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.**
 
 ## Start here in a new session
 1. Read [PLAN.md](PLAN.md). It has the approved plan, rules, open questions, test results and step checklist.
@@ -11,14 +11,14 @@ Updated 20 Dec 2026, 4:10 PM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.*
 ## Where things stand
 - **Problem:** Problem 1, Context War. The user is in a team and wants Vercel.
 - **Plan:** approved on 19 Dec, changed by the user on 20 Dec. Read "Changes approved on 20 Dec" at the top of `PLAN.md` first; it holds the new limits, checklist and results.
-- **Live site:** https://context-war-theta.vercel.app runs `97ecb5d`, deployed at 3:11 AM, with 3.1 Flash Lite as main, the product page and the fix for a failing second check. To roll back, promote an older deployment in the Vercel dashboard.
+- **Live site:** https://context-war-theta.vercel.app runs `d38ae83`, deployed at 4:28 PM with the day's bug fixes. The official sample and a 30-record case (EXT-04) were both right there. To roll back, promote `context-6sgfcuxw6` (`97ecb5d`) in the Vercel dashboard.
 - **GitHub:** private repo `context-war`; `build-agent` is pushed there as `main`. It is not connected to Vercel, so a push can't change the live site. The user decides when it becomes public.
 - **Judged endpoint:** change it only to fix a real bug (set by the user).
 - **Accuracy:** 100 on the 40 held-out cases, run once on the live site (average 4.7 s, slowest 10.5 s). 20 development cases at once: all valid, 97.0, slowest 7.9 s. Details: "Live results" in `PLAN.md`.
 - **Test set:** `eval/generate.ts` writes 40 development, 40 held-out and 20 variation cases. Never look at held-out failures; half of the variation cases use held-out wording, so don't tune on them either. The held-out run is used up; don't run them again.
-- **Budgets:** about $0.721 of the $1 testing limit used. 3.1 Flash Lite: 59 of the 150 calls allowed on the afternoon of 20 Dec. Don't test Gemini 3.8 Flash any more.
+- **Budgets:** about $0.729 of the $1 testing limit used. 3.1 Flash Lite: 77 of the 150 calls allowed on the afternoon of 20 Dec. Don't test Gemini 3.8 Flash any more.
 - **Next step:** the 20 Dec afternoon schedule at the top of `PLAN.md`.
-- **Not deployed yet:** the bug fixes, pushed as `009753b`. The API is frozen there. One correction waits for the user: lookalike company names in `lib/names.ts`. The live site still runs `97ecb5d`.
+- **API frozen at `d38ae83`.** Change `lib/` or the judged route only for a serious bug, and ask the user first. Next: the page design plan; build only after the user replies.
 - **Keys:** valid in `.env.local` and in Vercel, where the Gateway key is named `AI_GATEWAY_API_KEY`.
 - **Confirmed by the user:** if a notice changes a cutoff and the student has no record for it, cite the policy alone (`amendedButMissing`).
 - **Waiting on:** the organizers' answers. The full list is in `PLAN.md` under "Needed from the user".
