@@ -2,7 +2,7 @@
 
 How this project was steered, tested and revised with AI. All times are IST.
 
-**Tool so far:** Claude Code (Claude Opus 5.5)
+**Tool so far:** Claude Code. Claude Opus 5.5 until the glass theme (entry 27), which Claude Sonnet 5.5 built.
 
 **How this log is kept:** a [Claude Code hook](.claude/hooks/log_prompt.py) saves every prompt to a private raw log. Key steps are curated here. Quoted prompts are verbatim; `[...]` marks a cut. Ideas that came from the AI are labelled as such. Failures stay in.
 
@@ -553,3 +553,90 @@ Asking GPT-OSS directly for the answer scored 67.8. It was faster, at 1.4 second
 **What went wrong:**
 - In the AI's first version, slips piled up in mid-move. Now the wrong ones leave first and the rest close up after.
 - A browser test found that pressing "Change the CGPA" could leave the verdict below the screen.
+
+---
+
+## 25 · Dark ink, slower hunt, still in preview · 20 Dec, about 5:50 PM
+
+**Goal:** give people time to read why each record leaves, and make the background look like real liquid.
+
+**Prompt:**
+> Keep "Find the proof" as it is, but slow it down to about 8 seconds:
+> - Show all 30 records for about 1 second before anything moves.
+> - Give each group about 1.2 seconds. Show its label first, then let the records leave, so people can read why.
+>
+> [...]
+>
+> 2. It must look like flowing liquid, with curling shapes that fold into each other, not blurry blobs sliding around. A small WebGL shader with warped noise is fine, with no library. The movement should be obvious within 2 seconds but still calm, about 3 to 4 times faster than now.
+> 3. Text directly on the background: near-white, with light blue-grey for secondary text. Check the contrast against the lightest streak, at least 4.5:1.
+>
+> [...] If the dark background isn't smooth or readable by then, keep the pale one with the slower animation.
+
+**What I changed:** the AI's pale background was too faint to notice, and its 5-second hunt was too fast to read.
+
+**Result, in preview only:**
+- The hunt takes 8.15 seconds, timed inside the page.
+- The shader only mixes the three colours I chose, so nothing on the background can be lighter than the last one. Against it, main text measures 5.58:1 and secondary text 4.62:1.
+- AI idea: when a group's label appears, its slips turn grey before they leave, so you can see which ones it means.
+- With the processor slowed six times at 360 px, no frame in the hunt took longer than 33 ms. This was a simulation without a real phone's graphics chip.
+
+**What went wrong:** the AI's first timing test said 10.6 seconds, because it included the test tool's own delays. Timing it inside the page fixed that.
+
+---
+
+## 26 · Light ink on paper, still in preview · 20 Dec, about 6:00 PM
+
+**Goal:** keep the movement, but use colours that fit paper records, ink and highlighter.
+
+**Prompt:**
+> The timing and the liquid movement are approved. Keep both, along with the same shader. Only change the colours, because the dark blue doesn't match the theme of paper records, ink and highlighter.
+>
+> 1. Use a light background that looks like diluted ink flowing over paper: near-white (#F7F9FB), soft blue-grey (#D3DEE8) and a deeper blue-grey (#9DB4C8) for the streaks. It must be clearly visible at first glance, much stronger than the first pale version.
+> 2. Make the shapes larger, softer and fewer. Keep the strongest streaks near the edges and the empty right side, and keep it calmer behind the text.
+>
+> [...]
+>
+> 5. Put the cited records in the two smaller cases on white slips too, like the main case.
+>
+> [...]
+>
+> Don't change anything else.
+
+**What I changed:** the dark background passed its checks but didn't suit the subject, so I chose three lighter colours.
+
+**Result, in preview only:**
+- Against the deepest streak, main text measures 8.03:1 and secondary text 4.89:1.
+- All 86 browser checks and 318 unit tests pass, and the hunt still takes 8.15 seconds.
+- With the processor slowed six times at 360 px, 95% of frames took 17 ms. The hunt had one slow frame, of 67 ms. This was a simulation, not a real phone.
+
+---
+
+## 27 · Glass theme replaces the liquid background, in preview · 20 Dec, about 6:30 PM
+
+**Goal:** a final look that is plain enough to read, with no moving background.
+
+**Prompt:**
+> Remove the liquid gradient and its shader, and switch to a glass theme in black, white and yellow. The content, layout and 8-second animation stay the same.
+>
+> - Background: white, with three large flat circles partly off the screen. Two are yellow (#FFE45C) and one is black (#1B1B1B). Put the black one on the far right, away from the text.
+> - Each section goes on a frosted panel: white at 80%, 20px blur, 18px corners, thin white border. All text sits on a panel.
+> - Records are solid white with a thin black border, 12px corners and no blur. If the text starts with a source before a colon, like "Official notice from the Placement Cell:", make that part a small bold heading. The ID goes in the top right. Don't change any words.
+> - On panels and records, only cited records are yellow, with black text on it.
+>
+> [...]
+>
+> No glow, shadows or moving background. If blur isn't supported or slows down a phone, use solid white panels.
+
+**What I rejected:** the shader and both ink backgrounds, dark and light. I gave no reason in this prompt; it says only that it replaces my last theme prompt. The two earlier versions stay saved in the project folder and out of the repo.
+
+**What the AI decided:**
+- The yellow highlighter on key words can't show on a yellow record, so those words are underlined instead. This was the AI's choice.
+- A record that is set aside during the hunt gets a dashed border, since grey text alone was too faint a signal. Also the AI's choice.
+- The source heading is found by one rule: the text before the first colon, if the colon is followed by a space and the part before it is short and has no full stop in it. Records without a source, such as "PLACEMENT CELL / APPROVED CRITERIA / [...]", get no heading. No words are changed or moved.
+
+**Result, in preview only:**
+- 318 unit tests and all 85 browser checks pass. One earlier check, that the background pauses when the tab is hidden, was removed along with the background. The hunt still takes 8.15 seconds.
+- Worst-case contrast, computed from the colours: main text 11.3:1 and secondary text 7.5:1 on a panel over the black circle, 13.5:1 and 8.9:1 on a yellow record.
+- Blur and speed: with the browser drawing in software, "Show all 30" ran at about 30 frames a second with blur and 60 without. That is not a real graphics chip, so I can't say what a phone does. Panels are therefore solid white below 46rem wide, on touch screens, and when the browser reports no blur support or reduced transparency.
+
+**What went wrong:** my browser checks still looked for the old yellow marker around record IDs, so four failed until I updated the checks. The page was right.

@@ -32,9 +32,9 @@ export function ProofView({ proof }: { proof: Proof }) {
       <h3>Cited records</h3>
       <ul className="records">
         {cited.map((r) => (
-          <li key={r.id}>
-            <mark><code>{r.id}</code></mark>
-            <p><RecordText text={r.text} marks={marksFor(proof, r.id)} /></p>
+          <li key={r.id} className="cited">
+            <code>{r.id}</code>
+            <p><RecordText record text={r.text} marks={marksFor(proof, r.id)} /></p>
           </li>
         ))}
       </ul>
@@ -42,9 +42,9 @@ export function ProofView({ proof }: { proof: Proof }) {
         <summary>Show all {records.length} {records.length === 1 ? "record" : "records"}</summary>
         <ul className="records">
           {records.map((r) => (
-            <li key={r.id}>
-              {r.group === "cited" ? <mark><code>{r.id}</code></mark> : <code>{r.id}</code>}
-              <p>{r.text} <span className="why">{r.group === "cited" ? "Cited." : r.reason}</span></p>
+            <li key={r.id} className={r.group === "cited" ? "cited" : undefined}>
+              <code>{r.id}</code>
+              <p><RecordText record text={r.text} marks={[]} /> <span className="why">{r.group === "cited" ? "Cited." : r.reason}</span></p>
             </li>
           ))}
         </ul>

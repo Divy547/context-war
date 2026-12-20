@@ -1,6 +1,6 @@
 # Project state
 
-Updated 20 Dec 2026, 5:35 PM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.**
+Updated 20 Dec 2026, 6:35 PM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.**
 
 ## Start here in a new session
 1. Read [PLAN.md](PLAN.md). It has the approved plan, rules, open questions, test results and step checklist.
@@ -18,7 +18,7 @@ Updated 20 Dec 2026, 5:35 PM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.*
 - **Test set:** `eval/generate.ts` writes 40 development, 40 held-out and 20 variation cases. Never look at held-out failures; half of the variation cases use held-out wording, so don't tune on them either. The held-out run is used up; don't run them again.
 - **Budgets:** about $0.745 of the $1 testing limit used. 3.1 Flash Lite: 86 of the 150 calls allowed on the afternoon of 20 Dec. Don't test Gemini 3.8 Flash any more.
 - **Next step:** the 20 Dec afternoon schedule at the top of `PLAN.md`.
-- **API frozen at `d38ae83`.** Change the judged route or the `lib/` files it uses only for a serious bug, and ask the user first. Part 2 of the page (moving background, longer hunt animation) is a preview: not committed or deployed until the user says yes.
+- **API frozen at `d38ae83`.** Change the judged route or the `lib/` files it uses only for a serious bug, and ask the user first. Part 2 of the page (final glass theme: white page, three flat circles, frosted panels, 8-second hunt; the dark, pale and light ink versions with their shader are in `eval/.cache/saved/`, gitignored) is a preview: not committed or deployed until the user says yes.
 - **Keys:** valid in `.env.local` and in Vercel, where the Gateway key is named `AI_GATEWAY_API_KEY`.
 - **Confirmed by the user:** if a notice changes a cutoff and the student has no record for it, cite the policy alone (`amendedButMissing`).
 - **Waiting on:** the organizers' answers. The full list is in `PLAN.md` under "Needed from the user".
@@ -56,5 +56,5 @@ Updated 20 Dec 2026, 5:35 PM IST. **Submissions close 20 Dec 2026, 8:45 PM IST.*
 ## Keeping the files current
 - **`PLAN.md`:** tick steps as they finish. Change rules or design there, not here.
 - **`STATE.md`:** update "Where things stand" after each milestone.
-- **`PROMPTS.md`:** add a curated entry after each milestone; next is **25**. Quote prompts verbatim, mark cuts with `[...]`, label AI ideas as AI ideas, and never invent prompts, failures or scores.
+- **`PROMPTS.md`:** add a curated entry after each milestone; next is **27**. Quote prompts verbatim, mark cuts with `[...]`, label AI ideas as AI ideas, and never invent prompts, failures or scores.
 - **`.prompt-log/raw.md`** (gitignored): a hook saves each prompt here. It misses messages the user types when rejecting a plan or tool call, so add those by hand, word for word.

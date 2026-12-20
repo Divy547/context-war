@@ -19,7 +19,7 @@ Set by the user at 3:27 PM. This wins over everything below it, including the ol
   - [x] Add a test for each of the 14 fixes where it must not apply. 13 examples misfired and were corrected.
   - [x] Second held-out run, read by 3.5 Flash Lite, totals only: 94.3. The earlier code scores 97.2 on the same readings. The rule for companies with similar names caused 2.5 of the 2.9 points. With it corrected, the same readings score 96.8.
   - [x] The user approved that correction and the API deploy. After the deploy the API is frozen: change it only for a serious bug, and ask first.
-- [ ] **2. 5:15 to 7:15 PM: redesign the page.** Don't touch the API after 5:15. Show the user a short design plan before building it. Include "flip the verdict", using saved results.
+- [x] **2. 5:15 to 7:15 PM: redesign the page.** Built, with "flip the verdict" (the two smaller cases). Part 1 is live as `710266e`; the final theme is a preview until the user says yes. Don't touch the API after 5:15. Show the user a short design plan before building it. Include "flip the verdict", using saved results.
 - [ ] **3. 7:15 to 7:45 PM:** deploy, do one live check, update the commit ID in the docs, then ask the user to make the repo public.
 
 **Limits for today**
@@ -34,15 +34,15 @@ Set by the user at about 12:35 AM. Priority order: always return a valid answer,
 **Spending:** at most **$1 of the free credit on testing in total**. No top-ups, no billing. Used so far: about $0.705.
 
 - [x] **Groq check and 10-request load test first,** then report to the user before the full tuning run. Results are below.
-- [ ] **Main model: GPT-OSS 120B.** Provider order Groq, Nebius, Baseten, using `order` and not `only`. Keep Groq only if its score is at least as good as the current setup. **Progress:** deployed at 12:50 AM as `69cd6ad`, with Groq first. **Replaced:** the user made 3.1 Flash Lite the main model at about 2:28 AM.
-- [ ] **Accuracy:** run the 40 development cases and tune on the mistakes. **On hold: ask the user before the full 40-case run.**
+- [x] *(Replaced.)* **Main model: GPT-OSS 120B.** Provider order Groq, Nebius, Baseten, using `order` and not `only`. Keep Groq only if its score is at least as good as the current setup. **Progress:** deployed at 12:50 AM as `69cd6ad`, with Groq first. **Replaced:** the user made 3.1 Flash Lite the main model at about 2:28 AM.
+- [x] **Accuracy:** run the 40 development cases and tune on the mistakes. Done; see "Live results" and "Before and after the code fixes".
   - [x] Before returning `insufficient_info` for a missing record, do a second check: list the student's records and ask only about that requirement. Built in `lib/recheck.ts`; results are under "Second check and more fixes".
-  - [ ] Try low reasoning effort (already in use) and a shorter output format. Keep them only if the score holds.
+  - [x] Try low reasoning effort (already in use) and a shorter output format. Keep them only if the score holds.
   - [x] Compare with asking GPT-OSS directly for the answer and citations. On 10 cases, two rounds: 88.1 for our design, 67.8 for direct answers. Keep our design.
   - [x] When tuning is finished, run the 40 held-out cases **once** and show totals only. Done on the live site; see "Live results".
-- [ ] **Speed:** under 8 seconds for most requests, never over 25, including the main call, retry, second check and backup. Show the user the time budget.
+- [x] **Speed:** (live held-out run: 4.7 s on average, 10.5 s at most) under 8 seconds for most requests, never over 25, including the main call, retry, second check and backup. Show the user the time budget.
 - [x] **Load:** 10 at once and 20 at once are done. At 20 the free credit's rate limit is hit; see "Second check and more fixes".
-- [ ] **Gemini is backup only.** At most 4 calls, 60-second limit, lowest thinking setting. 2 are used; the other 2 come after 8 AM (`eval/gemini-check.ts` makes exactly 2). Make it the main model again only if it answers reliably in under 10 seconds, scores higher than GPT-OSS, and its daily limit covers judging.
+- [x] *(Superseded: the user made 3.1 Flash Lite the main model.)* **Gemini is backup only.** At most 4 calls, 60-second limit, lowest thinking setting. 2 are used; the other 2 come after 8 AM (`eval/gemini-check.ts` makes exactly 2). Make it the main model again only if it answers reliably in under 10 seconds, scores higher than GPT-OSS, and its daily limit covers judging.
 
 ### Results, 20 Dec, 12:40 to 12:45 AM
 Run locally with Gemini switched off, so no Gemini calls were used.
@@ -321,6 +321,8 @@ The answer is in the `structured_output` field of the result.
 **Tools on this machine:** Node 24, npm, pnpm, Python 3.12, and a logged-in `gh`. The Vercel CLI isn't installed, so use `npx vercel`.
 
 ## Steps
+*Most boxes below were never ticked, because the plan changed on 20 Dec. `STATE.md` and the schedule at the top win. Steps that were replaced are marked; the rest are done unless `STATE.md` lists them as open.*
+
 Times are targets. Three are fixed: Gemini testing ends at 1:30 PM, features stop at 6:00 PM and submissions close at 8:45 PM on 20 Dec. Tick each step when it's done, and keep `STATE.md` current.
 
 ### Tonight, 19–20 Dec

@@ -25,10 +25,10 @@ export function Flip({ change, before, after, words }: { change: Change; before:
           {shown.map((id) => {
             const cited = proof.evidence.includes(id);
             return (
-              <li key={id}>
-                {cited ? <mark><code>{id}</code></mark> : <code>{id}</code>}
+              <li key={id} className={cited ? "cited" : undefined}>
+                <code>{id}</code>
                 <p>
-                  <RecordText text={proof.records.find((r) => r.id === id)!.text} marks={marksFor(proof, id)} change={changed && id === change.doc ? change : undefined} />
+                  <RecordText record text={proof.records.find((r) => r.id === id)!.text} marks={marksFor(proof, id)} change={changed && id === change.doc ? change : undefined} />
                   {!cited && <span className="why"> Changed, and no longer cited.</span>}
                 </p>
               </li>

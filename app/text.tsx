@@ -10,8 +10,17 @@ function withChange(text: string, change?: Change): ReactNode {
   return <>{text.slice(0, at)}<del>{change.from}</del> <ins>{change.to}</ins>{text.slice(at + change.to.length)}</>;
 }
 
-/** A record's text with the given wording highlighted wherever it appears word for word. */
-export function RecordText({ text, marks, change }: { text: string; marks: string[]; change?: Change }) {
+/** Where the source ends in "Official notice from the Placement Cell: the CGPA ..." (just after the colon), or 0 if the text doesn't start with one. */
+function sourceEnd(text: string): number {
+  const found = /^([^:\n]{3,110}):\s/.exec(text);
+  return found && !/[.!?]\s/.test(found[1]!) ? found[1]!.length + 1 : 0;
+}
+
+/**
+ * A record's text with the given wording highlighted wherever it appears word for word.
+ * With `record`, a source before the first colon is set as a small bold heading. No words change.
+ */
+export function RecordText({ text, marks, change, record }: { text: string; marks: string[]; change?: Change; record?: boolean }) {
   const spans = marks
     .map((q) => q.trim().replace(/[.;,]+$/, ""))
     .filter(Boolean)
@@ -26,11 +35,20 @@ export function RecordText({ text, marks, change }: { text: string; marks: strin
     if (last && span[0] <= last[1]) last[1] = Math.max(last[1], span[1]);
     else merged.push(span);
   }
-  const out: ReactNode[] = [];
-  let at = 0;
-  for (const [from, to] of merged) {
-    out.push(<span key={at}>{withChange(text.slice(at, from), change)}</span>, <mark key={`m${from}`}>{withChange(text.slice(from, to), change)}</mark>);
-    at = to;
-  }
-  return <>{out}<span>{withChange(text.slice(at), change)}</span></>;
+  /** The part of the text between two positions, with the marks that fall inside it. */
+  const part = (from: number, to: number) => {
+    const out: ReactNode[] = [];
+    let at = from;
+    for (const [s, e] of merged) {
+      const a = Math.max(s, from), b = Math.min(e, to);
+      if (a >= b) continue;
+      if (a > at) out.push(<span key={`t${at}`}>{withChange(text.slice(at, a), change)}</span>);
+      out.push(<mark key={`m${a}`}>{withChange(text.slice(a, b), change)}</mark>);
+      at = b;
+    }
+    if (at < to) out.push(<span key={`t${at}`}>{withChange(text.slice(at, to), change)}</span>);
+    return out;
+  };
+  const cut = record ? sourceEnd(text) : 0;
+  return cut ? <><strong className="src">{part(0, cut)}</strong>{part(cut, text.length)}</> : <>{part(0, text.length)}</>;
 }

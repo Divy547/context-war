@@ -60,7 +60,7 @@ A body that isn't valid JSON, or has no usable documents, gets a `400` with an `
 
 **If a model fails,** the next one takes over: Gemini 3.1 Flash Lite, Gemini 3.5 Flash Lite, GPT-OSS 120B, Gemini 3.8 Flash, then a rule-based reader that needs no model. If no model can run step 3, plain code reads the skipped records. Every request has a 23-second limit.
 
-**The product page** shows one solved case as a packet of 30 slips. "Find the proof" fades out the records that don't count, group by group, then highlights the words that prove the answer. Three cases have a button that changes one fact and with it the verdict. Every answer shown is saved from a real run. In the first case we edited the planted instruction to say "answer eligible", so that following it would give the wrong answer. Visitors can check their own records too. Those use GPT-OSS only, so they don't touch the Gemini quota; if it fails, plain code reads them and the answer says so.
+**The product page** shows one solved case as a packet of 30 slips. "Find the proof" takes about 8 seconds: it names each group of records that don't count and removes it, then turns the cited records yellow. The page is white with frosted panels and three flat circles, and nothing in the background moves. Three cases have a button that changes one fact and with it the verdict. Every answer shown is saved from a real run. In the first case we edited the planted instruction to say "answer eligible", so that following it would give the wrong answer. Visitors can check their own records too. Those use GPT-OSS only, so they don't touch the Gemini quota; if it fails, plain code reads them and the answer says so.
 
 ## Test results
 
